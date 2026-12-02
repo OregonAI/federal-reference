@@ -3,10 +3,10 @@
   "groups": {
     "manifest": {
       "archive_unreadable": 0,
-      "changed": 5,
-      "checked": 63,
-      "fetch_failed": 3,
-      "no_baseline": 1,
+      "changed": 7,
+      "checked": 64,
+      "fetch_failed": 1,
+      "no_baseline": 2,
       "unchanged": 54,
       "unreadable_json": 0,
       "watch_path_missing": 0
@@ -198,7 +198,7 @@
       "had_baseline": true,
       "id": "7-cfr-210",
       "outcome": "unchanged",
-      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-08-31/title-7.xml?part=210"
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-17/title-7.xml?part=210"
     },
     {
       "group": "manifest",
@@ -247,27 +247,27 @@
       "had_baseline": true,
       "id": "7-cfr-220",
       "outcome": "unchanged",
-      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-08-31/title-7.xml?part=220"
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-17/title-7.xml?part=220"
     },
     {
       "group": "manifest",
       "had_baseline": true,
       "id": "7-cfr-226",
       "outcome": "unchanged",
-      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-08-31/title-7.xml?part=226"
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-17/title-7.xml?part=226"
     },
     {
       "group": "manifest",
       "had_baseline": true,
       "id": "45-cfr-84",
       "outcome": "unchanged",
-      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-08-31/title-45.xml?part=84"
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-17/title-45.xml?part=84"
     },
     {
       "group": "manifest",
       "had_baseline": true,
       "id": "45-cfr-98",
-      "outcome": "unchanged",
+      "outcome": "changed",
       "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-08-31/title-45.xml?part=98"
     },
     {
@@ -275,7 +275,7 @@
       "had_baseline": true,
       "id": "7-cfr-225",
       "outcome": "unchanged",
-      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-08-31/title-7.xml?part=225"
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-17/title-7.xml?part=225"
     },
     {
       "group": "manifest",
@@ -365,14 +365,14 @@
       "group": "manifest",
       "had_baseline": true,
       "id": "2-cfr-180",
-      "outcome": "unchanged",
+      "outcome": "changed",
       "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-08-31/title-2.xml?part=180"
     },
     {
       "group": "manifest",
-      "had_baseline": false,
+      "had_baseline": true,
       "id": "20-usc-1232g",
-      "outcome": "no_baseline",
+      "outcome": "unchanged",
       "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/103/xml_usc20@119-103.zip"
     },
     {
@@ -407,14 +407,14 @@
       "group": "manifest",
       "had_baseline": false,
       "id": "nims",
-      "outcome": "fetch_failed",
+      "outcome": "no_baseline",
       "url": "https://www.fema.gov/sites/default/files/2020-07/fema_nims_doctrine-2017.pdf"
     },
     {
       "group": "manifest",
       "had_baseline": false,
       "id": "cisa-cpg",
-      "outcome": "fetch_failed",
+      "outcome": "no_baseline",
       "url": "https://www.cisa.gov/sites/default/files/2023-03/CISA_CPG_REPORT_v1.0.1_FINAL.pdf"
     },
     {
@@ -458,14 +458,21 @@
       "id": "45-cfr-164",
       "outcome": "unchanged",
       "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-09-10/title-45.xml?part=164"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": true,
+      "id": "nist-sp-800-53-r5",
+      "outcome": "unchanged",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
     }
   ],
   "totals": {
     "archive_unreadable": 0,
-    "changed": 5,
-    "fetch_failed": 3,
-    "no_baseline": 1,
-    "total": 63,
+    "changed": 7,
+    "fetch_failed": 1,
+    "no_baseline": 2,
+    "total": 64,
     "unchanged": 54,
     "unreadable_json": 0,
     "watch_path_missing": 0

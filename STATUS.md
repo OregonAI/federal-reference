@@ -1,6 +1,6 @@
 # STATUS — Federal Reference — instruments Oregon must comply with
 
-Generated 2026-11-12. Non-authoritative; see DISCLAIMER.md.
+Generated 2026-12-02. Non-authoritative; see DISCLAIMER.md.
 
 ## Documents by type
 
