@@ -947,6 +947,7 @@ sources:
       a large one. Full text is never mirrored.
 
   - id: nims
+    sha256: "63e02b44a7d46e3533784eed14c2bc97c03421c3e33a20195dc28318cd2e8822"
     url: https://www.fema.gov/sites/default/files/2020-07/fema_nims_doctrine-2017.pdf
     format: pdf
     instrument_kind: agency_guidance
@@ -965,6 +966,7 @@ sources:
       earlier edition must not resolve to this document.
 
   - id: cisa-cpg
+    sha256: "3da8253568f2ba6253b4a1e63ec658bf6109f90035d13f1874bcb910680c4110"
     url: https://www.cisa.gov/sites/default/files/2023-03/CISA_CPG_REPORT_v1.0.1_FINAL.pdf
     format: pdf
     instrument_kind: agency_guidance
