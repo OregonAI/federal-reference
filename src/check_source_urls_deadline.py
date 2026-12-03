@@ -54,7 +54,12 @@ def main() -> int:
     check("unchecked URLs reported with a ::warning", "::warning" in out and "6" in out)
     check("never claims every URL is reachable after a partial run",
           "Every source_url this corpus publishes is reachable" not in out)
-    check("no request may outlive the deadline", all(t <= 35 for _, t in seen))
+    # A request started just before the deadline must get the full per-request timeout.
+    # Shortening it to the time left would turn a healthy-but-slow URL into a timeout,
+    # i.e. into a "dead link" the deadline itself manufactured. scheduled.yml's
+    # timeout-minutes covers the deadline plus one full request.
+    check("a request started before the deadline keeps the full 90 s timeout",
+          all(t == 90 for _, t in seen))
 
     rc, out, seen = run(urls, {}, deadline_s=None)
     check("no deadline: every URL is fetched", len(seen) == 10 and rc == 0)

@@ -101,7 +101,7 @@ def main(urls: dict[str, list[str]] | None = None, fetch=_fetch, clock=time.mono
             continue
         known = KNOWN_BLOCKED.get(urllib.parse.urlsplit(url).hostname or "")
         try:
-            code = fetch(url, 90 if remaining is None else min(90, remaining))
+            code = fetch(url, 90)
         except Exception as e:                       # noqa: BLE001 — reported, not raised
             print(f"  FAIL  {url}\n          {type(e).__name__}: {e}  ({len(ids)} document(s))")
             bad.append(url)
