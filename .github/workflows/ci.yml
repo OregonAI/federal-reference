@@ -222,6 +222,10 @@ jobs:
       # so this is the hermetic, synthetic-fixture proof, same shape as check_issuing_body.py.
       - name: A short-but-structured cfr_part must not be flagged as scanned or broken
         run: python3 src/check_extraction_guard.py
+      # #122: hermetic proof (fake fetcher, fake clock, no network) that check_source_urls.py
+      # stops by its own deadline and reports the URLs it did not reach as "could not check".
+      - name: The source-URL check must stop by its own deadline, and a dead link must still fail
+        run: python3 src/check_source_urls_deadline.py
       # #111: `ingest_instruments.py --check` reported pl-113-128, pl-115-224 and
       # irs-pub-1075 as drifted when nothing had -- it compared a fresh, UNANCHORED
       # extraction to the committed, ANCHORED document, for the three ids anchor_sections.py
