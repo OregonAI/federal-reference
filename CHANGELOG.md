@@ -68,6 +68,27 @@ Repo-curation dates only — official effective dates live in frontmatter.
   and oregon-audits need verbatim copies before siblings can derive these ids.**
 
 ### Source-Updated
+- 2026-12-02 — **Weekly `amended-on` job (run 46877184754): 7 stale sections cleared by re-pinning
+  `45-cfr-160` and `45-cfr-164` to eCFR as of 2026-11-30** (manifest `source_url` moved from
+  2026-09-10; 2026-11-30 is eCFR's `up_to_date_as_of` for title 45; parts re-ingested with
+  `ingest_instruments.py --only <id> --refetch`, held sections re-split with
+  `split_cfr_sections.py --part-id <id>`). Re-measured locally: the same 7 STALE sections as the
+  run log, all now `2026-11-19` (45 CFR 160.103 from `2026-05-26`; 164.502, 164.512, 164.520 from
+  `2024-06-25`; 164.501, 164.514, 164.524 from `2016-12-30`). **The regulatory text of no held
+  section changed.** What eCFR changed on 2026-11-19 is one line per amended section, "Link to
+  an amendment published at 91 FR <page>, Nov. 19, 2026." (160.103 and 164.501: 91 FR 74962;
+  164.502 and 164.512: 74963; 164.514 and 164.520: 74964; 164.524: 74965), which is how eCFR
+  marks an amendment that is published but not yet incorporated into the text. The rule's title
+  and effective date are not identified: eCFR's version metadata and the notes carry only the
+  Federal Register page and publication date. The part documents also gain the same note on the
+  authority citations of both parts (91 FR 74962), on 164.506 (74963) and 164.532 (74968), and
+  **a placeholder heading eCFR now publishes, "§ 164.525 xxx", with only its amendment link
+  (91 FR 74968)** -- mirrored as published in `45-cfr-164` (extent 41 -> 42 sections); it has no
+  section document because nothing cites it. No section was removed, reserved or renumbered.
+  The other 12 held sections of part 164 keep their text and only carry the new `as_of`,
+  `retrieved` and `source_sha256`, because they share the re-pinned part snapshot. **Expect these parts
+  to go stale again when eCFR incorporates the amendment**; that re-ingest is the one that will
+  change law text.
 - 2026-11-18 — **Weekly `amended-on` job (run 43976984344): 5 stale sections cleared by re-pinning
   `45-cfr-84`, `7-cfr-210`, `7-cfr-220`, `7-cfr-225`, `7-cfr-226` to eCFR as of 2026-11-17**
   (manifest `source_url` moved from 2026-08-31; parts re-ingested with `ingest_instruments.py

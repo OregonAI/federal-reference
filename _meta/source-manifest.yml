@@ -1090,8 +1090,8 @@ sources:
   # ADR-0006 now holds cited U.S. Code sections on demand, but this issue's own scope is the
   # two regulations, and adding the statute is a separate judgement this PR does not make.
   - id: "45-cfr-160"
-    sha256: "c915d1143599d47dd65b8233a4f7f5a449e444981e161215736793d9c6d31de6"
-    url: "https://www.ecfr.gov/api/versioner/v1/full/2026-09-10/title-45.xml?part=160"
+    sha256: "331f2c9bf7cd4cba1109bca5dcc7e789d74f4e745ca190f4c5f802260caaa410"
+    url: "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-45.xml?part=160"
     format: "xml"
     instrument_kind: "cfr_part"
     citation: "45 CFR 160"
@@ -1114,8 +1114,8 @@ sources:
     reproduction_basis: "17 U.S.C. § 105 — edition of the CFR published by the U.S. government"
 
   - id: "45-cfr-164"
-    sha256: "bdaba263f49afd5dd9eb2af416662fa6f8223e12b87c355a5cfcea18b990b5be"
-    url: "https://www.ecfr.gov/api/versioner/v1/full/2026-09-10/title-45.xml?part=164"
+    sha256: "d2d882c4b4f926772122d59344833dea4301af719e2ec30d8ef91ba25542e054"
+    url: "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-45.xml?part=164"
     format: "xml"
     instrument_kind: "cfr_part"
     citation: "45 CFR 164"

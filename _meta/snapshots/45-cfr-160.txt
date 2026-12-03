@@ -1,6 +1,6 @@
 ### PART 160—GENERAL ADMINISTRATIVE REQUIREMENTS
 
-Authority:42 U.S.C. 1302(a); 42 U.S.C. 1320d-1320d-9; sec. 264, Pub. L. 104-191, 110 Stat. 2033-2034 (42 U.S.C. 1320d-2 (note)); 5 U.S.C. 552; secs. 13400-13424, Pub. L. 111-5, 123 Stat. 258-279; and sec. 1104 of Pub. L. 111-148, 124 Stat. 146-154.
+Authority:42 U.S.C. 1302(a); 42 U.S.C. 1320d-1320d-9; sec. 264, Pub. L. 104-191, 110 Stat. 2033-2034 (42 U.S.C. 1320d-2 (note)); 5 U.S.C. 552; secs. 13400-13424, Pub. L. 111-5, 123 Stat. 258-279; and sec. 1104 of Pub. L. 111-148, 124 Stat. 146-154. Link to an amendment published at 91 FR 74962, Nov. 19, 2026.
 
 Source:65 FR 82798, Dec. 28, 2000, unless otherwise noted.
 
@@ -20,6 +20,7 @@ The requirements of this subchapter implement sections 1171-1180 of the Social S
 [65 FR 82798, Dec. 28, 2000, as amended at 67 FR 53266, Aug. 14, 2002; 78 FR 5687, Jan. 25, 2013]
 
 ### § 160.103 Definitions.
+Link to an amendment published at 91 FR 74962, Nov. 19, 2026.
 Except as otherwise provided, the following definitions apply to this subchapter:
 Act means the Social Security Act.
 Administrative simplification provision means any requirement or prohibition established by:
