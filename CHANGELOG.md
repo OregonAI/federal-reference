@@ -6,6 +6,14 @@ Repo-curation dates only — official effective dates live in frontmatter.
 
 ## [Unreleased]
 
+### Fixed
+- 2026-12-03 -- **#122: the weekly `source-urls` job no longer gets killed by its own timeout.**
+  It was cancelled at 615 s of a 10-minute limit with no dead link (recent runs 514-577 s for
+  438 URLs, 430 of them on www.ecfr.gov). `timeout-minutes` is now 30, and
+  `check_source_urls.py` stops at its own 1500 s deadline and reports unreached URLs as
+  "could not check" (green plus `::warning`); a dead link found before the deadline still
+  fails. Proven by `src/check_source_urls_deadline.py`, added to ci.yml. Concurrency unchanged.
+
 ### Added
 - 2026-11-12 — **#42: NIST SP 800-53 Rev. 5 ingested in part, with 259 control documents.**
   Held documents cite it constantly and every citation resolved to nothing. `nist-sp-800-53-r5`
