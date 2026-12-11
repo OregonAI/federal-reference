@@ -67,10 +67,22 @@ def pub_class(name: str, text: str, m: re.Match) -> str:
         v = re.match(r"FIPS\s*(?:PUB\s*)?140\s*[-\u2010\u2011\u2013]\s*(\d)", here, re.I)
         return f"140-{v.group(1)}" if v else "unversioned"
     if name == "NIST SP 800-63":
-        v = re.match(r"800[-\u2011 ]?63(?:-(\d))?([A-C])?(?:-(\d))?(?![0-9A-Za-z])", here, re.I)
+        # Read from the document's own words with its OWN expressions (not federal_ids.py's), so the
+        # classification stays an independent cross-check. Revision 3 is written as `-3`, as
+        # `Revision 3` / `Rev. 3`, and in the csrc address `/800-63/3/`; a suffix of any other shape
+        # is `unreadable`, never "unversioned" (review of #42: those were counted as naming no
+        # edition and answered with -4).
+        dash = "-\u2010\u2011\u2013"
+        v = re.match(rf"800[{dash} ]?63(?:[{dash}](\d))?([A-C])?(?:[{dash}](\d))?(?![0-9A-Za-z])", here, re.I)
         if not v:
             return "other"
         rev, vol = v.group(1) or v.group(3), (v.group(2) or "").upper()
+        tail = text[m.start() + v.end():m.start() + v.end() + 40]
+        if not rev:
+            t = re.match(r"[\s,(:]*Rev(?:ision|\.)?\s*(\d)(?![0-9A-Za-z])|/(\d)/?(?![0-9A-Za-z])", tail, re.I)
+            rev = (t.group(1) or t.group(2)) if t else None
+        if re.match(rf"[{dash}]\w|\.\d", text[m.start() + v.end():m.start() + v.end() + 2]):
+            return f"63{vol} unreadable suffix"
         return f"63{vol}-{rev}" if rev else f"63{vol} unversioned"
     return "n/a"
 

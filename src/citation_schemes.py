@@ -63,7 +63,7 @@ _sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 # ADR-0004/-0006 exist to refuse. RANGE and LIST_SEC are still NOT imported, for the
 # reason above: this resolver builds them per PART.
 from federal_ids import (FIPS_140, MAX_RANGE, NIST_800_53, NIST_800_63, NIST_CONTROL, USC,  # noqa: E402
-                         nist_800_53)
+                         fips_140, nist_800_53, nist_800_63)
 
 INSTRUMENTS = pathlib.Path(__file__).resolve().parent.parent / "instruments"
 
@@ -741,9 +741,8 @@ register_scheme("nist-sp-800-53", NIST_800_53, resolver=_nist)
 # citation of the other.
 
 
-def _fips_140(m, nodes=None):
-    held = {v: f"fips-140-{v}" for v in ("3", "2") if f"fips-140-{v}" in HELD}
-    ver = m.group("ver")
+def _fips_140_one(ver, held):
+    """(ids, note) for ONE edition named (a digit) or none named (None)."""
     if ver is None:
         if not held:
             return [], "no edition of FIPS 140 is held by this corpus."
@@ -766,6 +765,19 @@ def _fips_140(m, nodes=None):
           "editions differ in what they require.")
 
 
+def _fips_140(m, nodes=None):
+    # EVERY edition the string names, not only the first (`FIPS 140-2 or 140-3` answers both).
+    held = {v: f"fips-140-{v}" for v in ("3", "2") if f"fips-140-{v}" in HELD}
+    ids: list[str] = []
+    notes: list[str] = []
+    for ver in fips_140(m.string):
+        got, note = _fips_140_one(ver, held)
+        ids += [i for i in got if i not in ids]
+        if note:
+            notes.append(note)
+    return ids, " ".join(notes) or None
+
+
 register_scheme("nist-fips-140", FIPS_140, resolver=_fips_140)
 
 # What NIST says of each SP 800-63 publication the corpus does NOT hold, read off NIST's own pages
@@ -776,30 +788,37 @@ _ISO_QUOTE = ("its PDF quotes a definition from ISO/IEC 9241-11 in its own body,
               "been decided (docs/adr/0008)")
 _SP_800_63_NOT_HELD = {
     ("", "3"): ("SP 800-63-3", "10.6028/NIST.SP.800-63-3", True),
-    ("A", "3"): ("SP 800-63A", "10.6028/NIST.SP.800-63a", True),
-    ("B", "3"): ("SP 800-63B", "10.6028/NIST.SP.800-63b", True),
-    ("C", "3"): ("SP 800-63C", "10.6028/NIST.SP.800-63c", True),
+    ("A", "3"): ("SP 800-63A (the -3 edition)", "10.6028/NIST.SP.800-63a", True),
+    ("B", "3"): ("SP 800-63B (the -3 edition)", "10.6028/NIST.SP.800-63b", True),
+    ("C", "3"): ("SP 800-63C (the -3 edition)", "10.6028/NIST.SP.800-63c", True),
     ("B", "4"): ("SP 800-63B-4", "10.6028/NIST.SP.800-63b-4", False),
     ("C", "4"): ("SP 800-63C-4", "10.6028/NIST.SP.800-63c-4", False),
 }
 _SP_800_63_HELD = {("", "4"): "nist-sp-800-63-4", ("A", "4"): "nist-sp-800-63a-4"}
 
 
-def _sp_800_63(m, nodes=None):
-    vol = (m.group("vol") or "").upper()
-    rev = m.group("r1") or m.group("r2")
-    held = {k: v for k, v in _SP_800_63_HELD.items() if v in HELD}
-    held_list = ", ".join(f"{v} ({HELD[v].get('citation')})" for v in held.values()) or "none"
+def _sp_800_63_one(vol, rev, unreadable, held, held_list):
+    """(ids, note) for ONE SP 800-63 citation."""
+    if unreadable:
+        return [], (
+            f"SP 800-63{vol}: the edition is written in a way that cannot be read (an unknown "
+            f"suffix, or two different revisions at once), so it is not returned. Held SP 800-63 "
+            f"publications: {held_list}; none is returned for a citation whose edition is unknown.")
     if rev is None:
+        # NO EDITION IS NOT -4. Every held citer predates SP 800-63-4 (July 2025), so -4 is not the
+        # edition any of them cited; the citer's edition is not stated, and the held one is named
+        # rather than returned (review of #42, supervisor's ruling).
         if (vol, "4") in held:
-            return [held[(vol, "4")]], (
-                f"the citation names no edition of SP 800-63{vol}; the only edition held is "
-                f"SP 800-63{vol}-4 (July 2025), which superseded SP 800-63-3 on 2025-08-01. A "
-                f"requirement written before then meant 800-63-3, which is not held (docs/adr/0008); "
-                f"this text is not necessarily what it cited.")
+            return [], (
+                f"the citation names no edition of SP 800-63{vol}, and the citer's edition is not "
+                f"stated, so nothing is returned. The only edition held is {held[(vol, '4')]} "
+                f"(SP 800-63{vol}-4, July 2025), which superseded SP 800-63-3 on 2025-08-01; it is "
+                f"not returned because a requirement written before then meant 800-63-3, which is "
+                f"not held (docs/adr/0008). Cite the edition (`NIST SP 800-63{vol}-4`) to read it.")
         why = _SP_800_63_NOT_HELD.get((vol, "4"))
         return [], (
-            f"SP 800-63{vol} (no edition named) is not held. {why[0] if why else ''} is published by "
+            f"SP 800-63{vol} (no edition named, so the citer's edition is not stated) is not held. "
+            f"{why[0] if why else ''} is published by "
             f"NIST at https://doi.org/{why[1] if why else '10.6028/NIST.SP.800-63-4'} but {_ISO_QUOTE}. "
             f"Held SP 800-63 publications: {held_list}.")
     if (vol, rev) in held:
@@ -814,6 +833,20 @@ def _sp_800_63(m, nodes=None):
         f"{name} is NOT held. {gone}Read it at https://doi.org/{doi}; {_ISO_QUOTE}. "
         f"Held SP 800-63 publications: {held_list}; those are a different edition and are not an "
         f"answer to a citation of {name}.")
+
+
+def _sp_800_63(m, nodes=None):
+    # EVERY SP 800-63 citation in the string, not only the first.
+    held = {k: v for k, v in _SP_800_63_HELD.items() if v in HELD}
+    held_list = ", ".join(f"{v} ({HELD[v].get('citation')})" for v in held.values()) or "none"
+    ids: list[str] = []
+    notes: list[str] = []
+    for vol, rev, unreadable in nist_800_63(m.string):
+        got, note = _sp_800_63_one(vol, rev, unreadable, held, held_list)
+        ids += [i for i in got if i not in ids]
+        if note:
+            notes.append(note)
+    return ids, " ".join(notes) or None
 
 
 register_scheme("nist-sp-800-63", NIST_800_63, resolver=_sp_800_63)

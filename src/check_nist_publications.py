@@ -217,17 +217,130 @@ def test_resolution() -> None:
     ids, note = resolve("NIST SP 800-63B, Section 5.1.1.2, Memorized Secret Verifiers")
     check("an unversioned volume the corpus does not hold resolves to nothing, naming 63B-4 as unheld",
           ids == [] and "800-63B" in note and "not held" in note.lower(), f"{ids} {note}")
-    ids, note = resolve("NIST SP 800-63 defines three Authenticator Assurance Levels")
-    check("`800-63` with no edition returns the held base volume and says what edition that is",
-          ids == ["nist-sp-800-63-4"] and "no edition" in note.lower() and "800-63-3" in note
-          and "not held" in note.lower(), f"{ids} {note}")
-    ids, note = resolve("NIST SP 800-63A for identity proofing")
-    check("`800-63A` with no edition returns the held 63A-4 and says so",
-          ids == ["nist-sp-800-63a-4"] and "no edition" in note.lower(), f"{ids} {note}")
+    # S1 (review of #42, supervisor's ruling; the owner may reverse it): a citation naming NO
+    # edition of SP 800-63 is refused. Every held citer predates -4 (July 2025), so -4 is not
+    # what any of them cited, and answering with it is the substitution the corpus refuses.
+    for c in ("NIST SP 800-63 defines three Authenticator Assurance Levels",
+              "NIST SP 800-63A for identity proofing"):
+        ids, note = resolve(c)
+        vol = "A" if "800-63A" in c else ""
+        check(f"{c!r}: no edition named, so nothing is returned (not answered with -4)",
+              ids == [], f"{ids} {note}")
+        check(f"{c!r}: the note names the held -4 edition and says the citer's edition is not stated",
+              f"nist-sp-800-63{vol.lower()}-4" in note and "not stated" in note.lower()
+              and "not returned" in note.lower(), note)
     ids, note = resolve("NIST SP 800-53 Rev. 5 AC-2")
     check("an SP 800-53 citation is not caught by the 800-63 or FIPS 140 schemes",
           ids == ["nist-sp-800-53-r5.ac-2"], f"{ids} {note}")
 
+
+# The real citation, as ARC-AMPE prints it (instruments/arc-ampe.md, the reference list). It names
+# -3 twice, once as "800-63-3" and once in the csrc address (".../sp/800-63/3/final"); it was
+# answered with -4 before the review of #42.
+ARC_AMPE_800_63 = ("NIST SP 800-63-3, Digital Identity Guidelines, March 2, 2020, available at:\n"
+                   "https://csrc.nist.gov/publications/detail/sp/800-63/3/final.")
+# Every other way a citer writes revision 3 (or an edition this resolver cannot read): the
+# review of #42 found each one answered with -4. U+2011 is a non-breaking hyphen, U+2013 an en dash.
+REV3_FORMS = (
+    "NIST SP 800-63 Revision 3",
+    "SP 800-63, Revision 3",
+    "800-63 rev. 3",
+    "800-63 rev 3",
+    "NIST Special Publication 800-63, Revision 3",
+    "NIST SP 800-63\u20133",
+    "800\u201163\u20113",
+    "NIST SP 800-63\u20103",
+    "NIST SP 800-63A Revision 3",
+    "NIST SP 800-63B, Rev. 3",
+    "https://csrc.nist.gov/publications/detail/sp/800-63/3/final.",
+    "https://csrc.nist.gov/pubs/sp/800/63/3/final, NIST SP 800-63/3/",
+    ARC_AMPE_800_63,
+)
+UNREADABLE_SUFFIXES = ("NIST SP 800-63-33", "NIST SP 800-63-x", "SP 800-63-3x", "NIST SP 800-63.3",
+                       "NIST SP 800-63A-pre", "NIST SP 800-63-4-draft")
+
+
+def test_revision_3_in_every_form() -> None:
+    """M2 (review of #42): a citation that names revision 3 in ANY form is refused by name and
+    never answered with -4; a suffix the grammar cannot read refuses instead of degrading to
+    "no edition". Each string below was answered with nist-sp-800-63-4 before the fix."""
+    from corpus_toolkit import config as cfg
+    from corpus_toolkit.mcp.framework import CorpusFramework
+    from federal_ids import candidates
+
+    arc = (ROOT / "instruments" / "arc-ampe.md").read_text(encoding="utf-8")
+    flat = " ".join(arc.split())
+    check("the fixture is the real ARC-AMPE citation (it is in the held document, line-wrapped)",
+          " ".join(ARC_AMPE_800_63.split()) in flat)
+
+    fw = CorpusFramework(cfg.load("_meta/corpus.yml"))
+    fw.search_corpus = lambda *a, **k: []
+
+    for c in REV3_FORMS:
+        r = fw.resolve_citation(c)
+        ids, note = [m["id"] for m in r.get("matches", [])], (r.get("note") or "")
+        check(f"{c[:50]!r}: refused by name, never answered with -4",
+              ids == [] and "800-63" in note and "not held" in note.lower() and "-3" in note
+              and "withdrawn" in note.lower(), f"{ids} {note[:160]}")
+        got = candidates(c)
+        check(f"{c[:50]!r}: derives the -3 id (absent from the index: a correct miss), never -4",
+              not any(i.startswith("nist-sp-800-63") and i.endswith("-4") for i in got)
+              and any(i.startswith("nist-sp-800-63") and i.endswith("-3") for i in got), str(got))
+    for c in UNREADABLE_SUFFIXES:
+        r = fw.resolve_citation(c)
+        ids, note = [m["id"] for m in r.get("matches", [])], (r.get("note") or "")
+        check(f"{c!r}: an edition suffix that cannot be read refuses, it does not become 'no edition'",
+              ids == [] and "cannot be read" in note.lower() and "not returned" in note.lower(), f"{ids} {note[:160]}")
+        check(f"{c!r}: derives no SP 800-63 id", not any(i.startswith("nist-sp-800-63") for i in candidates(c)),
+              str(candidates(c)))
+    # The forms that DO name -4 still resolve, so the new forms did not make the grammar refuse the held ones.
+    for c, want in (("NIST SP 800-63 Revision 4", ["nist-sp-800-63-4"]),
+                    ("NIST SP 800-63\u20134", ["nist-sp-800-63-4"]),
+                    ("https://pages.nist.gov/800-63-4/", ["nist-sp-800-63-4"]),
+                    ("NIST SP 800-63A rev. 4", ["nist-sp-800-63a-4"])):
+        r = fw.resolve_citation(c)
+        check(f"{c!r}: names -4 and resolves to {want}", [m["id"] for m in r.get("matches", [])] == want,
+              str(r.get("matches")) + (r.get("note") or ""))
+
+
+def test_mixed_strings() -> None:
+    """S6 (review of #42): one string can name two standards, or two editions of one. Every named
+    thing gets its own answer; none is dropped because another came first."""
+    from corpus_toolkit import config as cfg
+    from corpus_toolkit.mcp.framework import CorpusFramework
+    from federal_ids import candidates
+
+    fw = CorpusFramework(cfg.load("_meta/corpus.yml"))
+    fw.search_corpus = lambda *a, **k: []
+
+    def resolve(c: str):
+        r = fw.resolve_citation(c)
+        return [m["id"] for m in r.get("matches", [])], (r.get("note") or "")
+
+    for c, want in (("NIST SP 800-63-4 and FIPS 140-2", ["fips-140-2", "nist-sp-800-63-4"]),
+                    ("FIPS 140-3 and NIST SP 800-63A-4", ["fips-140-3", "nist-sp-800-63a-4"]),
+                    ("NIST SP 800-63-3 and FIPS 140-2", ["fips-140-2", "nist-sp-800-63-3"]),
+                    ("FIPS 140-2 or 140-3", ["fips-140-2", "fips-140-3"]),
+                    ("FIPS 140-3, 140-2", ["fips-140-3", "fips-140-2"]),
+                    ("FIPS 140-2 and FIPS PUB 140-3", ["fips-140-2", "fips-140-3"]),
+                    ("NIST SP 800-63-4 or SP 800-63A-4", ["nist-sp-800-63-4", "nist-sp-800-63a-4"])):
+        got = candidates(c)
+        check(f"{c!r}: derives every id named, {want}", sorted(got) == sorted(want), str(got))
+    for c, want in (("NIST SP 800-63-4 and FIPS 140-2", {"fips-140-2", "nist-sp-800-63-4"}),
+                    ("FIPS 140-2 or 140-3", {"fips-140-2", "fips-140-3"}),
+                    ("FIPS 140-3 and NIST SP 800-63A-4", {"fips-140-3", "nist-sp-800-63a-4"}),
+                    ("NIST SP 800-63-4 or SP 800-63A-4", {"nist-sp-800-63-4", "nist-sp-800-63a-4"})):
+        ids, note = resolve(c)
+        check(f"{c!r}: resolves to both answers", set(ids) == want and len(ids) == len(want), f"{ids} {note[:120]}")
+    ids, note = resolve("NIST SP 800-63-3 and FIPS 140-2")
+    check("a held edition and a refused one in one string: the held one is returned, the refusal is said",
+          ids == ["fips-140-2"] and "800-63-3" in note and "not held" in note.lower(), f"{ids} {note[:200]}")
+    ids, note = resolve("NIST SP 800-63-3 or SP 800-63A-4")
+    check("the second of two 800-63 citations is not dropped (-3 refused by name, 63A-4 returned)",
+          ids == ["nist-sp-800-63a-4"] and "800-63-3" in note and "not held" in note.lower(), f"{ids} {note[:200]}")
+    ids, note = resolve("FIPS 140-1 or 140-2")
+    check("an unheld edition beside a held one: held returned, 140-1 refused by name",
+          ids == ["fips-140-2"] and "140-1" in note and "not held" in note.lower(), f"{ids} {note[:200]}")
 
 def test_federal_ids() -> None:
     """The cross-corpus contract: a sibling derives an id from the citation string alone, and
@@ -258,6 +371,8 @@ def test_federal_ids() -> None:
 def main() -> int:
     test_federal_ids()
     test_resolution()
+    test_revision_3_in_every_form()
+    test_mixed_strings()
     test_whole_publication_split_check()
     test_split_word_second_pass()
     test_held_publications()

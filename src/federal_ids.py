@@ -182,23 +182,69 @@ _NIST_TAIL_STOP = re.compile(r"\b(?:FIPS|SP|NIST|ISO|CJIS|IRS|CFR|C\.F\.R\.|OMB|
 # the substitution this file exists to refuse.
 FIPS_140 = re.compile(
     r"(?:\bNIST\s+)?\bFIPS(?:\s+PUBS?)?\s*140(?:\s*[-\u2010\u2011\u2013]\s*(?P<ver>\d))?(?![0-9A-Za-z])", re.I)
+# A second edition in the same breath: `FIPS 140-2 or 140-3`, `FIPS 140-3, 140-2`, `FIPS 140-2 and
+# FIPS PUB 140-3`. Anchored at the end of the previous edition; the word `FIPS` is optional.
+FIPS_140_AND = re.compile(
+    r"\A\s*(?:(?:,|;|/|\bor\b|\band\b)\s*)+(?:(?:NIST\s+)?FIPS(?:\s+PUBS?)?\s*)?"
+    r"140\s*[-\u2010\u2011\u2013]\s*(?P<ver>\d)(?![0-9A-Za-z])", re.I)
+
+
+def fips_140(citation: str) -> list:
+    """Every FIPS 140 edition a string names, in order, without repeats: a digit string for a
+    named edition and None once for a citation that names no edition. [] if it names no FIPS 140.
+    Shared by candidates() and federal-reference's own resolver, so a string such as `FIPS 140-2
+    or 140-3` is answered for both editions and cannot be answered for the first alone."""
+    out: list = []
+    for m in FIPS_140.finditer(citation):
+        ver = m.group("ver")
+        if ver not in out:
+            out.append(ver)
+        end = m.end()
+        while ver:
+            more = FIPS_140_AND.match(citation[end:])
+            if not more:
+                break
+            ver, end = more.group("ver"), end + more.end()
+            if ver not in out:
+                out.append(ver)
+    return out
+
 
 # `NIST SP 800-63-4`, `SP 800-63A-4`, `800-63B-4`, the withdrawn `800-63-3` and `800-63-3A` (the
 # volume letter sits either side of the revision), and the series name `800-63` with no edition.
-# `800-63Bsup1` (a supplement) is not matched. The id is `nist-sp-800-63[abc]-<rev>`; no edition
-# derives nothing.
+# `800-63Bsup1` (a supplement) is not matched. The id is `nist-sp-800-63[abc]-<rev>`.
+#
+# REVISION 3 IS NAMED IN MORE WAYS THAN `-3` (review of #42). The hyphen before a revision is any
+# of `- U+2010 U+2011 U+2013`; `Revision 3`, `Rev. 3` and `rev 3` name it (`r3`); so does the csrc
+# address `.../sp/800-63/3/final` (`r4`). Every one of these used to degrade to "no edition" and be
+# answered with -4. A suffix the grammar cannot read (`800-63-33`, `800-63-x`, `800-63.3`) is
+# reported as unreadable by nist_800_63(), never as "no edition".
+_D = "-\u2010\u2011\u2013"
 NIST_800_63 = re.compile(
     r"(?:NIST\s*(?:Special\s+Publications?\s*|SP\s*)?|Special\s+Publications?\s*|\bSP\s*)?"
-    r"(?<![0-9A-Za-z-])800[-\u2011]63(?:-(?P<r1>\d))?(?P<vol>[A-C])?(?:-(?P<r2>\d))?(?![0-9A-Za-z])", re.I)
+    rf"(?<![0-9A-Za-z-])800[{_D}]63(?:[{_D}](?P<r1>\d))?(?P<vol>[A-C])?(?:[{_D}](?P<r2>\d))?"
+    r"(?:[\s,(:]*Rev(?:ision|\.)?\s*(?P<r3>\d)|/(?P<r4>\d)/?)?(?![0-9A-Za-z])", re.I)
+# What may not follow a reading of the edition: a further dash-and-word or a `.digit` means the
+# string carries a suffix the grammar did not consume.
+_SP63_JUNK = re.compile(rf"[{_D}]\w|\.\d")
 
 
-def nist_800_63(citation: str):
-    """(volume letter or "", revision or None) for the first SP 800-63 citation in the string,
-    or None. Shared by candidates() and federal-reference's own resolver."""
-    m = NIST_800_63.search(citation)
-    if not m:
-        return None
-    return (m.group("vol") or "").upper(), m.group("r1") or m.group("r2")
+def nist_800_63(citation: str) -> list:
+    """Every SP 800-63 citation in the string, in order, without repeats, each as
+    (volume letter or "", revision or None, unreadable). `revision` is None for a citation naming
+    no edition; `unreadable` is True when the edition is written in a way the grammar cannot read
+    (an unknown suffix, or two different revisions at once), in which case `revision` is None and
+    the citation must be REFUSED, not treated as naming no edition. [] if it names no SP 800-63.
+    Shared by candidates() and federal-reference's own resolver."""
+    out: list = []
+    for m in NIST_800_63.finditer(citation):
+        revs = {m.group(g) for g in ("r1", "r2", "r3", "r4") if m.group(g)}
+        unreadable = len(revs) > 1 or bool(_SP63_JUNK.match(citation[m.end():]))
+        rev = None if unreadable else (revs.pop() if revs else None)
+        item = ((m.group("vol") or "").upper(), rev, unreadable)
+        if item not in out:
+            out.append(item)
+    return out
 
 
 def nist_800_53(citation: str):
@@ -351,13 +397,10 @@ def candidates(citation: str) -> list[str]:
         pub = f"nist-sp-800-53-r{rev}"
         return [f"{pub}.{cid}" for cid in ctrls] or [pub]
 
-    m = FIPS_140.search(c)
-    if m:
-        return [f"fips-140-{m.group('ver')}"] if m.group("ver") else []
-
-    sp63 = nist_800_63(c)
-    if sp63:
-        vol, rev = sp63
-        return [f"nist-sp-800-63{vol.lower()}-{rev}"] if rev else []
-
-    return []
+    # FIPS 140 and SP 800-63 together, so a string naming both (or two editions of one) derives
+    # every id it names, not the first family's alone. A citation naming no edition, or an edition
+    # written in a way the grammar cannot read, derives nothing.
+    fips, sp63 = fips_140(c), nist_800_63(c)
+    ids = [f"fips-140-{v}" for v in fips if v]
+    ids += [f"nist-sp-800-63{vol.lower()}-{rev}" for vol, rev, _ in sp63 if rev]
+    return list(dict.fromkeys(ids))
