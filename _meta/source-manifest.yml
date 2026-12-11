@@ -1193,3 +1193,167 @@ sources:
       Rev. 5 in all but two places (IRS Pub 1075 once and CJIS SP 6.1 once name Rev. 4); Rev. 4 is
       a different edition and is not held. 800-53A and 800-53B are different publications and are
       not held. Nothing here is marked superseded or withdrawn.
+
+  # #42 (continued) -- FIPS 140 and NIST SP 800-63, the rest of what documents already held cite.
+  # Admitted on the same ground as nist-sp-800-53-r5 above: required by documents ALREADY HELD
+  # (the operator's 2026-09-12 ruling on #42), so no intake `signal` is recorded. Each is held as
+  # a WHOLE publication (nothing is cut out), at the edition the held documents actually cite, and
+  # the revision is in the id. Re-measured 2026-12-10 over the 451 held documents: FIPS 140 is
+  # named 59 times (CJIS SP 6.1 38, IRS Pub 1075 12, 6 CFR 37 9), as 140-3 (6 CFR 37; CJIS in two
+  # places), 140-2 (CJIS, 29 places) and unversioned (IRS Pub 1075, CJIS); SP 800-63 is
+  # named 50 times (IRS Pub 1075 15, 49 CFR 580 and 580.3 20, 6 CFR 37 7, CJIS 6, ARC-AMPE 2),
+  # almost all as 800-63-3 and its parts A, B and C, and once (CJIS) as 800-63-4.
+  #
+  # NOT HELD, AND WHY (ADR-0008): the five SP 800-63 publications whose PDF quotes a sentence of
+  # ISO/IEC 9241-11 in its own body (800-63-3, 63A, 63B and 63C of 2017/2020, and 63B-4 and 63C-4
+  # of 2025). Whether a one-sentence attributed quotation of a third party's definition inside a
+  # NIST publication keeps that publication reproducible whole is not decided by ADR-0002 or
+  # ADR-0007, so those six are not ingested; they wait for the owner. See docs/adr/0008.
+  - id: "fips-140-3"
+    url: "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.140-3.pdf"
+    format: "pdf"
+    pdf_engine: "pypdf+pdftotext+joins"
+    instrument_kind: "nist_publication"
+    citation: "FIPS 140-3"
+    title: "Security Requirements for Cryptographic Modules"
+    version: "140-3"
+    # "March 22, 2019", printed on the cover and in the announcement; NIST's page of record gives
+    # the same Date Published.
+    amended_on: "2019-03-22"
+    why: >
+      Required by documents already held: 6 CFR 37 (which incorporates it by reference at
+      Appendix A to Subpart A and requires Level 2 to Level 4 modules, 9 mentions), and CJIS SP 6.1
+      (which sets 21 September 2026 as the end of FIPS 140-2 certificates and requires 140-3).
+      IRS Pub 1075 and CJIS also say "FIPS 140" with no number; this is the edition now in force.
+    reproduction_basis: >
+      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on 2026-12-10
+      against the publication itself and not assumed from its issuer. Checked: the 11-page PDF
+      names NIST (Information Technology Laboratory) as its author and the Secretary of Commerce as
+      its approving authority under 15 U.S.C. § 278g-3, prints "This publication is available free
+      of charge from: https://doi.org/10.6028/NIST.FIPS.140-3", and prints no copyright notice and
+      no restriction on redistribution. Reproduced: everything the PDF prints, and nothing it does
+      not. NOT reproduced, and not in the PDF: the security requirements themselves. FIPS 140-3
+      (sections 2 and 3.2) adopts ISO/IEC 19790:2012(E) as the technical requirements and
+      ISO/IEC 24759:2017(E) as the test requirements, and names them without carrying any of their
+      text; both are third-party standards (ADR-0002: incorporated text does not become
+      reproducible by being pointed at), so a reader who wants the module requirements must obtain
+      those two standards, and the NIST SP 800-140 documents that modify them (named in sections
+      3.3 and 3.4, not held here).
+    sha256: "1bea83ab304bb8dbb219a0b4d86812f1ee1c46f44080dae202968c5c804ffd40"
+    notes: >
+      NIST's page of record (https://csrc.nist.gov/pubs/fips/140-3/final, read 2026-12-10) lists
+      the DOI https://doi.org/10.6028/NIST.FIPS.140-3 and this nvlpubs.nist.gov PDF as the
+      publication, gives Date Published March 22, 2019, "Supersedes FIPS 140-2 (12/03/2002)", and
+      states nothing superseding FIPS 140-3. 11 pages. NIST's copyright and licensing policy page
+      was not read: the one address tried returned 404 and no other was guessed.
+
+  - id: "fips-140-2"
+    url: "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.140-2.pdf"
+    format: "pdf"
+    pdf_engine: "pypdf+pdftotext+joins"
+    instrument_kind: "nist_publication"
+    citation: "FIPS 140-2"
+    title: "Security Requirements for Cryptographic Modules"
+    version: "140-2"
+    # The held PDF is headed "FIPS PUB 140-2 CHANGE NOTICES (12-03-2002)": Change Notice 2. It was
+    # issued May 25, 2001; 2002-12-03 is the date of the text held.
+    amended_on: "2002-12-03"
+    status: "superseded"
+    superseded_by: "fips-140-3"
+    superseded_by_citation: "FIPS 140-3"
+    supersession_note: >
+      FIPS 140-3 (March 22, 2019), held here as fips-140-3, states that it "supersedes FIPS 140-2,
+      Security Requirements for Cryptographic Modules, in its entirety", and NIST's page of record
+      lists FIPS 140-3 as superseding this publication. This text is held because CJIS SP 6.1
+      cites FIPS 140-2 by name in 29 places, and a citation to 140-2 is not answered by
+      the 140-3 text (FIPS 140-3 says it aligns with ISO/IEC 19790:2012 and adds non-invasive
+      physical requirements). The same CJIS policy says FIPS 140-2
+      certificates "will not be acceptable after September 21, 2026"; whether any given module
+      certificate is still valid is a question for NIST's validated-modules lists, not this document.
+    not_included: "Annexes A to D of FIPS 140-2 are separate PDFs on NIST's site and are not in the document at the source URL"
+    why: >
+      Required by documents already held: CJIS SP 6.1 names FIPS 140-2 29 times
+      (authenticator, encryption-in-transit and wireless requirements, its Appendix G.2 explainer,
+      and its list of incorporated standards). Held as superseded, never as current.
+    reproduction_basis: >
+      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on 2026-12-10
+      against the publication itself and not assumed from its issuer. Checked: the 69-page PDF is
+      "Issued May 25, 2001" by NIST (Information Technology Laboratory) after approval by the
+      Secretary of Commerce, with Change Notices to 12-03-2002; it prints no copyright notice and
+      no restriction on redistribution. Its cover notes a Government Printing Office edition "for
+      sale by" the National Technical Information Service, which is a price and not a restriction
+      on reproduction. The PDF marks no passage as another party's text. OPEN FOR THE OWNER, and
+      not decided here: four glossary entries (Protection Profile, Target of Evaluation, TOE
+      Security Functions, TOE Security Policy) define Common Criteria (ISO/IEC 15408) terms; the PDF
+      neither quotes nor attributes them, and whether their wording tracks the Common Criteria text
+      was not checked, because that text is not on a NIST host. Everything the PDF prints is
+      reproduced; Annexes A to D, published separately, are not in this document.
+    sha256: "b883f1f3cbd10e9ca41b9c01ab4ba1f968b6e60759f2b8e29682c8a214133bdc"
+    notes: >
+      NIST's page of record (https://csrc.nist.gov/pubs/fips/140-2/upd2/final, read 2026-12-10)
+      lists this PDF and DOI https://doi.org/10.6028/NIST.FIPS.140-2, Date Published "May 25, 2001
+      (Change Notice 2, 12/3/2002)", and "Superseded By: FIPS 140-3"; it gives no withdrawal date
+      and none is stated here. 69 pages.
+
+  - id: "nist-sp-800-63-4"
+    url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-4.pdf"
+    format: "pdf"
+    pdf_engine: "pypdf+pdftotext+joins"
+    instrument_kind: "nist_publication"
+    citation: "NIST SP 800-63-4"
+    title: "Digital Identity Guidelines"
+    version: "Rev. 4"
+    # The PDF prints "July 2025" and no day; amended_on stays unset rather than invent one.
+    printed_date: "July 2025"
+    why: >
+      Required by a document already held: CJIS SP 6.1 names "NIST Special Publications 800-63-4
+      Digital Identity Guidelines" as a source of its authentication requirements. It is also the
+      edition that supersedes 800-63-3, which most held documents (IRS Pub 1075, 49 CFR 580, 6 CFR
+      37, ARC-AMPE) cite and which is NOT held (docs/adr/0008).
+    reproduction_basis: >
+      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on 2026-12-10
+      against the publication itself. Its Authority statement (PDF page 3) reads "This publication
+      may be used by nongovernmental organizations on a voluntary basis and is not subject to
+      copyright in the United States. Attribution would, however, be appreciated by NIST." Four of
+      its authors are named with contractor affiliations (Electrosoft); the statement is NIST's own
+      for the publication as a whole. Checked for third-party text: the body names ISO/IEC 27001 and
+      ISO/IEC 9241-11 only in bibliographic form, its quotations are of NIST's own words or of
+      Executive Order 13681 (a U.S. government work), and it quotes no definition or passage from
+      any other party. Reproduced whole.
+    sha256: "71ceafc5652fc4656b86cee357da685064d426b79f38710bbb7faccf76a9c1ae"
+    notes: >
+      NIST's page of record (https://csrc.nist.gov/pubs/sp/800/63/4/final, read 2026-12-10) lists
+      the DOI https://doi.org/10.6028/NIST.SP.800-63-4 and this nvlpubs.nist.gov PDF, Date
+      Published "July 2025", "Supersedes SP 800-63-3 (03/02/2020)". 96 pages. It is the base
+      volume; 800-63A-4 is held, 800-63B-4 and 800-63C-4 are not (docs/adr/0008).
+
+  - id: "nist-sp-800-63a-4"
+    url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a-4.pdf"
+    format: "pdf"
+    pdf_engine: "pypdf+pdftotext+joins"
+    instrument_kind: "nist_publication"
+    citation: "NIST SP 800-63A-4"
+    title: "Digital Identity Guidelines: Identity Proofing and Enrollment"
+    version: "Rev. 4"
+    printed_date: "July 2025"
+    why: >
+      Required by documents already held: IRS Pub 1075 names "NIST Special Publications 800-63 and
+      800-63A" for identity-proofing assurance levels, and the 800-63 suite is cited as a whole by
+      IRS Pub 1075, 6 CFR 37 and CJIS SP 6.1. This is the identity-proofing volume of the edition
+      NIST has in force.
+    reproduction_basis: >
+      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on 2026-12-10
+      against the publication itself. Its Authority statement (PDF page 3) reads "This publication
+      may be used by nongovernmental organizations on a voluntary basis and is not subject to
+      copyright in the United States. Attribution would, however, be appreciated by NIST." Some
+      authors are named with contractor affiliations (Cacapon Cyber Solutions, Altmode Networks,
+      Calvert Consulting); the statement is NIST's own for the publication as a whole. Checked for
+      third-party text: ISO/IEC 9241-11, 16982, 25060, 19795 and 30107-3 are named and cited as
+      standards its requirements must conform to, and ISO/IEC 9241-11 is paraphrased ("focuses on
+      the users, goals, and context of use") and not quoted; no definition or passage of another
+      party is quoted. Reproduced whole.
+    sha256: "673303ac62904bf486571f5e49fd1043ec3632109e8fd81da785a62f8dc4d15c"
+    notes: >
+      NIST's page of record (https://csrc.nist.gov/pubs/sp/800/63/a/4/final, read 2026-12-10) lists
+      the DOI https://doi.org/10.6028/NIST.SP.800-63a-4 and this nvlpubs.nist.gov PDF, Date
+      Published "July 2025", "Supersedes SP 800-63A (03/02/2020)". 114 pages.
