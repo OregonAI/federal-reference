@@ -62,7 +62,8 @@ _sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 # or the two can disagree about which section a citation names -- the exact substitution
 # ADR-0004/-0006 exist to refuse. RANGE and LIST_SEC are still NOT imported, for the
 # reason above: this resolver builds them per PART.
-from federal_ids import MAX_RANGE, NIST_800_53, NIST_CONTROL, USC, nist_800_53  # noqa: E402
+from federal_ids import (FIPS_140, MAX_RANGE, NIST_800_53, NIST_800_63, NIST_CONTROL, USC,  # noqa: E402
+                         nist_800_53)
 
 INSTRUMENTS = pathlib.Path(__file__).resolve().parent.parent / "instruments"
 
@@ -724,3 +725,95 @@ def _nist(m, nodes=None):
 
 
 register_scheme("nist-sp-800-53", NIST_800_53, resolver=_nist)
+
+
+# --------------------------------------------------------------------------- FIPS 140, SP 800-63
+# #42 (continued). The two grammars (FIPS_140, NIST_800_63) are federal_ids.py's, the SAME
+# patterns the sibling-facing candidates() uses, so a sibling and this resolver cannot disagree
+# about what was cited. That file is the three-repo, byte-identical contract, so this change
+# obliges two propagation PRs (executive-regulatory-frameworks and oregon-audits); check_citations.py
+# requires every held document's id to be derivable from its own citation, which is why the
+# branch could not be left out.
+#
+# THE EDITION IS PART OF THE IDENTITY, as for SP 800-53 above. FIPS 140-2 and 140-3 differ (140-3
+# adopts ISO/IEC 19790:2012), and SP 800-63-3 (withdrawn 2025-08-01) and 800-63-4 differ in what
+# they require of identity proofing and authenticators, so neither is ever the answer to a
+# citation of the other.
+
+
+def _fips_140(m, nodes=None):
+    held = {v: f"fips-140-{v}" for v in ("3", "2") if f"fips-140-{v}" in HELD}
+    ver = m.group("ver")
+    if ver is None:
+        if not held:
+            return [], "no edition of FIPS 140 is held by this corpus."
+        return list(held.values()), (
+            "the citation names no edition of FIPS 140, so both held editions are returned: "
+            + " and ".join(f"FIPS 140-{v} ({i})" for v, i in held.items())
+            + ". FIPS 140-3 is the edition in force; FIPS 140-2 is superseded by it. Which one a "
+              "requirement meant depends on when it was written; this resolver cannot tell.")
+    if ver in held:
+        if ver == "2":
+            return [held[ver]], (
+                "FIPS 140-2 is superseded by FIPS 140-3; the text returned is the superseded "
+                "edition, which is what the citation names. FIPS 140-3 is "
+                + ("held as fips-140-3." if "3" in held else "not held."))
+        return [held[ver]], None
+    return [], (
+        f"FIPS 140-{ver} is not held. This corpus holds "
+        + (" and ".join(f"FIPS 140-{v}" for v in held) or "no edition of FIPS 140")
+        + "; a citation to another edition is never answered by one of those, because the "
+          "editions differ in what they require.")
+
+
+register_scheme("nist-fips-140", FIPS_140, resolver=_fips_140)
+
+# What NIST says of each SP 800-63 publication the corpus does NOT hold, read off NIST's own pages
+# of record on 2026-12-10 (the csrc.nist.gov page for each, which lists the DOI). `why` is the
+# reason it is not held; see docs/adr/0008-fips-140-and-sp-800-63.md.
+_ISO_QUOTE = ("its PDF quotes a definition from ISO/IEC 9241-11 in its own body, and whether this "
+              "corpus may reproduce a NIST publication that carries a third-party quotation has not "
+              "been decided (docs/adr/0008)")
+_SP_800_63_NOT_HELD = {
+    ("", "3"): ("SP 800-63-3", "10.6028/NIST.SP.800-63-3", True),
+    ("A", "3"): ("SP 800-63A", "10.6028/NIST.SP.800-63a", True),
+    ("B", "3"): ("SP 800-63B", "10.6028/NIST.SP.800-63b", True),
+    ("C", "3"): ("SP 800-63C", "10.6028/NIST.SP.800-63c", True),
+    ("B", "4"): ("SP 800-63B-4", "10.6028/NIST.SP.800-63b-4", False),
+    ("C", "4"): ("SP 800-63C-4", "10.6028/NIST.SP.800-63c-4", False),
+}
+_SP_800_63_HELD = {("", "4"): "nist-sp-800-63-4", ("A", "4"): "nist-sp-800-63a-4"}
+
+
+def _sp_800_63(m, nodes=None):
+    vol = (m.group("vol") or "").upper()
+    rev = m.group("r1") or m.group("r2")
+    held = {k: v for k, v in _SP_800_63_HELD.items() if v in HELD}
+    held_list = ", ".join(f"{v} ({HELD[v].get('citation')})" for v in held.values()) or "none"
+    if rev is None:
+        if (vol, "4") in held:
+            return [held[(vol, "4")]], (
+                f"the citation names no edition of SP 800-63{vol}; the only edition held is "
+                f"SP 800-63{vol}-4 (July 2025), which superseded SP 800-63-3 on 2025-08-01. A "
+                f"requirement written before then meant 800-63-3, which is not held (docs/adr/0008); "
+                f"this text is not necessarily what it cited.")
+        why = _SP_800_63_NOT_HELD.get((vol, "4"))
+        return [], (
+            f"SP 800-63{vol} (no edition named) is not held. {why[0] if why else ''} is published by "
+            f"NIST at https://doi.org/{why[1] if why else '10.6028/NIST.SP.800-63-4'} but {_ISO_QUOTE}. "
+            f"Held SP 800-63 publications: {held_list}.")
+    if (vol, rev) in held:
+        return [held[(vol, rev)]], None
+    name, doi, withdrawn = _SP_800_63_NOT_HELD.get((vol, rev), (f"SP 800-63{vol}-{rev}", None, False))
+    if doi is None:
+        return [], (f"SP 800-63{vol}-{rev} is not held and is not an edition of SP 800-63 this "
+                    f"corpus knows. Held SP 800-63 publications: {held_list}.")
+    gone = (f"{name} was withdrawn by NIST on August 1, 2025 and superseded by SP 800-63{vol}-4. "
+            if withdrawn else "")
+    return [], (
+        f"{name} is NOT held. {gone}Read it at https://doi.org/{doi}; {_ISO_QUOTE}. "
+        f"Held SP 800-63 publications: {held_list}; those are a different edition and are not an "
+        f"answer to a citation of {name}.")
+
+
+register_scheme("nist-sp-800-63", NIST_800_63, resolver=_sp_800_63)

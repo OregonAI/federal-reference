@@ -124,12 +124,25 @@ def split_word_problems(py_lines: list[str], pop_lines: list[str]) -> list[str]:
     return found
 
 
-def held_split_words(raw_path: Path, engine: str) -> str | None:
+def split_words_in(raw_path: Path, engine: str) -> list[str]:
+    """Every word `engine` leaves split, over EVERY page, judged against poppler's reading of the
+    same page (see split_word_problems). For a publication held whole (FIPS 140, SP 800-63)."""
+    from ingest_instruments import pdf_pages
+    pages, pop = pdf_pages(raw_path, engine), pdf_pages(raw_path, "pdftotext")
+    return [f"p.{n}: {x}" for n, (py, pp) in enumerate(zip(pages, pop), 1)
+            for x in split_word_problems(py, pp)]
+
+
+def held_split_words(raw_path: Path, engine: str, whole: bool = False) -> str | None:
     """For an entry that opts into poppler's reading (`pdf_engine: pypdf+pdftotext`): None if no
     word on a held page is still split where poppler reads it whole, else a description. Pages
     after the catalog-closing REFERENCES heading are not held and not checked."""
     if engine == "pypdf":
         return None
+    if whole:
+        bad = split_words_in(raw_path, engine)
+        return (f"{len(bad)} word(s) still split where pdftotext reads them whole: "
+                f"{'; '.join(bad[:5])}") if bad else None
     from ingest_instruments import pdf_pages
     from nist_controls import CATALOG_START, is_catalog_end
     pages, pop = pdf_pages(raw_path, engine), pdf_pages(raw_path, "pdftotext")
@@ -207,6 +220,14 @@ def main() -> int:
             print(f"  FAIL  {sid}: {problem}")
             fails.append(sid)
             continue
+        if got == expect and kind == "nist_publication":
+            # Held whole, through poppler's repair of pypdf's split words: the comparison above is
+            # the extractor against itself, so the split-word check is the independent half.
+            problem = held_split_words(raw_path, src.get("pdf_engine", "pypdf"), whole=True)
+            if problem:
+                print(f"  FAIL  {sid}: {problem}")
+                fails.append(sid)
+                continue
         if got == expect:
             print(f"  ok    {sid}: {len(expect):>7,} tokens match the raw {fmt}")
             continue

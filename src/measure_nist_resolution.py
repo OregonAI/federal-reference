@@ -57,6 +57,24 @@ def mention_class(text: str, m: re.Match) -> str:
     return {"5": "rev5", "4": "rev4", None: "unversioned"}.get(rev, "other-rev")
 
 
+def pub_class(name: str, text: str, m: re.Match) -> str:
+    """The edition a FIPS 140 or SP 800-63 mention names (`140-2`, `63-3`, `63B-4`, `unversioned`),
+    read from the document's own words (the issue's regex stops before a spaced hyphen or a
+    trailing edition, so the text is re-read from the start of the match); 800-53 keeps
+    mention_class()."""
+    here = text[m.start():m.end() + 8]
+    if name == "FIPS 140":
+        v = re.match(r"FIPS\s*(?:PUB\s*)?140\s*[-\u2010\u2011\u2013]\s*(\d)", here, re.I)
+        return f"140-{v.group(1)}" if v else "unversioned"
+    if name == "NIST SP 800-63":
+        v = re.match(r"800[-\u2011 ]?63(?:-(\d))?([A-C])?(?:-(\d))?(?![0-9A-Za-z])", here, re.I)
+        if not v:
+            return "other"
+        rev, vol = v.group(1) or v.group(3), (v.group(2) or "").upper()
+        return f"63{vol}-{rev}" if rev else f"63{vol} unversioned"
+    return "n/a"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -97,7 +115,7 @@ def main() -> int:
         for doc_id, text in docs:
             spans = [x.span() for x in rx.finditer(text)]
             for k, m in enumerate(rx.finditer(text)):
-                cls = mention_class(text, m) if name == "NIST SP 800-53" else "n/a"
+                cls = mention_class(text, m) if name == "NIST SP 800-53" else pub_class(name, text, m)
                 # The window is the mention in its own words, cut at the neighbouring mentions
                 # of the same publication so one citation's window cannot answer for another.
                 lo = max(m.start() - 30, spans[k - 1][1] if k else 0)
@@ -115,6 +133,9 @@ def main() -> int:
             for cls in ("rev5", "unversioned", "rev4", "other-rev", "different-publication"):
                 if by_class[cls]:
                     print(f"      {cls:22} {by_class[cls]:4} mentions, {resolved[cls]:4} resolve")
+        else:
+            for cls, n in sorted(by_class.items()):
+                print(f"      {cls:22} {n:4} mentions, {resolved[cls]:4} resolve")
         print(f"      by document: {dict(per_doc.most_common())}")
 
     print("\nCONTROL-ID COVERAGE (not mention-level resolution): control ids cited in documents that "

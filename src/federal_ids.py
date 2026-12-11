@@ -174,6 +174,33 @@ NIST_CONTROL = re.compile(r"(?<![A-Za-z0-9.])(?P<fam>[A-Z]{2})-(?P<num>\d{1,2})"
 _NIST_TAIL_STOP = re.compile(r"\b(?:FIPS|SP|NIST|ISO|CJIS|IRS|CFR|C\.F\.R\.|OMB|PUB)\b")
 
 
+# `FIPS 140-3`, `FIPS PUB 140-3 Level 2`, `NIST FIPS PUB 140-3`, CJIS's `FIPS 140 -2` and
+# `FIPS 140 \u2013 2`. #42. THE EDITION IS PART OF THE ID, for CJIS's reason: FIPS 140-3 adopts
+# ISO/IEC 19790:2012 and is not FIPS 140-2, so a citation to 140-2 derives `fips-140-2` and one
+# to 140-1 derives `fips-140-1` (absent from the index: a correct miss). A citation naming no
+# edition derives nothing -- a sibling cannot tell which was meant, and picking the held one is
+# the substitution this file exists to refuse.
+FIPS_140 = re.compile(
+    r"(?:\bNIST\s+)?\bFIPS(?:\s+PUBS?)?\s*140(?:\s*[-\u2010\u2011\u2013]\s*(?P<ver>\d))?(?![0-9A-Za-z])", re.I)
+
+# `NIST SP 800-63-4`, `SP 800-63A-4`, `800-63B-4`, the withdrawn `800-63-3` and `800-63-3A` (the
+# volume letter sits either side of the revision), and the series name `800-63` with no edition.
+# `800-63Bsup1` (a supplement) is not matched. The id is `nist-sp-800-63[abc]-<rev>`; no edition
+# derives nothing.
+NIST_800_63 = re.compile(
+    r"(?:NIST\s*(?:Special\s+Publications?\s*|SP\s*)?|Special\s+Publications?\s*|\bSP\s*)?"
+    r"(?<![0-9A-Za-z-])800[-\u2011]63(?:-(?P<r1>\d))?(?P<vol>[A-C])?(?:-(?P<r2>\d))?(?![0-9A-Za-z])", re.I)
+
+
+def nist_800_63(citation: str):
+    """(volume letter or "", revision or None) for the first SP 800-63 citation in the string,
+    or None. Shared by candidates() and federal-reference's own resolver."""
+    m = NIST_800_63.search(citation)
+    if not m:
+        return None
+    return (m.group("vol") or "").upper(), m.group("r1") or m.group("r2")
+
+
 def nist_800_53(citation: str):
     """(revision or None, release_suffix, [control ids]) for the first SP 800-53 citation in the
     string, or None if it names no 800-53 at all (800-53A/B do not count). `revision` is None for
@@ -323,5 +350,14 @@ def candidates(citation: str) -> list[str]:
             return []
         pub = f"nist-sp-800-53-r{rev}"
         return [f"{pub}.{cid}" for cid in ctrls] or [pub]
+
+    m = FIPS_140.search(c)
+    if m:
+        return [f"fips-140-{m.group('ver')}"] if m.group("ver") else []
+
+    sp63 = nist_800_63(c)
+    if sp63:
+        vol, rev = sp63
+        return [f"nist-sp-800-63{vol.lower()}-{rev}"] if rev else []
 
     return []
