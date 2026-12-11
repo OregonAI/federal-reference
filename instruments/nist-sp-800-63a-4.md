@@ -17,18 +17,32 @@ reproduction_basis: '17 U.S.C. § 105 — work of the U.S. government (NIST), de
   may be used by nongovernmental organizations on a voluntary basis and is not subject to copyright in
   the United States. Attribution would, however, be appreciated by NIST." Some authors are named with
   contractor affiliations (Cacapon Cyber Solutions, Altmode Networks, Calvert Consulting); the statement
-  is NIST''s own for the publication as a whole. Checked for third-party text: ISO/IEC 9241-11, 16982,
+  is NIST''s own for the publication as a whole. NIST''s "Copyright, Fair Use, and Licensing Statements"
+  was READ on 2026-12-10 (ADR-0008 records the two requests; both pages were fetched again on 2026-12-11
+  and are held, as _meta/snapshots/nist-licensing-technical-series.txt (the page the doi.org address lands
+  on) and _meta/snapshots/nist-licensing-statements.txt (the fuller page it links), recorded with their
+  hashes in _meta/nist-pages-read.yml). The DOI the PDF links, https://doi.org/10.6028/NIST-TECHPUBS.CROSSMARK-POLICY,
+  resolves to NIST''s "NIST Technical Series Publications" page, whose "Copyright, Use, and Licensing"
+  paragraph, and the fuller statements page it links (https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications,
+  section "NIST Technical Series Publications"), both read: "Works authored by NIST employees are not
+  subject to Copyright protection within the United States; foreign rights are reserved. To the extent
+  NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual,
+  paid-up, royalty-free, worldwide right to reprint works in all formats including print, electronically,
+  and online, and in all subsequent editions, and derivative works. Please use the recommended citation
+  format below followed by “Republished courtesy of the National Institute of Standards and Technology.”
+  Some works published by NIST may have been written by third parties and may be subject to copyright
+  protection." That statement restricts neither copying nor redistribution and asks for attribution; it
+  does not contradict holding the publication whole. Checked for third-party text: ISO/IEC 9241-11, 16982,
   25060, 19795 and 30107-3 are named and cited as standards its requirements must conform to, and in section
   8.1 ISO/IEC 9241-11 is paraphrased ("focuses on the users, goals, and context of use"). It carries ONE
   definition from another party, attributed to its source: the glossary entry "usability", "The extent
   to which a product can be used by specified users to achieve specified goals with effectiveness, efficiency,
-  and satisfaction in a specified context of use.", followed by "[ISO/IEC9241-11]" (PDF page 113). OPEN
-  FOR THE OWNER, and not decided here: whether that one attributed definition keeps the publication reproducible
-  whole is the question ADR-0008 puts for all eight SP 800-63 publications; this one is held pending the
-  owner''s ruling, on the recommendation recorded there. The PDF (page 3) also lists "NIST Technical Series
-  Policies / Copyright, Fair Use, and Licensing Statements", which its link annotation points at https://doi.org/10.6028/NIST-TECHPUBS.CROSSMARK-POLICY;
-  that statement was NOT read, and no claim here rests on it. The owner reads it before merge. Reproduced
-  whole.'
+  and satisfaction in a specified context of use.", followed by "[ISO/IEC9241-11]" (PDF page 113). Owner
+  decision, 2026-12-11 (federal-reference #132: "I accept your recommendation"): all eight SP 800-63 publications
+  are held whole, as full text, on three legs: the PDF prints that the publication "is not subject to
+  copyright in the United States"; NIST distributes each whole publication, free, at its DOI; and the
+  only third-party text is one short attributed ISO/IEC 9241-11 definition, quoted to discuss usability
+  and not incorporated as a requirement. ADR-0008 records the decision. Reproduced whole.'
 superseded_by: null
 source_url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a-4.pdf
 source_format: pdf
@@ -49,7 +63,7 @@ verified_by: ''
 - Version: Rev. 4
 - Text as of: 2026-12-10
 - Extent: 114 pages
-- Reproduction basis: 17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on 2026-12-10 against the publication itself. Its Authority statement (PDF page 3) reads "This publication may be used by nongovernmental organizations on a voluntary basis and is not subject to copyright in the United States. Attribution would, however, be appreciated by NIST." Some authors are named with contractor affiliations (Cacapon Cyber Solutions, Altmode Networks, Calvert Consulting); the statement is NIST's own for the publication as a whole. Checked for third-party text: ISO/IEC 9241-11, 16982, 25060, 19795 and 30107-3 are named and cited as standards its requirements must conform to, and in section 8.1 ISO/IEC 9241-11 is paraphrased ("focuses on the users, goals, and context of use"). It carries ONE definition from another party, attributed to its source: the glossary entry "usability", "The extent to which a product can be used by specified users to achieve specified goals with effectiveness, efficiency, and satisfaction in a specified context of use.", followed by "[ISO/IEC9241-11]" (PDF page 113). OPEN FOR THE OWNER, and not decided here: whether that one attributed definition keeps the publication reproducible whole is the question ADR-0008 puts for all eight SP 800-63 publications; this one is held pending the owner's ruling, on the recommendation recorded there. The PDF (page 3) also lists "NIST Technical Series Policies / Copyright, Fair Use, and Licensing Statements", which its link annotation points at https://doi.org/10.6028/NIST-TECHPUBS.CROSSMARK-POLICY; that statement was NOT read, and no claim here rests on it. The owner reads it before merge. Reproduced whole.
+- Reproduction basis: 17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on 2026-12-10 against the publication itself. Its Authority statement (PDF page 3) reads "This publication may be used by nongovernmental organizations on a voluntary basis and is not subject to copyright in the United States. Attribution would, however, be appreciated by NIST." Some authors are named with contractor affiliations (Cacapon Cyber Solutions, Altmode Networks, Calvert Consulting); the statement is NIST's own for the publication as a whole. NIST's "Copyright, Fair Use, and Licensing Statements" was READ on 2026-12-10 (ADR-0008 records the two requests; both pages were fetched again on 2026-12-11 and are held, as _meta/snapshots/nist-licensing-technical-series.txt (the page the doi.org address lands on) and _meta/snapshots/nist-licensing-statements.txt (the fuller page it links), recorded with their hashes in _meta/nist-pages-read.yml). The DOI the PDF links, https://doi.org/10.6028/NIST-TECHPUBS.CROSSMARK-POLICY, resolves to NIST's "NIST Technical Series Publications" page, whose "Copyright, Use, and Licensing" paragraph, and the fuller statements page it links (https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications, section "NIST Technical Series Publications"), both read: "Works authored by NIST employees are not subject to Copyright protection within the United States; foreign rights are reserved. To the extent NIST may assert rights outside of the United States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free, worldwide right to reprint works in all formats including print, electronically, and online, and in all subsequent editions, and derivative works. Please use the recommended citation format below followed by “Republished courtesy of the National Institute of Standards and Technology.” Some works published by NIST may have been written by third parties and may be subject to copyright protection." That statement restricts neither copying nor redistribution and asks for attribution; it does not contradict holding the publication whole. Checked for third-party text: ISO/IEC 9241-11, 16982, 25060, 19795 and 30107-3 are named and cited as standards its requirements must conform to, and in section 8.1 ISO/IEC 9241-11 is paraphrased ("focuses on the users, goals, and context of use"). It carries ONE definition from another party, attributed to its source: the glossary entry "usability", "The extent to which a product can be used by specified users to achieve specified goals with effectiveness, efficiency, and satisfaction in a specified context of use.", followed by "[ISO/IEC9241-11]" (PDF page 113). Owner decision, 2026-12-11 (federal-reference #132: "I accept your recommendation"): all eight SP 800-63 publications are held whole, as full text, on three legs: the PDF prints that the publication "is not subject to copyright in the United States"; NIST distributes each whole publication, free, at its DOI; and the only third-party text is one short attributed ISO/IEC 9241-11 definition, quoted to discuss usability and not incorporated as a requirement. ADR-0008 records the decision. Reproduced whole.
 
 
 _NON-AUTHORITATIVE copy. This is a federal requirement and carries penalties state policy does not — read it at the source URL before relying on it. This copy is the Rev. 4 edition held at the source URL, not necessarily NIST's current release, which is not necessarily the text in force when a rule citing it was written._
@@ -58,7 +72,10 @@ _NON-AUTHORITATIVE copy. This is a federal requirement and carries penalties sta
 > Publication date as the document prints it: July 2025.
 
 
-> **Whole publication.** Every page of the PDF at the source URL is reproduced below as extracted text, except that page numbers and any running header or footer repeated across the pages are removed (the first 2 pages, the cover and the title page, are kept as printed, with the publication number and title). Nothing else is added: no annex or companion document published separately is included.
+> **Whole publication.** Every page of the PDF at the source URL is reproduced below as extracted text, except what the extractor removes: a line that is only an Arabic page number (`12`, `Page 12`, `12 of 80`) at the head or foot of a page (among its first or last three lines), and a line repeated word for word among the first or last three lines of more than half the pages (a running header line or a repeated footer). **Not removed**, and left in the text as the PDF prints it: the second line of the running header, "Identity Proofing and Enrollment", which the text layer prints on nearly every page and which stays in the text as a line of its own 112 times (where a page breaks it can fall in the middle of a sentence); and the Roman page numbers of the front matter (i to viii), which stay as 8 lines of their own. Nothing is removed from the cover pages (the first 2 pages, the cover and the title page, are kept as printed, with the publication number and title). Nothing else is added to the text: no annex or companion document published separately is included.
+
+
+> **Recommended citation** (the form NIST's Technical Series statement asks for): Temoshok, D., Abruzzi, C., Choong, Y.-Y., Fenton, J.L., Galluzzo, R., LaSalle, C., Lefkovitz, N., Regenscheid, A., and Vachino, M. (2025), Digital Identity Guidelines: Identity Proofing and Enrollment, NIST Special Publication (SP) 800-63A-4, National Institute of Standards and Technology, https://doi.org/10.6028/NIST.SP.800-63A-4 (Accessed December 10, 2026). Republished courtesy of the National Institute of Standards and Technology.
 
 
 ## Full text

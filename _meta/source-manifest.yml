@@ -1207,14 +1207,12 @@ sources:
   # ARC-AMPE 2): 29 name 800-63-3 or its parts A, B and C (one of them only in a csrc address,
   # `.../sp/800-63/3/final`), 1 names 800-63-4 (CJIS) and 20 name no edition.
   #
-  # THE OPEN QUESTION (ADR-0008), for the owner: ALL EIGHT SP 800-63 publications (800-63-3, 63A,
-  # 63B and 63C of 2017/2020; 800-63-4, 63A-4, 63B-4 and 63C-4 of 2025) carry the same attributed
-  # definition of "usability" from ISO/IEC 9241-11, in a glossary entry or in a sentence of the
-  # body. Whether one attributed third-party definition inside a NIST publication keeps that
-  # publication reproducible whole is not decided by ADR-0002 or ADR-0007. TWO of the eight
-  # (800-63-4, 63A-4) are held below, pending the owner's ruling; the SIX others are not ingested.
-  # The recommendation (hold all eight whole) is a recommendation, not a decision. FIPS 140-2's
-  # four Common Criteria definitions are in the same open question. See docs/adr/0008.
+  # DECIDED (ADR-0008): ALL EIGHT SP 800-63 publications (800-63-3, 63A, 63B and 63C of 2017/2020;
+  # 800-63-4, 63A-4, 63B-4 and 63C-4 of 2025) carry the same attributed definition of "usability"
+  # from ISO/IEC 9241-11, in a glossary entry or in a sentence of the body. The owner decided on
+  # 2026-12-11 ("I accept your recommendation", #132) that all eight are held whole, on the three
+  # legs ADR-0008 records; the same ruling covers FIPS 140-2's four Common Criteria definitions.
+  # All eight are held below. Revision 3 was withdrawn by NIST on 2025-08-01 and is held as superseded.
   - id: "fips-140-3"
     url: "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.140-3.pdf"
     format: "pdf"
@@ -1231,28 +1229,46 @@ sources:
       Appendix A to Subpart A and requires Level 2 to Level 4 modules, 9 mentions), and CJIS SP 6.1
       (which sets 21 September 2026 as the end of FIPS 140-2 certificates and requires 140-3).
       IRS Pub 1075 and CJIS also say "FIPS 140" with no number; this is the edition now in force.
+    # NIST's recommended citation format (its Technical Series statement, held in
+    # _meta/snapshots/nist-licensing-statements.txt), built by build() from facts the PDF's cover prints
+    # (authors in the cover's order, year, series and number, DOI) and the access date (retrieved).
+    recommended_citation:
+      author_org: "Information Technology Laboratory"
+      year: "2019"
+      series: "Federal Information Processing Standards Publication (FIPS PUB) 140-3"
+      pid: "https://doi.org/10.6028/NIST.FIPS.140-3"
+    furniture_kept: >
+      the Roman page numbers of the front matter (i to vi), which stay as 6 lines of their
+      own
     reproduction_basis: >
-      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on 2026-12-10
-      against the publication itself and not assumed from its issuer. Checked: the 11-page PDF
-      names NIST (Information Technology Laboratory) as its author and the Secretary of Commerce as
-      its approving authority under 15 U.S.C. § 278g-3, prints "This publication is available free
-      of charge from: https://doi.org/10.6028/NIST.FIPS.140-3", and prints no copyright notice and
-      no restriction on redistribution. Reproduced: everything the PDF prints, and nothing it does
-      not. NOT reproduced, and not in the PDF: the security requirements themselves. FIPS 140-3
-      (sections 2 and 3.2) adopts ISO/IEC 19790:2012(E) as the technical requirements and
-      ISO/IEC 24759:2017(E) as the test requirements, and names them without carrying any of their
-      text; both are third-party standards (ADR-0002: incorporated text does not become
-      reproducible by being pointed at), so a reader who wants the module requirements must obtain
-      those two standards, and the NIST SP 800-140 documents that modify them (named in sections
-      3.3 and 3.4, not held here).
+      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on
+      2026-12-10 against the publication itself and not assumed from its issuer. Checked:
+      the 11-page PDF names NIST (Information Technology Laboratory) as its author and the
+      Secretary of Commerce as its approving authority under 15 U.S.C. § 278g-3, prints
+      "This publication is available free of charge from:
+      https://doi.org/10.6028/NIST.FIPS.140-3", and prints no copyright notice and no
+      restriction on redistribution. Reproduced: every page of the PDF as extracted text,
+      except the lines the note names as removed (Arabic page numbers, and lines repeated
+      word for word among the first or last three lines of most pages), and nothing the PDF
+      does not print. NOT reproduced, and not in the PDF: the security requirements
+      themselves. FIPS 140-3 (sections 2 and 3.2) adopts ISO/IEC 19790:2012(E) as the
+      technical requirements and ISO/IEC 24759:2017(E) as the test requirements, and names
+      them without carrying any of their text; both are third-party standards (ADR-0002:
+      incorporated text does not become reproducible by being pointed at), so a reader who
+      wants the module requirements must obtain those two standards, and the NIST SP 800-140
+      documents that modify them (named in sections 3.3 and 3.4, not held here).
     sha256: "1bea83ab304bb8dbb219a0b4d86812f1ee1c46f44080dae202968c5c804ffd40"
     notes: >
-      NIST's page of record (https://csrc.nist.gov/pubs/fips/140-3/final, read 2026-12-10) lists
-      the DOI https://doi.org/10.6028/NIST.FIPS.140-3 and this nvlpubs.nist.gov PDF as the
-      publication, gives Date Published March 22, 2019, "Supersedes FIPS 140-2 (12/03/2002)", and
-      states nothing superseding FIPS 140-3. 11 pages. NIST's copyright and licensing policy page
-      was not read (the one address tried, a guess and not a link the PDF prints, returned 404;
-      no other was guessed).
+      NIST's page of record (https://csrc.nist.gov/pubs/fips/140-3/final, read 2026-12-10)
+      lists the DOI https://doi.org/10.6028/NIST.FIPS.140-3 and this nvlpubs.nist.gov PDF as
+      the publication, gives Date Published March 22, 2019, "Supersedes FIPS 140-2
+      (12/03/2002)", and states nothing superseding FIPS 140-3. 11 pages. This PDF links no
+      licensing statement, and the guessed address tried at first returned 404 and was not
+      pursued. NIST's Technical Series statement was read later, from the address the SP
+      800-63-4 PDFs print (2026-12-10), and is held
+      (_meta/snapshots/nist-licensing-technical-series.txt, _meta/nist-pages-read.yml); the
+      FIPS basis rests on what this PDF prints, and the note carries the courtesy line as a
+      courtesy.
 
   - id: "fips-140-2"
     url: "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.140-2.pdf"
@@ -1283,30 +1299,46 @@ sources:
       Required by documents already held: CJIS SP 6.1 names FIPS 140-2 25 times (counted as in the
       supersession note; authenticator, encryption-in-transit and wireless requirements, its Appendix G.2 explainer,
       and its list of incorporated standards). Held as superseded, never as current.
+    # NIST's recommended citation format (its Technical Series statement, held in
+    # _meta/snapshots/nist-licensing-statements.txt), built by build() from facts the PDF's cover prints
+    # (authors in the cover's order, year, series and number, DOI) and the access date (retrieved).
+    recommended_citation:
+      author_org: "Information Technology Laboratory"
+      year: "2001"
+      series: "Federal Information Processing Standards Publication (FIPS PUB) 140-2, Change Notices (12-03-2002)"
+      # the PDF prints no DOI: the citation's PID is the source URL above
+    furniture_kept: >
+      the Roman page numbers of the front matter (i to viii), which stay as 8 lines of their
+      own
     reproduction_basis: >
-      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on 2026-12-10
-      against the publication itself and not assumed from its issuer. Checked: the 69-page PDF is
-      "Issued May 25, 2001" by NIST (Information Technology Laboratory) after approval by the
-      Secretary of Commerce, with Change Notices to 12-03-2002; it prints no copyright notice and
-      no restriction on redistribution. Its cover notes a Government Printing Office edition "for
-      sale by" the National Technical Information Service, which is a price and not a restriction
-      on reproduction. The PDF marks no passage as another party's text. OPEN FOR THE OWNER, and
-      not decided here (the same question as the SP 800-63 definition of "usability", ADR-0008):
-      the glossary carries four definitions of Common Criteria terms, which the PDF gives as its
-      own entries, two of them prefixed "used in the Common Criteria", and which it does not put in
-      quotation marks or attribute to a source. Quoted exactly: "Protection Profile: an
-      implementation-independent set of security requirements for a category of Targets of
-      Evaluation (TOEs) that meet specific consumer needs." (PDF page 15); "Target of Evaluation
-      (TOE): an information technology product or system and associated administrator and user
-      guidance documentation that is the subject of an evaluation." (PDF page 16); "TOE Security
-      Functions (TSF): used in the Common Criteria, a set of the TOE consisting of all hardware,
-      software, and firmware that must be relied upon for the correct enforcement of the TOE
-      Security Policy." (PDF page 16); "TOE Security Policy (TSP): used in the Common Criteria, a
-      set of rules that regulate how assets are managed, protected, and distributed within a
-      Target of Evaluation." (PDF page 16). Whether their wording tracks the Common Criteria text
-      (ISO/IEC 15408) was not checked, because that text is not on a NIST host. Everything the
-      PDF prints except page numbers is reproduced; Annexes A to D, published separately, are not
-      in this document.
+      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on
+      2026-12-10 against the publication itself and not assumed from its issuer. Checked:
+      the 69-page PDF is "Issued May 25, 2001" by NIST (Information Technology Laboratory)
+      after approval by the Secretary of Commerce, with Change Notices to 12-03-2002; it
+      prints no copyright notice and no restriction on redistribution. Its cover notes a
+      Government Printing Office edition "for sale by" the National Technical Information
+      Service, which is a price and not a restriction on reproduction. The PDF marks no
+      passage as another party's text. Owner decision, 2026-12-11 (federal-reference #132:
+      "I accept your recommendation"): the ruling that holds the SP 800-63 publications
+      whole despite one attributed ISO/IEC 9241-11 definition (ADR-0008) covers this
+      publication too, so it is held whole. The glossary carries four definitions of Common
+      Criteria terms, which the PDF gives as its own entries, two of them prefixed "used in
+      the Common Criteria", and which it does not put in quotation marks or attribute to a
+      source. Quoted exactly: "Protection Profile: an implementation-independent set of
+      security requirements for a category of Targets of Evaluation (TOEs) that meet
+      specific consumer needs." (PDF page 15); "Target of Evaluation (TOE): an information
+      technology product or system and associated administrator and user guidance
+      documentation that is the subject of an evaluation." (PDF page 16); "TOE Security
+      Functions (TSF): used in the Common Criteria, a set of the TOE consisting of all
+      hardware, software, and firmware that must be relied upon for the correct enforcement
+      of the TOE Security Policy." (PDF page 16); "TOE Security Policy (TSP): used in the
+      Common Criteria, a set of rules that regulate how assets are managed, protected, and
+      distributed within a Target of Evaluation." (PDF page 16). Whether their wording
+      tracks the Common Criteria text (ISO/IEC 15408) was not checked, because that text is
+      not on a NIST host. Every page of the PDF is reproduced as extracted text except the
+      lines the note names as removed (Arabic page numbers, and lines repeated word for word
+      among the first or last three lines of most pages); the Roman front-matter page
+      numbers stay; Annexes A to D, published separately, are not in this document.
     curator_notes:
       - >
         The statistical random number generator tests of Section 4.9.1, Power-Up Tests (the poker
@@ -1339,34 +1371,72 @@ sources:
       Required by a document already held: CJIS SP 6.1 names "NIST Special Publications 800-63-4
       Digital Identity Guidelines" as a source of its authentication requirements. It is also the
       edition that supersedes 800-63-3, which most held documents (IRS Pub 1075, 49 CFR 580, 6 CFR
-      37, ARC-AMPE) cite and which is NOT held (docs/adr/0008).
+      37, ARC-AMPE) cite and which is held as nist-sp-800-63-3, withdrawn by NIST on 2025-08-01
+      (docs/adr/0008).
+    # NIST's recommended citation format (its Technical Series statement, held in
+    # _meta/snapshots/nist-licensing-statements.txt), built by build() from facts the PDF's cover prints
+    # (authors in the cover's order, year, series and number, DOI) and the access date (retrieved).
+    recommended_citation:
+      authors:
+        - "David Temoshok"
+        - "Ryan Galluzzo"
+        - "Connie LaSalle"
+        - "Naomi Lefkovitz"
+        - "Andrew Regenscheid"
+        - "Yee-Yin Choong"
+        - "Diana Proud-Madruga"
+        - "Sarbari Gupta"
+      year: "2025"
+      series: "NIST Special Publication (SP) 800-63-4"
+      pid: "https://doi.org/10.6028/NIST.SP.800-63-4"
+    furniture_kept: >
+      the Roman page numbers of the front matter (i to vi), which stay as 6 lines of their
+      own
     reproduction_basis: >
-      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on 2026-12-10
-      against the publication itself. Its Authority statement (PDF page 3) reads "This publication
-      may be used by nongovernmental organizations on a voluntary basis and is not subject to
-      copyright in the United States. Attribution would, however, be appreciated by NIST." Four of
-      its authors are named with contractor affiliations (Electrosoft); the statement is NIST's own
-      for the publication as a whole. Checked for third-party text: the body names ISO/IEC 27001
-      and ISO/IEC 9241-11 in bibliographic form, and its quotations are of NIST's own words or of
-      Executive Order 13681 (a U.S. government work). It carries ONE definition from another party,
-      attributed to its source: the glossary entry "usability", "The extent to which a product can
-      be used by specified users to achieve specified goals with effectiveness, efficiency, and
-      satisfaction in a specified context of use.", followed by "[ISO/IEC9241-11]" (PDF page 93).
-      OPEN FOR THE OWNER, and not decided here: whether that one attributed definition keeps the
-      publication reproducible whole is the question ADR-0008 puts for all eight SP 800-63
-      publications; this one is held pending the owner's ruling, on the recommendation recorded
-      there (an NIST publication not subject to copyright in the United States, distributed whole
-      by NIST at its DOI, whose only third-party content is one attributed definition that cannot
-      be cut from a verbatim text). The PDF (page 3) also lists "NIST Technical Series Policies /
-      Copyright, Fair Use, and Licensing Statements", which its link annotation points at
-      https://doi.org/10.6028/NIST-TECHPUBS.CROSSMARK-POLICY; that statement was NOT read, and no
-      claim here rests on it. The owner reads it before merge. Reproduced whole.
+      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on
+      2026-12-10 against the publication itself. Its Authority statement (PDF page 3) reads
+      "This publication may be used by nongovernmental organizations on a voluntary basis
+      and is not subject to copyright in the United States. Attribution would, however, be
+      appreciated by NIST." Four of its authors are named with contractor affiliations
+      (Electrosoft); the statement is NIST's own for the publication as a whole. NIST's
+      "Copyright, Fair Use, and Licensing Statements" was READ on 2026-12-10 (ADR-0008
+      records the two requests; both pages were fetched again on 2026-12-11 and are held, as
+      _meta/snapshots/nist-licensing-technical-series.txt (the page the doi.org address
+      lands on) and _meta/snapshots/nist-licensing-statements.txt (the fuller page it
+      links), recorded with their hashes in _meta/nist-pages-read.yml). The DOI the PDF
+      links, https://doi.org/10.6028/NIST-TECHPUBS.CROSSMARK-POLICY, resolves to NIST's
+      "NIST Technical Series Publications" page, whose "Copyright, Use, and Licensing"
+      paragraph, and the fuller statements page it links
+      (https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications,
+      section "NIST Technical Series Publications"), both read: "Works authored by NIST
+      employees are not subject to Copyright protection within the United States; foreign
+      rights are reserved. To the extent NIST may assert rights outside of the United
+      States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free,
+      worldwide right to reprint works in all formats including print, electronically, and
+      online, and in all subsequent editions, and derivative works. Please use the
+      recommended citation format below followed by “Republished courtesy of the National
+      Institute of Standards and Technology.” Some works published by NIST may have been
+      written by third parties and may be subject to copyright protection." That statement
+      restricts neither copying nor redistribution and asks for attribution; it does not
+      contradict holding the publication whole. Checked for third-party text: the body names
+      ISO/IEC 27001 and ISO/IEC 9241-11 in bibliographic form, and its quotations are of
+      NIST's own words or of Executive Order 13681 (a U.S. government work). It carries ONE
+      definition from another party, attributed to its source: the glossary entry
+      "usability", "The extent to which a product can be used by specified users to achieve
+      specified goals with effectiveness, efficiency, and satisfaction in a specified
+      context of use.", followed by "[ISO/IEC9241-11]" (PDF page 93). Owner decision,
+      2026-12-11 (federal-reference #132: "I accept your recommendation"): all eight SP
+      800-63 publications are held whole, as full text, on three legs: the PDF prints that
+      the publication "is not subject to copyright in the United States"; NIST distributes
+      each whole publication, free, at its DOI; and the only third-party text is one short
+      attributed ISO/IEC 9241-11 definition, quoted to discuss usability and not
+      incorporated as a requirement. ADR-0008 records the decision. Reproduced whole.
     sha256: "71ceafc5652fc4656b86cee357da685064d426b79f38710bbb7faccf76a9c1ae"
     notes: >
       NIST's page of record (https://csrc.nist.gov/pubs/sp/800/63/4/final, read 2026-12-10) lists
       the DOI https://doi.org/10.6028/NIST.SP.800-63-4 and this nvlpubs.nist.gov PDF, Date
       Published "July 2025", "Supersedes SP 800-63-3 (03/02/2020)". 96 pages. It is the base
-      volume; 800-63A-4 is held, 800-63B-4 and 800-63C-4 are not (docs/adr/0008). The PDF prints
+      volume; 800-63A-4, 800-63B-4 and 800-63C-4 are held too (docs/adr/0008). The PDF prints
       "Approved by the NIST Editorial Review Board on 2025-04-28"; that is an approval, and the
       PDF prints no publication day.
 
@@ -1389,26 +1459,69 @@ sources:
       800-63A" for identity-proofing assurance levels, and the 800-63 suite is cited as a whole by
       IRS Pub 1075, 6 CFR 37 and CJIS SP 6.1. This is the identity-proofing volume of the edition
       NIST has in force.
+    # NIST's recommended citation format (its Technical Series statement, held in
+    # _meta/snapshots/nist-licensing-statements.txt), built by build() from facts the PDF's cover prints
+    # (authors in the cover's order, year, series and number, DOI) and the access date (retrieved).
+    recommended_citation:
+      authors:
+        - "David Temoshok"
+        - "Christine Abruzzi"
+        - "Yee-Yin Choong"
+        - "James L. Fenton"
+        - "Ryan Galluzzo"
+        - "Connie LaSalle"
+        - "Naomi Lefkovitz"
+        - "Andrew Regenscheid"
+        - "Maria Vachino"
+      year: "2025"
+      series: "NIST Special Publication (SP) 800-63A-4"
+      pid: "https://doi.org/10.6028/NIST.SP.800-63A-4"
+    furniture_kept: >
+      the second line of the running header, "Identity Proofing and Enrollment", which the
+      text layer prints on nearly every page and which stays in the text as a line of its
+      own 112 times (where a page breaks it can fall in the middle of a sentence); and the
+      Roman page numbers of the front matter (i to viii), which stay as 8 lines of their own
     reproduction_basis: >
-      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on 2026-12-10
-      against the publication itself. Its Authority statement (PDF page 3) reads "This publication
-      may be used by nongovernmental organizations on a voluntary basis and is not subject to
-      copyright in the United States. Attribution would, however, be appreciated by NIST." Some
-      authors are named with contractor affiliations (Cacapon Cyber Solutions, Altmode Networks,
-      Calvert Consulting); the statement is NIST's own for the publication as a whole. Checked for
-      third-party text: ISO/IEC 9241-11, 16982, 25060, 19795 and 30107-3 are named and cited as
-      standards its requirements must conform to, and in section 8.1 ISO/IEC 9241-11 is
-      paraphrased ("focuses on the users, goals, and context of use"). It carries ONE definition
-      from another party, attributed to its source: the glossary entry "usability", "The extent to
-      which a product can be used by specified users to achieve specified goals with effectiveness,
-      efficiency, and satisfaction in a specified context of use.", followed by "[ISO/IEC9241-11]"
-      (PDF page 113). OPEN FOR THE OWNER, and not decided here: whether that one attributed
-      definition keeps the publication reproducible whole is the question ADR-0008 puts for all
-      eight SP 800-63 publications; this one is held pending the owner's ruling, on the
-      recommendation recorded there. The PDF (page 3) also lists "NIST Technical Series Policies /
-      Copyright, Fair Use, and Licensing Statements", which its link annotation points at
-      https://doi.org/10.6028/NIST-TECHPUBS.CROSSMARK-POLICY; that statement was NOT read, and no
-      claim here rests on it. The owner reads it before merge. Reproduced whole.
+      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on
+      2026-12-10 against the publication itself. Its Authority statement (PDF page 3) reads
+      "This publication may be used by nongovernmental organizations on a voluntary basis
+      and is not subject to copyright in the United States. Attribution would, however, be
+      appreciated by NIST." Some authors are named with contractor affiliations (Cacapon
+      Cyber Solutions, Altmode Networks, Calvert Consulting); the statement is NIST's own
+      for the publication as a whole. NIST's "Copyright, Fair Use, and Licensing Statements"
+      was READ on 2026-12-10 (ADR-0008 records the two requests; both pages were fetched
+      again on 2026-12-11 and are held, as
+      _meta/snapshots/nist-licensing-technical-series.txt (the page the doi.org address
+      lands on) and _meta/snapshots/nist-licensing-statements.txt (the fuller page it
+      links), recorded with their hashes in _meta/nist-pages-read.yml). The DOI the PDF
+      links, https://doi.org/10.6028/NIST-TECHPUBS.CROSSMARK-POLICY, resolves to NIST's
+      "NIST Technical Series Publications" page, whose "Copyright, Use, and Licensing"
+      paragraph, and the fuller statements page it links
+      (https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications,
+      section "NIST Technical Series Publications"), both read: "Works authored by NIST
+      employees are not subject to Copyright protection within the United States; foreign
+      rights are reserved. To the extent NIST may assert rights outside of the United
+      States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free,
+      worldwide right to reprint works in all formats including print, electronically, and
+      online, and in all subsequent editions, and derivative works. Please use the
+      recommended citation format below followed by “Republished courtesy of the National
+      Institute of Standards and Technology.” Some works published by NIST may have been
+      written by third parties and may be subject to copyright protection." That statement
+      restricts neither copying nor redistribution and asks for attribution; it does not
+      contradict holding the publication whole. Checked for third-party text: ISO/IEC
+      9241-11, 16982, 25060, 19795 and 30107-3 are named and cited as standards its
+      requirements must conform to, and in section 8.1 ISO/IEC 9241-11 is paraphrased
+      ("focuses on the users, goals, and context of use"). It carries ONE definition from
+      another party, attributed to its source: the glossary entry "usability", "The extent
+      to which a product can be used by specified users to achieve specified goals with
+      effectiveness, efficiency, and satisfaction in a specified context of use.", followed
+      by "[ISO/IEC9241-11]" (PDF page 113). Owner decision, 2026-12-11 (federal-reference
+      #132: "I accept your recommendation"): all eight SP 800-63 publications are held
+      whole, as full text, on three legs: the PDF prints that the publication "is not
+      subject to copyright in the United States"; NIST distributes each whole publication,
+      free, at its DOI; and the only third-party text is one short attributed ISO/IEC
+      9241-11 definition, quoted to discuss usability and not incorporated as a requirement.
+      ADR-0008 records the decision. Reproduced whole.
     sha256: "673303ac62904bf486571f5e49fd1043ec3632109e8fd81da785a62f8dc4d15c"
     notes: >
       NIST's page of record (https://csrc.nist.gov/pubs/sp/800/63/a/4/final, read 2026-12-10) lists
@@ -1416,3 +1529,823 @@ sources:
       Published "July 2025", "Supersedes SP 800-63A (03/02/2020)". 114 pages. The PDF prints "Approved
       by the NIST Editorial Review Board on 2025-05-30"; that is an approval, and the PDF prints no
       publication day.
+
+  - id: "nist-sp-800-63-3"
+    url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-3.pdf"
+    format: "pdf"
+    pdf_engine: "pypdf+pdftotext+joins"
+    # The first 3 pages are NIST's withdrawal sheet, the cover and the title page; all three are kept
+    # as printed (they carry the publication number and title, which the running header also prints).
+    cover_pages: 3
+    cover_pages_are: "NIST's withdrawal sheet, the cover and the title page"
+    instrument_kind: "nist_publication"
+    citation: "NIST SP 800-63-3"
+    title: "Digital Identity Guidelines"
+    version: "Rev. 3 (includes updates as of 03-02-2020)"
+    # The PDF prints "INCLUDES UPDATES AS OF 03-02-2020": the date of the printing held.
+    amended_on: "2020-03-02"
+    status: "superseded"
+    superseded_by: "nist-sp-800-63-4"
+    superseded_by_citation: "NIST SP 800-63-4"
+    supersession_note: >
+      NIST withdrew NIST SP 800-63-3 on August 1, 2025 and superseded it in its entirety by NIST
+      SP 800-63-4, held here as nist-sp-800-63-4. NIST's page of record
+      (https://csrc.nist.gov/pubs/sp/800/63/3/upd2/final, read 2026-12-10) says "Withdrawn on
+      August 01, 2025" and "Superseded by SP 800-63-4", lists the DOI
+      https://doi.org/10.6028/NIST.SP.800-63-3 and this nvlpubs.nist.gov PDF, and gives Date
+      Published "June 2017 (includes updates as of 03-02-2020)". The PDF opens with NIST's own
+      withdrawal sheet (PDF page 1, "Date updated: July 24, 2025"), which reads "NIST SP
+      800-63-3 is withdrawn and superseded in its entirety by NIST SP 800-63-4." and "Withdrawal
+      Date August 1, 2025". The held PDF is the printing "June 2017 (includes updates as of
+      03-02-2020)", which csrc lists as the update of 03/02/20 (its address ends upd2, update
+      2): the PDF's Errata table lists the changes of 2017-12-01 and of 2020-03-02, and csrc
+      lists no printing after it. csrc also lists the two printings before it (12/01/2017 and
+      06/22/2017), and the federal rules that incorporate this publication may name one of
+      those, not this one: see the next paragraph. As read on 2026-12-11, this is the only
+      printing for which NIST's csrc pages link a PDF. A citation that names revision 3 and an
+      earlier printing is answered with this printing. This text is held because documents
+      already held cite revision 3 by name, and a citation to revision 3 is never answered with
+      the text of NIST SP 800-63-4.
+    incorporated_printings: >
+      Federal rules incorporate this publication by reference, and the printing each names may
+      differ from the printing held here. 6 CFR 37.4(g)(11) (held as 6-cfr-37) incorporates
+      "NIST SP 800-63-3, NIST Special Publication: Digital Identity Guidelines, June 2017" and
+      prints "(Available at
+      https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-3.pdf.)", the address
+      this document was fetched from; the section's source note reads "[89 FR 85376, Oct. 25,
+      2024]". 49 CFR 580.3 (held as 49-cfr-580.3), in its definition of "Sign or signature",
+      paragraph (2)(i), incorporates "NIST Special Publication 800-63-3, Revision 3, Digital
+      Identity Guidelines (including sub-parts 800-63-3A, 800-63-3B and 800-63-3C), June 2017",
+      and says "To enforce any edition other than that specified in this section, NHTSA must
+      publish a document in the Federal Register and the material must be available to the
+      public." On availability it says "All approved material is available for inspection at
+      NHTSA Office of Technical Information Services, 1200 New Jersey Avenue SE, phone number
+      (202) 366-2588, and is available from the National Institute of Standards and Technology,
+      U.S. Department of Commerce, 100 Bureau Drive, Gaithersburg, Maryland 20899,
+      https://pages.nist.gov/800-63-3/sp800-63-3.html. It is also available for inspection at
+      the National Archives and Records Administration (NARA)." The pages.nist.gov address was
+      not read for this corpus. Its last amendment reads "84 FR 52699, Oct. 2, 2019". **Reading
+      "June 2017".** Neither 6 CFR 37.4(g)(11) nor 49 CFR 580.3 gives an update date with its
+      "June 2017". csrc dates the original printing (06/22/2017) "Date Published: June 2017"
+      with no update line, and the 12/01/2017 and 03/02/20 printings "Date Published: June 2017
+      (includes updates as of 12-01-2017)" and "Date Published: June 2017 (includes updates as
+      of 03-02-2020)", so this corpus reads a "June 2017" with no update date as the original
+      printing. This is an inference, not something the rule says. The opposite reading is real:
+      the rule may mean any printing NIST dates June 2017, and then the held 03-02-2020 printing
+      may be the text incorporated. The held documents give evidence for it: the address 6 CFR
+      37.4(g)(11) prints is this document's source address, and the PDF held here is the
+      03-02-2020 printing; the source note of 6 CFR 37.4 is dated Oct. 25, 2024, when csrc lists
+      the 03/02/20 printing as the latest (it was "Withdrawn on August 01, 2025"); and the last
+      amendment of 49 CFR 580.3 is "84 FR 52699, Oct. 2, 2019", when the 12/01/2017 printing was
+      the latest csrc had not yet withdrawn ("Withdrawn on March 02, 2020"). This corpus does
+      not decide which reading is right; ADR-0008 lists it under "Left to the owner". Until it
+      is decided, the held text may not be the text the rules incorporate. NIST's csrc pages
+      list three printings of SP 800-63-3: 03/02/20 (held here;
+      https://csrc.nist.gov/pubs/sp/800/63/3/upd2/final), 12/01/2017
+      (https://csrc.nist.gov/pubs/sp/800/63/3/upd1/final, "Withdrawn on March 02, 2020") and
+      06/22/2017 (https://csrc.nist.gov/pubs/sp/800/63/3/final, "Withdrawn on December 01,
+      2017"). The two earlier printings are not held: each of those csrc pages (fetched
+      2026-12-11 and held as _meta/snapshots/nist-csrc-sp-800-63-3-upd1.html and
+      _meta/snapshots/nist-csrc-sp-800-63-3-final.html) linked no PDF and no DOI, and the
+      06/22/2017 page says "No Download Available", as read on 2026-12-11; no address was built.
+      This PDF's Errata table (PDF page 13) says "Errata updates can include corrections,
+      clarifications, or other minor changes in the publication that are either editorial or
+      substantive in nature." and lists its changes by round: 2017-12-01: 5 Editorial;
+      2020-03-02: 2 Editorial, 2 Substantive. Which round separates which printing from the held
+      text: the printing read as the original (06/22/2017), which is how 6 CFR 37.4(g)(11) and
+      49 CFR 580.3 are read here, is separated from it by both rounds (2017-12-01: 5 Editorial;
+      2020-03-02: 2 Editorial, 2 Substantive). If a csrc page later links a PDF for an earlier
+      printing, that printing is to be held as its own superseded document (ADR-0008, decision
+      3).
+    not_included: "no annex or companion document published separately is in the PDF at the source URL"
+    why: >
+      Required by documents already held: 49 CFR 580 and 580.3 incorporate by reference "NIST
+      Special Publication 800-63-3, Revision 3, Digital Identity Guidelines (including
+      sub-parts 800-63-3A, 800-63-3B and 800-63-3C), June 2017"; 6 CFR 37.4 incorporates "NIST
+      SP 800-63-3 ... June 2017"; and CJIS SP 6.1, IRS Pub 1075 and ARC-AMPE name it (counts
+      in docs/adr/0008). NIST withdrew it on 2025-08-01; it is held, as superseded, because
+      those requirements were written against this text and not against -4.
+    # NIST's recommended citation format (its Technical Series statement, held in
+    # _meta/snapshots/nist-licensing-statements.txt), built by build() from facts the PDF's cover prints
+    # (authors in the cover's order, year, series and number, DOI) and the access date (retrieved).
+    recommended_citation:
+      authors:
+        - "Paul A. Grassi"
+        - "Michael E. Garcia"
+        - "James L. Fenton"
+      year: "2017"
+      series: "NIST Special Publication (SP) 800-63-3, Includes updates as of 03-02-2020"
+      pid: "https://doi.org/10.6028/NIST.SP.800-63-3"
+    furniture_kept: >
+      the repeated footer line "This publication is available free of charge from:
+      https://doi.org/10.6028/NIST.SP.800-63-3", which stays in the text 72 times; and the
+      Roman page numbers of the front matter (ii to x), which stay as 9 lines of their own
+    reproduction_basis: >
+      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on
+      2026-12-10 against the publication itself. Its Authority statement (PDF page 4) reads
+      "This publication may be used by nongovernmental organizations on a voluntary basis
+      and is not subject to copyright in the United States. Attribution would, however, be
+      appreciated by NIST." Two authors are NIST employees (Paul A. Grassi, Michael E.
+      Garcia) and one is named with a contractor affiliation (James L. Fenton, Altmode
+      Networks); the statement is NIST's own for the publication as a whole. This revision 3
+      PDF does not list or link NIST's licensing statement (it predates it). NIST's
+      "Copyright, Fair Use, and Licensing Statements" for its Technical Series was READ on
+      2026-12-10 (ADR-0008 records the two requests; both pages were fetched again on
+      2026-12-11 and are held, as _meta/snapshots/nist-licensing-technical-series.txt (the
+      page the doi.org address lands on) and _meta/snapshots/nist-licensing-statements.txt
+      (the fuller page it links), recorded with their hashes in _meta/nist-pages-read.yml):
+      it reads "Works authored by NIST employees are not subject to Copyright protection
+      within the United States; foreign rights are reserved. To the extent NIST may assert
+      rights outside of the United States, the public is granted the non-exclusive,
+      perpetual, paid-up, royalty-free, worldwide right to reprint works in all formats
+      including print, electronically, and online, and in all subsequent editions, and
+      derivative works. Please use the recommended citation format below followed by
+      “Republished courtesy of the National Institute of Standards and Technology.” Some
+      works published by NIST may have been written by third parties and may be subject to
+      copyright protection." That statement restricts neither copying nor redistribution and
+      asks for attribution; it does not contradict holding the publication whole. Checked
+      for third-party text (every passage in quotation marks of 60 or more characters, every
+      attribution and every mention of permission, copyright or reprinting was read):
+      ISO/IEC 9241-11 is named in its references (PDF page 50); its quotations are of
+      Executive Order 13681 (a U.S. government work) and its glossary entries marked "Per
+      NISTIR 8062" are NIST's own publication; standards and RFCs are named in its
+      bibliography only. It carries ONE definition from another party, attributed to its
+      source: the glossary entry "Usability", "Per ISO/IEC 9241-11: Extent to which a
+      product can be used by specified users to achieve specified goals with effectiveness,
+      efficiency, and satisfaction in a specified context of use." (PDF page 69). Owner
+      decision, 2026-12-11 (federal-reference #132: "I accept your recommendation"): all
+      eight SP 800-63 publications are held whole, as full text, on three legs: the PDF
+      prints that the publication "is not subject to copyright in the United States"; NIST
+      distributes each whole publication, free, at its DOI; and the only third-party text is
+      one short attributed ISO/IEC 9241-11 definition, quoted to discuss usability and not
+      incorporated as a requirement. ADR-0008 records the decision. Reproduced whole.
+    sha256: "d9df124dedd6b513fae56b6189cdc0cfa070d1ddd7b1dddda70535feee020ecd"
+    notes: >
+      NIST's page of record (https://csrc.nist.gov/pubs/sp/800/63/3/upd2/final, read
+      2026-12-10) lists the DOI https://doi.org/10.6028/NIST.SP.800-63-3 and this
+      nvlpubs.nist.gov PDF. 76 pages, of which the first is NIST's withdrawal sheet.
+
+  - id: "nist-sp-800-63a-3"
+    url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf"
+    format: "pdf"
+    pdf_engine: "pypdf+pdftotext+joins"
+    # The first 3 pages are NIST's withdrawal sheet, the cover and the title page; all three are kept
+    # as printed (they carry the publication number and title, which the running header also prints).
+    cover_pages: 3
+    cover_pages_are: "NIST's withdrawal sheet, the cover and the title page"
+    instrument_kind: "nist_publication"
+    citation: "NIST SP 800-63A (Revision 3)"
+    title: "Digital Identity Guidelines: Enrollment and Identity Proofing"
+    version: "Rev. 3 (includes updates as of 03-02-2020)"
+    # The PDF prints "INCLUDES UPDATES AS OF 03-02-2020": the date of the printing held.
+    amended_on: "2020-03-02"
+    status: "superseded"
+    superseded_by: "nist-sp-800-63a-4"
+    superseded_by_citation: "NIST SP 800-63A-4"
+    supersession_note: >
+      NIST withdrew NIST SP 800-63A on August 1, 2025 and superseded it in its entirety by NIST
+      SP 800-63A-4, held here as nist-sp-800-63a-4. NIST's page of record
+      (https://csrc.nist.gov/pubs/sp/800/63/a/upd2/final, read 2026-12-10) says "Withdrawn on
+      August 01, 2025" and "Superseded by SP 800-63A-4", lists the DOI
+      https://doi.org/10.6028/NIST.SP.800-63a and this nvlpubs.nist.gov PDF, and gives Date
+      Published "June 2017 (includes updates as of 03-02-2020)". The PDF opens with NIST's own
+      withdrawal sheet (PDF page 1, "Date updated: July 24, 2025"), which reads "NIST SP 800-63A
+      is withdrawn and superseded in its entirety by NIST SP 800-63A-4." and "Withdrawal Date
+      August 1, 2025". The held PDF is the printing "June 2017 (includes updates as of
+      03-02-2020)", which csrc lists as the update of 03/02/20 (its address ends upd2, update
+      2): the PDF's Errata table lists the changes of 2017-12-01 and of 2020-03-02, and csrc
+      lists no printing after it. csrc also lists the two printings before it (12/01/2017 and
+      06/22/2017), and the federal rules that incorporate this publication may name one of
+      those, not this one: see the next paragraph. As read on 2026-12-11, this is the only
+      printing for which NIST's csrc pages link a PDF. A citation that names revision 3 and an
+      earlier printing is answered with this printing. This text is held because documents
+      already held cite revision 3 by name, and a citation to revision 3 is never answered with
+      the text of NIST SP 800-63A-4.
+    incorporated_printings: >
+      49 CFR 580.3 incorporates this publication by reference (as a sub-part of SP 800-63-3),
+      and the printing it names may differ from the printing held here. 6 CFR 37.4 names no
+      printing of this volume (it names 800-63-3 and 800-63B only). 49 CFR 580.3 (held as
+      49-cfr-580.3), in its definition of "Sign or signature", paragraph (2)(i), incorporates
+      "NIST Special Publication 800-63-3, Revision 3, Digital Identity Guidelines (including
+      sub-parts 800-63-3A, 800-63-3B and 800-63-3C), June 2017", and says "To enforce any
+      edition other than that specified in this section, NHTSA must publish a document in the
+      Federal Register and the material must be available to the public." On availability it
+      says "All approved material is available for inspection at NHTSA Office of Technical
+      Information Services, 1200 New Jersey Avenue SE, phone number (202) 366-2588, and is
+      available from the National Institute of Standards and Technology, U.S. Department of
+      Commerce, 100 Bureau Drive, Gaithersburg, Maryland 20899,
+      https://pages.nist.gov/800-63-3/sp800-63-3.html. It is also available for inspection at
+      the National Archives and Records Administration (NARA)." The pages.nist.gov address was
+      not read for this corpus. Its last amendment reads "84 FR 52699, Oct. 2, 2019". **Reading
+      "June 2017".** 49 CFR 580.3 gives no update date with its "June 2017". csrc dates the
+      original printing (06/22/2017) "Date Published: June 2017" with no update line, and the
+      12/01/2017 and 03/02/20 printings "Date Published: June 2017 (includes updates as of
+      12-01-2017)" and "Date Published: June 2017 (includes updates as of 03-02-2020)", so this
+      corpus reads a "June 2017" with no update date as the original printing. This is an
+      inference, not something the rule says. The opposite reading is real: the rule may mean
+      any printing NIST dates June 2017, and then the held 03-02-2020 printing may be the text
+      incorporated. The held documents give evidence for it: the last amendment of 49 CFR 580.3
+      is "84 FR 52699, Oct. 2, 2019", when the 12/01/2017 printing was the latest csrc had not
+      yet withdrawn ("Withdrawn on March 02, 2020"). This corpus does not decide which reading
+      is right; ADR-0008 lists it under "Left to the owner". Until it is decided, the held text
+      may not be the text the rules incorporate. NIST's csrc pages list three printings of SP
+      800-63A: 03/02/20 (held here; https://csrc.nist.gov/pubs/sp/800/63/a/upd2/final),
+      12/01/2017 (https://csrc.nist.gov/pubs/sp/800/63/a/upd1/final, "Withdrawn on March 02,
+      2020") and 06/22/2017 (https://csrc.nist.gov/pubs/sp/800/63/a/final, "Withdrawn on
+      December 01, 2017"). The two earlier printings are not held: each of those csrc pages
+      (fetched 2026-12-11 and held as _meta/snapshots/nist-csrc-sp-800-63a-upd1.html and
+      _meta/snapshots/nist-csrc-sp-800-63a-final.html) linked no PDF and no DOI, and the
+      06/22/2017 page says "No Download Available", as read on 2026-12-11; no address was built.
+      This PDF's Errata table (PDF page 10) says "Errata updates can include corrections,
+      clarifications, or other minor changes in the publication that are either editorial or
+      substantive in nature." and lists its changes by round: 2017-12-01: 5 Editorial, 6
+      Substantive; 2020-03-02: 3 Editorial. Which round separates which printing from the held
+      text: the printing read as the original (06/22/2017), which is how 49 CFR 580.3 is read
+      here, is separated from it by both rounds (2017-12-01: 5 Editorial, 6 Substantive;
+      2020-03-02: 3 Editorial). If a csrc page later links a PDF for an earlier printing, that
+      printing is to be held as its own superseded document (ADR-0008, decision 3).
+    not_included: "no annex or companion document published separately is in the PDF at the source URL"
+    why: >
+      Required by documents already held: 49 CFR 580 and 580.3 incorporate sub-part 800-63-3A
+      by reference; IRS Pub 1075 and the SP 800-53 Rev. 5 control IA-12 name NIST SP 800-63A
+      for identity proofing. NIST withdrew it on 2025-08-01; it is held, as superseded,
+      because those requirements were written against this text and not against 800-63A-4.
+    # NIST's recommended citation format (its Technical Series statement, held in
+    # _meta/snapshots/nist-licensing-statements.txt), built by build() from facts the PDF's cover prints
+    # (authors in the cover's order, year, series and number, DOI) and the access date (retrieved).
+    recommended_citation:
+      authors:
+        - "Paul A. Grassi"
+        - "James L. Fenton"
+        - "Naomi B. Lefkovitz"
+        - "Jamie M. Danker"
+        - "Yee-Yin Choong"
+        - "Kristen K. Greene"
+        - "Mary F. Theofanos"
+      year: "2017"
+      series: "NIST Special Publication (SP) 800-63A, Includes updates as of 03-02-2020"
+      pid: "https://doi.org/10.6028/NIST.SP.800-63a"
+    furniture_kept: >
+      the repeated footer line "This publication is available free of charge from:
+      https://doi.org/10.6028/NIST.SP.800-63a", which stays in the text 44 times; and the
+      Roman page numbers of the front matter (ii to vii), which stay as 6 lines of their own
+    reproduction_basis: >
+      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on
+      2026-12-10 against the publication itself. Its Authority statement (PDF page 4) reads
+      "This publication may be used by nongovernmental organizations on a voluntary basis
+      and is not subject to copyright in the United States. Attribution would, however, be
+      appreciated by NIST." Authors are NIST employees, one author is from the Department of
+      Homeland Security (Jamie M. Danker), and one is named with a contractor affiliation
+      (James L. Fenton, Altmode Networks); the statement is NIST's own for the publication
+      as a whole. This revision 3 PDF does not list or link NIST's licensing statement (it
+      predates it). NIST's "Copyright, Fair Use, and Licensing Statements" for its Technical
+      Series was READ on 2026-12-10 (ADR-0008 records the two requests; both pages were
+      fetched again on 2026-12-11 and are held, as
+      _meta/snapshots/nist-licensing-technical-series.txt (the page the doi.org address
+      lands on) and _meta/snapshots/nist-licensing-statements.txt (the fuller page it
+      links), recorded with their hashes in _meta/nist-pages-read.yml): it reads "Works
+      authored by NIST employees are not subject to Copyright protection within the United
+      States; foreign rights are reserved. To the extent NIST may assert rights outside of
+      the United States, the public is granted the non-exclusive, perpetual, paid-up,
+      royalty-free, worldwide right to reprint works in all formats including print,
+      electronically, and online, and in all subsequent editions, and derivative works.
+      Please use the recommended citation format below followed by “Republished courtesy of
+      the National Institute of Standards and Technology.” Some works published by NIST may
+      have been written by third parties and may be subject to copyright protection." That
+      statement restricts neither copying nor redistribution and asks for attribution; it
+      does not contradict holding the publication whole. Checked for third-party text (every
+      passage in quotation marks of 60 or more characters, every attribution and every
+      mention of permission, copyright or reprinting was read): ISO/IEC 9241-11 is named in
+      its references (PDF page 47); the other passages in quotation marks are the document's
+      own sample messages and requirement text (NIST's words); standards are named in its
+      bibliography only. It carries ONE definition from another party, attributed to its
+      source: in the informative "Usability Considerations" section, "ISO/IEC 9241-11
+      defines usability as the “extent to which a product can be used by specified users to
+      achieve specified goals with effectiveness, efficiency and satisfaction in a specified
+      context of use.”" (PDF page 40). Owner decision, 2026-12-11 (federal-reference #132:
+      "I accept your recommendation"): all eight SP 800-63 publications are held whole, as
+      full text, on three legs: the PDF prints that the publication "is not subject to
+      copyright in the United States"; NIST distributes each whole publication, free, at its
+      DOI; and the only third-party text is one short attributed ISO/IEC 9241-11 definition,
+      quoted to discuss usability and not incorporated as a requirement. ADR-0008 records
+      the decision. Reproduced whole.
+    sha256: "701358a66ad7e9ede46c659f0e3e56bee3820cc4f17f7e8098cd2a1da182681b"
+    notes: >
+      NIST's page of record (https://csrc.nist.gov/pubs/sp/800/63/a/upd2/final, read
+      2026-12-10) lists the DOI https://doi.org/10.6028/NIST.SP.800-63a and this
+      nvlpubs.nist.gov PDF. 48 pages, of which the first is NIST's withdrawal sheet.
+
+  - id: "nist-sp-800-63b-3"
+    url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf"
+    format: "pdf"
+    pdf_engine: "pypdf+pdftotext+joins"
+    # The first 3 pages are NIST's withdrawal sheet, the cover and the title page; all three are kept
+    # as printed (they carry the publication number and title, which the running header also prints).
+    cover_pages: 3
+    cover_pages_are: "NIST's withdrawal sheet, the cover and the title page"
+    instrument_kind: "nist_publication"
+    citation: "NIST SP 800-63B (Revision 3)"
+    title: "Digital Identity Guidelines: Authentication and Lifecycle Management"
+    version: "Rev. 3 (includes updates as of 03-02-2020)"
+    # The PDF prints "INCLUDES UPDATES AS OF 03-02-2020": the date of the printing held.
+    amended_on: "2020-03-02"
+    status: "superseded"
+    superseded_by: "nist-sp-800-63b-4"
+    superseded_by_citation: "NIST SP 800-63B-4"
+    supersession_note: >
+      NIST withdrew NIST SP 800-63B on August 1, 2025 and superseded it in its entirety by NIST
+      SP 800-63B-4, held here as nist-sp-800-63b-4. NIST's page of record
+      (https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final, read 2026-12-10) says "Withdrawn on
+      August 01, 2025" and "Superseded by SP 800-63B-4", lists the DOI
+      https://doi.org/10.6028/NIST.SP.800-63b and this nvlpubs.nist.gov PDF, and gives Date
+      Published "June 2017 (includes updates as of 03-02-2020)". The PDF opens with NIST's own
+      withdrawal sheet (PDF page 1, "Date updated: July 24, 2025"), which reads "NIST SP 800-63B
+      is withdrawn and superseded in its entirety by NIST SP 800-63B-4." and "Withdrawal Date
+      August 1, 2025". The held PDF is the printing "June 2017 (includes updates as of
+      03-02-2020)", which csrc lists as the update of 03/02/20 (its address ends upd2, update
+      2): the PDF's Errata table lists the changes of 2017-12-01 and of 2020-03-02, and csrc
+      lists no printing after it. csrc also lists the two printings before it (12/01/2017 and
+      06/22/2017), and the federal rules that incorporate this publication may name one of
+      those, not this one: see the next paragraph. As read on 2026-12-11, this is the only
+      printing for which NIST's csrc pages link a PDF. A citation that names revision 3 and an
+      earlier printing is answered with this printing. 6 CFR 37.4(g)(12) writes SP 800-63B "June
+      2017 (including updates as of December. 1, 2017)" with no revision number, so a citation
+      worded as the rule words it is refused as naming no edition, with both held editions named
+      (ADR-0008, decision 6). This text is held because documents already held cite revision 3
+      by name, and a citation to revision 3 is never answered with the text of NIST SP
+      800-63B-4.
+    incorporated_printings: >
+      Federal rules incorporate this publication by reference, and the printing each names may
+      differ from the printing held here. 6 CFR 37.4(g)(12) (held as 6-cfr-37) incorporates
+      "NIST SP 800-63B, NIST Special Publication: Digital Identity Guidelines Authentication and
+      Lifecycle Management, June 2017 (including updates as of December. 1, 2017)", which names
+      its printing by date (12/01/2017), and prints "(Available at
+      https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf.)", the address
+      this document was fetched from; the section's source note reads "[89 FR 85376, Oct. 25,
+      2024]". It names no revision of SP 800-63B, so a citation worded as the rule words it is
+      refused as naming no edition, with both held editions named (ADR-0008, decision 6, and
+      "Left to the owner"). 49 CFR 580.3 (held as 49-cfr-580.3), in its definition of "Sign or
+      signature", paragraph (2)(i), incorporates "NIST Special Publication 800-63-3, Revision 3,
+      Digital Identity Guidelines (including sub-parts 800-63-3A, 800-63-3B and 800-63-3C), June
+      2017", and says "To enforce any edition other than that specified in this section, NHTSA
+      must publish a document in the Federal Register and the material must be available to the
+      public." On availability it says "All approved material is available for inspection at
+      NHTSA Office of Technical Information Services, 1200 New Jersey Avenue SE, phone number
+      (202) 366-2588, and is available from the National Institute of Standards and Technology,
+      U.S. Department of Commerce, 100 Bureau Drive, Gaithersburg, Maryland 20899,
+      https://pages.nist.gov/800-63-3/sp800-63-3.html. It is also available for inspection at
+      the National Archives and Records Administration (NARA)." The pages.nist.gov address was
+      not read for this corpus. Its last amendment reads "84 FR 52699, Oct. 2, 2019". **Reading
+      "June 2017".** 49 CFR 580.3 gives no update date with its "June 2017" (6 CFR 37.4(g)(12)
+      names its printing by date, so no inference is needed for it). csrc dates the original
+      printing (06/22/2017) "Date Published: June 2017" with no update line, and the 12/01/2017
+      and 03/02/20 printings "Date Published: June 2017 (includes updates as of 12-01-2017)" and
+      "Date Published: June 2017 (includes updates as of 03-02-2020)", so this corpus reads a
+      "June 2017" with no update date as the original printing. This is an inference, not
+      something the rule says. The opposite reading is real: the rule may mean any printing NIST
+      dates June 2017, and then the held 03-02-2020 printing may be the text incorporated. The
+      held documents give evidence for it: the address 6 CFR 37.4(g)(12) prints is this
+      document's source address, and the PDF held here is the 03-02-2020 printing; the source
+      note of 6 CFR 37.4 is dated Oct. 25, 2024, when csrc lists the 03/02/20 printing as the
+      latest (it was "Withdrawn on August 01, 2025"); and the last amendment of 49 CFR 580.3 is
+      "84 FR 52699, Oct. 2, 2019", when the 12/01/2017 printing was the latest csrc had not yet
+      withdrawn ("Withdrawn on March 02, 2020"). This corpus does not decide which reading is
+      right; ADR-0008 lists it under "Left to the owner". Until it is decided, the held text may
+      not be the text the rules incorporate. NIST's csrc pages list three printings of SP
+      800-63B: 03/02/20 (held here; https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final),
+      12/01/2017 (https://csrc.nist.gov/pubs/sp/800/63/b/upd1/final, "Withdrawn on March 02,
+      2020") and 06/22/2017 (https://csrc.nist.gov/pubs/sp/800/63/b/final, "Withdrawn on
+      December 01, 2017"). The two earlier printings are not held: each of those csrc pages
+      (fetched 2026-12-11 and held as _meta/snapshots/nist-csrc-sp-800-63b-upd1.html and
+      _meta/snapshots/nist-csrc-sp-800-63b-final.html) linked no PDF and no DOI, and the
+      06/22/2017 page says "No Download Available", as read on 2026-12-11; no address was built.
+      This PDF's Errata table (PDF page 11) says "Errata updates can include corrections,
+      clarifications, or other minor changes in the publication that are either editorial or
+      substantive in nature." and lists its changes by round: 2017-12-01: 10 Editorial, 3
+      Substantive; 2020-03-02: 4 Editorial, 1 Substantive. Which round separates which printing
+      from the held text: the printing read as the original (06/22/2017), which is how 49 CFR
+      580.3 is read here, is separated from it by both rounds (2017-12-01: 10 Editorial, 3
+      Substantive; 2020-03-02: 4 Editorial, 1 Substantive); the 12/01/2017 printing 6 CFR
+      37.4(g)(12) names is separated from it by only the 2020-03-02 round (4 Editorial, 1
+      Substantive). If a csrc page later links a PDF for an earlier printing, that printing is
+      to be held as its own superseded document (ADR-0008, decision 3).
+    not_included: "no annex or companion document published separately is in the PDF at the source URL"
+    why: >
+      Required by documents already held: 6 CFR 37.4 incorporates by reference "NIST SP
+      800-63B ... June 2017 (including updates as of December. 1, 2017)" and 6 CFR 37 cites
+      its Sections 4.2 and 5.1.1.2; 49 CFR 580 and 580.3 incorporate sub-part 800-63-3B; IRS
+      Pub 1075 names it. NIST withdrew it on 2025-08-01; it is held, as superseded, because
+      those requirements were written against this text and not against 800-63B-4.
+    # NIST's recommended citation format (its Technical Series statement, held in
+    # _meta/snapshots/nist-licensing-statements.txt), built by build() from facts the PDF's cover prints
+    # (authors in the cover's order, year, series and number, DOI) and the access date (retrieved).
+    recommended_citation:
+      authors:
+        - "Paul A. Grassi"
+        - "James L. Fenton"
+        - "Elaine M. Newton"
+        - "Ray A. Perlner"
+        - "Andrew R. Regenscheid"
+        - "William E. Burr"
+        - "Justin P. Richer"
+        - "Naomi B. Lefkovitz"
+        - "Jamie M. Danker"
+        - "Yee-Yin Choong"
+        - "Kristen K. Greene"
+        - "Mary F. Theofanos"
+      year: "2017"
+      series: "NIST Special Publication (SP) 800-63B, Includes updates as of 03-02-2020"
+      pid: "https://doi.org/10.6028/NIST.SP.800-63b"
+    furniture_kept: >
+      the repeated footer line "This publication is available free of charge from:
+      https://doi.org/10.6028/NIST.SP.800-63b", which stays in the text 76 times; and the
+      Roman page numbers of the front matter (ii to viii), which stay as 7 lines of their
+      own
+    reproduction_basis: >
+      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on
+      2026-12-10 against the publication itself. Its Authority statement (PDF page 4) reads
+      "This publication may be used by nongovernmental organizations on a voluntary basis
+      and is not subject to copyright in the United States. Attribution would, however, be
+      appreciated by NIST." Authors are NIST employees, one is from the Department of
+      Homeland Security (Jamie M. Danker), and three are named with contractor affiliations
+      (James L. Fenton, Altmode Networks; William E. Burr, Dakota Consulting, Inc.; Justin
+      P. Richer, Bespoke Engineering); the statement is NIST's own for the publication as a
+      whole. This revision 3 PDF does not list or link NIST's licensing statement (it
+      predates it). NIST's "Copyright, Fair Use, and Licensing Statements" for its Technical
+      Series was READ on 2026-12-10 (ADR-0008 records the two requests; both pages were
+      fetched again on 2026-12-11 and are held, as
+      _meta/snapshots/nist-licensing-technical-series.txt (the page the doi.org address
+      lands on) and _meta/snapshots/nist-licensing-statements.txt (the fuller page it
+      links), recorded with their hashes in _meta/nist-pages-read.yml): it reads "Works
+      authored by NIST employees are not subject to Copyright protection within the United
+      States; foreign rights are reserved. To the extent NIST may assert rights outside of
+      the United States, the public is granted the non-exclusive, perpetual, paid-up,
+      royalty-free, worldwide right to reprint works in all formats including print,
+      electronically, and online, and in all subsequent editions, and derivative works.
+      Please use the recommended citation format below followed by “Republished courtesy of
+      the National Institute of Standards and Technology.” Some works published by NIST may
+      have been written by third parties and may be subject to copyright protection." That
+      statement restricts neither copying nor redistribution and asks for attribution; it
+      does not contradict holding the publication whole. Checked for third-party text (every
+      passage in quotation marks of 60 or more characters, every attribution and every
+      mention of permission, copyright or reprinting was read): ISO/IEC 9241-11 is named in
+      its references (PDF page 74); the other passages in quotation marks are titles of
+      papers in its reference list, which are bibliographic and not quoted text; standards
+      are named in its bibliography only. It carries ONE definition from another party,
+      attributed to its source: in the informative "Usability Considerations" section,
+      "ISO/IEC 9241-11 defines usability as the “extent to which a product can be used by
+      specified users to achieve specified goals with effectiveness, efficiency and
+      satisfaction in a specified context of use.”" (PDF page 61). Owner decision,
+      2026-12-11 (federal-reference #132: "I accept your recommendation"): all eight SP
+      800-63 publications are held whole, as full text, on three legs: the PDF prints that
+      the publication "is not subject to copyright in the United States"; NIST distributes
+      each whole publication, free, at its DOI; and the only third-party text is one short
+      attributed ISO/IEC 9241-11 definition, quoted to discuss usability and not
+      incorporated as a requirement. ADR-0008 records the decision. Reproduced whole.
+    sha256: "3a8ec14270461b142822eb13e96e74bd4bd74adaa250dba104a7100bcba81020"
+    notes: >
+      NIST's page of record (https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final, read
+      2026-12-10) lists the DOI https://doi.org/10.6028/NIST.SP.800-63b and this
+      nvlpubs.nist.gov PDF. 80 pages, of which the first is NIST's withdrawal sheet.
+
+  - id: "nist-sp-800-63c-3"
+    url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf"
+    format: "pdf"
+    pdf_engine: "pypdf+pdftotext+joins"
+    # The first 3 pages are NIST's withdrawal sheet, the cover and the title page; all three are kept
+    # as printed (they carry the publication number and title, which the running header also prints).
+    cover_pages: 3
+    cover_pages_are: "NIST's withdrawal sheet, the cover and the title page"
+    instrument_kind: "nist_publication"
+    citation: "NIST SP 800-63C (Revision 3)"
+    title: "Digital Identity Guidelines: Federation and Assertions"
+    version: "Rev. 3 (includes updates as of 03-02-2020)"
+    # The PDF prints "INCLUDES UPDATES AS OF 03-02-2020": the date of the printing held.
+    amended_on: "2020-03-02"
+    status: "superseded"
+    superseded_by: "nist-sp-800-63c-4"
+    superseded_by_citation: "NIST SP 800-63C-4"
+    supersession_note: >
+      NIST withdrew NIST SP 800-63C on August 1, 2025 and superseded it in its entirety by NIST
+      SP 800-63C-4, held here as nist-sp-800-63c-4. NIST's page of record
+      (https://csrc.nist.gov/pubs/sp/800/63/c/upd2/final, read 2026-12-10) says "Withdrawn on
+      August 01, 2025" and "Superseded by SP 800-63C-4", lists the DOI
+      https://doi.org/10.6028/NIST.SP.800-63c and this nvlpubs.nist.gov PDF, and gives Date
+      Published "June 2017 (includes updates as of 03-02-2020)". The PDF opens with NIST's own
+      withdrawal sheet (PDF page 1, "Date updated: July 24, 2025"), which reads "NIST SP 800-63C
+      is withdrawn and superseded in its entirety by NIST SP 800-63C-4." and "Withdrawal Date
+      August 1, 2025". The held PDF is the printing "June 2017 (includes updates as of
+      03-02-2020)", which csrc lists as the update of 03/02/20 (its address ends upd2, update
+      2): the PDF's Errata table lists the changes of 2017-12-01 and of 2020-03-02, and csrc
+      lists no printing after it. csrc also lists the two printings before it (12/01/2017 and
+      06/22/2017), and the federal rules that incorporate this publication may name one of
+      those, not this one: see the next paragraph. As read on 2026-12-11, this is the only
+      printing for which NIST's csrc pages link a PDF. A citation that names revision 3 and an
+      earlier printing is answered with this printing. This text is held because documents
+      already held cite revision 3 by name, and a citation to revision 3 is never answered with
+      the text of NIST SP 800-63C-4.
+    incorporated_printings: >
+      49 CFR 580.3 incorporates this publication by reference (as a sub-part of SP 800-63-3),
+      and the printing it names may differ from the printing held here. 6 CFR 37.4 names no
+      printing of this volume (it names 800-63-3 and 800-63B only). 49 CFR 580.3 (held as
+      49-cfr-580.3), in its definition of "Sign or signature", paragraph (2)(i), incorporates
+      "NIST Special Publication 800-63-3, Revision 3, Digital Identity Guidelines (including
+      sub-parts 800-63-3A, 800-63-3B and 800-63-3C), June 2017", and says "To enforce any
+      edition other than that specified in this section, NHTSA must publish a document in the
+      Federal Register and the material must be available to the public." On availability it
+      says "All approved material is available for inspection at NHTSA Office of Technical
+      Information Services, 1200 New Jersey Avenue SE, phone number (202) 366-2588, and is
+      available from the National Institute of Standards and Technology, U.S. Department of
+      Commerce, 100 Bureau Drive, Gaithersburg, Maryland 20899,
+      https://pages.nist.gov/800-63-3/sp800-63-3.html. It is also available for inspection at
+      the National Archives and Records Administration (NARA)." The pages.nist.gov address was
+      not read for this corpus. Its last amendment reads "84 FR 52699, Oct. 2, 2019". **Reading
+      "June 2017".** 49 CFR 580.3 gives no update date with its "June 2017". csrc dates the
+      original printing (06/22/2017) "Date Published: June 2017" with no update line, and the
+      12/01/2017 and 03/02/20 printings "Date Published: June 2017 (includes updates as of
+      12-01-2017)" and "Date Published: June 2017 (includes updates as of 03-02-2020)", so this
+      corpus reads a "June 2017" with no update date as the original printing. This is an
+      inference, not something the rule says. The opposite reading is real: the rule may mean
+      any printing NIST dates June 2017, and then the held 03-02-2020 printing may be the text
+      incorporated. The held documents give evidence for it: the last amendment of 49 CFR 580.3
+      is "84 FR 52699, Oct. 2, 2019", when the 12/01/2017 printing was the latest csrc had not
+      yet withdrawn ("Withdrawn on March 02, 2020"). This corpus does not decide which reading
+      is right; ADR-0008 lists it under "Left to the owner". Until it is decided, the held text
+      may not be the text the rules incorporate. NIST's csrc pages list three printings of SP
+      800-63C: 03/02/20 (held here; https://csrc.nist.gov/pubs/sp/800/63/c/upd2/final),
+      12/01/2017 (https://csrc.nist.gov/pubs/sp/800/63/c/upd1/final, "Withdrawn on March 02,
+      2020") and 06/22/2017 (https://csrc.nist.gov/pubs/sp/800/63/c/final, "Withdrawn on
+      December 01, 2017"). The two earlier printings are not held: each of those csrc pages
+      (fetched 2026-12-11 and held as _meta/snapshots/nist-csrc-sp-800-63c-upd1.html and
+      _meta/snapshots/nist-csrc-sp-800-63c-final.html) linked no PDF and no DOI, and the
+      06/22/2017 page says "No Download Available", as read on 2026-12-11; no address was built.
+      This PDF's Errata table (PDF page 10) says "Errata updates can include corrections,
+      clarifications, or other minor changes in the publication that are either editorial or
+      substantive in nature." and lists its changes by round: 2017-12-01: 2 Editorial, 2
+      Substantive; 2020-03-02: 5 Editorial. Which round separates which printing from the held
+      text: the printing read as the original (06/22/2017), which is how 49 CFR 580.3 is read
+      here, is separated from it by both rounds (2017-12-01: 2 Editorial, 2 Substantive;
+      2020-03-02: 5 Editorial). If a csrc page later links a PDF for an earlier printing, that
+      printing is to be held as its own superseded document (ADR-0008, decision 3).
+    not_included: "no annex or companion document published separately is in the PDF at the source URL"
+    why: >
+      Required by documents already held: 49 CFR 580 and 580.3 incorporate sub-part 800-63-3C
+      by reference, and IRS Pub 1075 names SP 800-63C (federation and assertions). NIST
+      withdrew it on 2025-08-01; it is held, as superseded, because those requirements were
+      written against this text and not against 800-63C-4.
+    # NIST's recommended citation format (its Technical Series statement, held in
+    # _meta/snapshots/nist-licensing-statements.txt), built by build() from facts the PDF's cover prints
+    # (authors in the cover's order, year, series and number, DOI) and the access date (retrieved).
+    recommended_citation:
+      authors:
+        - "Paul A. Grassi"
+        - "Justin P. Richer"
+        - "Sarah K. Squire"
+        - "James L. Fenton"
+        - "Ellen M. Nadeau"
+        - "Naomi B. Lefkovitz"
+        - "Jamie M. Danker"
+        - "Yee-Yin Choong"
+        - "Kristen K. Greene"
+        - "Mary F. Theofanos"
+      year: "2017"
+      series: "NIST Special Publication (SP) 800-63C, Includes updates as of 03-02-2020"
+      pid: "https://doi.org/10.6028/NIST.SP.800-63c"
+    furniture_kept: >
+      the repeated footer line "This publication is available free of charge from:
+      https://doi.org/10.6028/NIST.SP.800-63c", which stays in the text 46 times; and the
+      Roman page numbers of the front matter (ii to vii), which stay as 6 lines of their own
+    reproduction_basis: >
+      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on
+      2026-12-10 against the publication itself. Its Authority statement (PDF page 4) reads
+      "This publication may be used by nongovernmental organizations on a voluntary basis
+      and is not subject to copyright in the United States. Attribution would, however, be
+      appreciated by NIST." Authors are NIST employees, one is from the Department of
+      Homeland Security (Jamie M. Danker), and three are named with contractor affiliations
+      (James L. Fenton, Altmode Networks; Justin P. Richer and Sarah K. Squire, Bespoke
+      Engineering); the statement is NIST's own for the publication as a whole. This
+      revision 3 PDF does not list or link NIST's licensing statement (it predates it).
+      NIST's "Copyright, Fair Use, and Licensing Statements" for its Technical Series was
+      READ on 2026-12-10 (ADR-0008 records the two requests; both pages were fetched again
+      on 2026-12-11 and are held, as _meta/snapshots/nist-licensing-technical-series.txt
+      (the page the doi.org address lands on) and
+      _meta/snapshots/nist-licensing-statements.txt (the fuller page it links), recorded
+      with their hashes in _meta/nist-pages-read.yml): it reads "Works authored by NIST
+      employees are not subject to Copyright protection within the United States; foreign
+      rights are reserved. To the extent NIST may assert rights outside of the United
+      States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free,
+      worldwide right to reprint works in all formats including print, electronically, and
+      online, and in all subsequent editions, and derivative works. Please use the
+      recommended citation format below followed by “Republished courtesy of the National
+      Institute of Standards and Technology.” Some works published by NIST may have been
+      written by third parties and may be subject to copyright protection." That statement
+      restricts neither copying nor redistribution and asks for attribution; it does not
+      contradict holding the publication whole. Checked for third-party text (every passage
+      in quotation marks of 60 or more characters, every attribution and every mention of
+      permission, copyright or reprinting was read): ISO/IEC 9241-11 is named in its
+      references (PDF page 49); it has no other passage in quotation marks of that length;
+      standards, RFCs and the OpenID Connect Core specification are named in its
+      bibliography only. It carries ONE definition from another party, attributed to its
+      source: in the informative "Usability Considerations" section, "ISO/IEC 9241-11
+      defines usability as the “extent to which a product can be used by specified users to
+      achieve specified goals with effectiveness, efficiency and satisfaction in a specified
+      context of use.”" (PDF page 41). Owner decision, 2026-12-11 (federal-reference #132:
+      "I accept your recommendation"): all eight SP 800-63 publications are held whole, as
+      full text, on three legs: the PDF prints that the publication "is not subject to
+      copyright in the United States"; NIST distributes each whole publication, free, at its
+      DOI; and the only third-party text is one short attributed ISO/IEC 9241-11 definition,
+      quoted to discuss usability and not incorporated as a requirement. ADR-0008 records
+      the decision. Reproduced whole.
+    sha256: "8fc1ec36b3e010bf49fae9d6774b34bed52b0d57696906716d36be2044fb9c57"
+    notes: >
+      NIST's page of record (https://csrc.nist.gov/pubs/sp/800/63/c/upd2/final, read
+      2026-12-10) lists the DOI https://doi.org/10.6028/NIST.SP.800-63c and this
+      nvlpubs.nist.gov PDF. 50 pages, of which the first is NIST's withdrawal sheet.
+
+  - id: "nist-sp-800-63b-4"
+    url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf"
+    format: "pdf"
+    pdf_engine: "pypdf+pdftotext+joins"
+    # The cover and the title page print the publication number and title, which are also the
+    # running header; both pages are kept as printed (S2 of the review of #42).
+    cover_pages: 2
+    instrument_kind: "nist_publication"
+    citation: "NIST SP 800-63B-4"
+    title: "Digital Identity Guidelines: Authentication and Authenticator Management"
+    version: "Rev. 4"
+    # The PDF prints "July 2025" and no publication day (it prints the NIST Editorial Review Board
+    # approval, "Approved by the NIST Editorial Review Board on 2025-05-30", which is not a
+    # publication date); amended_on stays unset rather than invent one.
+    printed_date: "July 2025"
+    why: >
+      The authentication volume of the edition NIST has in force. Documents already held cite
+      SP 800-63B, which this edition supersedes (6 CFR 37 names its Section 5.1.1.2; IRS Pub
+      1075 names the volume); CJIS SP 6.1 names the -4 edition of the suite.
+    # NIST's recommended citation format (its Technical Series statement, held in
+    # _meta/snapshots/nist-licensing-statements.txt), built by build() from facts the PDF's cover prints
+    # (authors in the cover's order, year, series and number, DOI) and the access date (retrieved).
+    recommended_citation:
+      authors:
+        - "David Temoshok"
+        - "James L. Fenton"
+        - "Yee-Yin Choong"
+        - "Naomi Lefkovitz"
+        - "Andrew Regenscheid"
+        - "Ryan Galluzzo"
+        - "Justin P. Richer"
+      year: "2025"
+      series: "NIST Special Publication (SP) 800-63B-4"
+      pid: "https://doi.org/10.6028/NIST.SP.800-63B-4"
+    furniture_kept: >
+      the second line of the running header, "Authentication and Authenticator Management",
+      which the text layer prints on nearly every page and which stays in the text as a line
+      of its own 127 times (where a page breaks it can fall in the middle of a sentence);
+      and the Roman page numbers of the front matter (i to vii), which stay as 7 lines of
+      their own
+    reproduction_basis: >
+      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on
+      2026-12-10 against the publication itself. Its Authority statement (PDF page 3) reads
+      "This publication may be used by nongovernmental organizations on a voluntary basis
+      and is not subject to copyright in the United States. Attribution would, however, be
+      appreciated by NIST." Two authors are named with contractor affiliations (James L.
+      Fenton, Altmode Networks; Justin P. Richer, Bespoke Engineering) and one is a former
+      NIST employee who did the work while at NIST; the statement is NIST's own for the
+      publication as a whole. NIST's "Copyright, Fair Use, and Licensing Statements" was
+      READ on 2026-12-10 (ADR-0008 records the two requests; both pages were fetched again
+      on 2026-12-11 and are held, as _meta/snapshots/nist-licensing-technical-series.txt
+      (the page the doi.org address lands on) and
+      _meta/snapshots/nist-licensing-statements.txt (the fuller page it links), recorded
+      with their hashes in _meta/nist-pages-read.yml). The DOI the PDF links,
+      https://doi.org/10.6028/NIST-TECHPUBS.CROSSMARK-POLICY, resolves to NIST's "NIST
+      Technical Series Publications" page, whose "Copyright, Use, and Licensing" paragraph,
+      and the fuller statements page it links
+      (https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications,
+      section "NIST Technical Series Publications"), both read: "Works authored by NIST
+      employees are not subject to Copyright protection within the United States; foreign
+      rights are reserved. To the extent NIST may assert rights outside of the United
+      States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free,
+      worldwide right to reprint works in all formats including print, electronically, and
+      online, and in all subsequent editions, and derivative works. Please use the
+      recommended citation format below followed by “Republished courtesy of the National
+      Institute of Standards and Technology.” Some works published by NIST may have been
+      written by third parties and may be subject to copyright protection." That statement
+      restricts neither copying nor redistribution and asks for attribution; it does not
+      contradict holding the publication whole. Checked for third-party text (every passage
+      in quotation marks of 60 or more characters, every attribution and every mention of
+      permission, copyright or reprinting was read): ISO/IEC 9241-11 is named in its
+      references (PDF page 93); its glossary cites RFC 8446 and SP 800-52 as where TLS is
+      specified, which is a citation and not quoted text; it has no other passage in
+      quotation marks of that length. It carries ONE definition from another party,
+      attributed to its source: in section 8.1, "[ISO/IEC9241-11] defines usability as the
+      “extent to which a system, product, or service can be used by specified users to
+      achieve specified goals with effectiveness, efficiency, and satisfaction in a
+      specified context of use.”" (PDF page 79), and the glossary entry "usability", "The
+      extent to which a product can be used by specified users to achieve specified goals
+      with effectiveness, efficiency, and satisfaction in a specified context of use.",
+      followed by "[ISO/IEC9241-11]" (PDF page 127). Owner decision, 2026-12-11
+      (federal-reference #132: "I accept your recommendation"): all eight SP 800-63
+      publications are held whole, as full text, on three legs: the PDF prints that the
+      publication "is not subject to copyright in the United States"; NIST distributes each
+      whole publication, free, at its DOI; and the only third-party text is one short
+      attributed ISO/IEC 9241-11 definition, quoted to discuss usability and not
+      incorporated as a requirement. ADR-0008 records the decision. Reproduced whole.
+    sha256: "774d0b9bae91fecdcc0c168e245d78de1eb9879771ee0fbeca016bed1bf3c57f"
+    notes: >
+      NIST's page of record (https://csrc.nist.gov/pubs/sp/800/63/b/4/final, read 2026-12-10)
+      lists the DOI https://doi.org/10.6028/NIST.SP.800-63b-4 and this nvlpubs.nist.gov PDF,
+      Date Published "July 2025", "Supersedes SP 800-63B (03/02/2020)". 129 pages. The PDF
+      prints "Approved by the NIST Editorial Review Board on 2025-05-30"; that is an approval,
+      and the PDF prints no publication day.
+
+  - id: "nist-sp-800-63c-4"
+    url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c-4.pdf"
+    format: "pdf"
+    pdf_engine: "pypdf+pdftotext+joins"
+    # The cover and the title page print the publication number and title, which are also the
+    # running header; both pages are kept as printed (S2 of the review of #42).
+    cover_pages: 2
+    instrument_kind: "nist_publication"
+    citation: "NIST SP 800-63C-4"
+    title: "Digital Identity Guidelines: Federation and Assertions"
+    version: "Rev. 4"
+    # The PDF prints "July 2025" and no publication day (it prints the NIST Editorial Review Board
+    # approval, "Approved by the NIST Editorial Review Board on 2025-07-01", which is not a
+    # publication date); amended_on stays unset rather than invent one.
+    printed_date: "July 2025"
+    why: >
+      The federation volume of the edition NIST has in force. IRS Pub 1075 names SP 800-63C,
+      which this edition supersedes; CJIS SP 6.1 names the -4 edition of the suite.
+    # NIST's recommended citation format (its Technical Series statement, held in
+    # _meta/snapshots/nist-licensing-statements.txt), built by build() from facts the PDF's cover prints
+    # (authors in the cover's order, year, series and number, DOI) and the access date (retrieved).
+    recommended_citation:
+      authors:
+        - "David Temoshok"
+        - "Justin P. Richer"
+        - "Yee-Yin Choong"
+        - "James L. Fenton"
+        - "Naomi Lefkovitz"
+        - "Andrew Regenscheid"
+        - "Ryan Galluzzo"
+      year: "2025"
+      series: "NIST Special Publication (SP) 800-63C-4"
+      pid: "https://doi.org/10.6028/NIST.SP.800-63C-4"
+    furniture_kept: >
+      the second line of the running header, "Federation and Assertions", which the text
+      layer prints on nearly every page and which stays in the text as a line of its own 148
+      times (where a page breaks it can fall in the middle of a sentence); and the Roman
+      page numbers of the front matter (i to ix), which stay as 9 lines of their own
+    reproduction_basis: >
+      17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on
+      2026-12-10 against the publication itself. Its Authority statement (PDF page 3) reads
+      "This publication may be used by nongovernmental organizations on a voluntary basis
+      and is not subject to copyright in the United States. Attribution would, however, be
+      appreciated by NIST." Two authors are named with contractor affiliations (Justin P.
+      Richer, Bespoke Engineering; James L. Fenton, Altmode Networks) and one is a former
+      NIST employee who did the work while at NIST; the statement is NIST's own for the
+      publication as a whole. NIST's "Copyright, Fair Use, and Licensing Statements" was
+      READ on 2026-12-10 (ADR-0008 records the two requests; both pages were fetched again
+      on 2026-12-11 and are held, as _meta/snapshots/nist-licensing-technical-series.txt
+      (the page the doi.org address lands on) and
+      _meta/snapshots/nist-licensing-statements.txt (the fuller page it links), recorded
+      with their hashes in _meta/nist-pages-read.yml). The DOI the PDF links,
+      https://doi.org/10.6028/NIST-TECHPUBS.CROSSMARK-POLICY, resolves to NIST's "NIST
+      Technical Series Publications" page, whose "Copyright, Use, and Licensing" paragraph,
+      and the fuller statements page it links
+      (https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications,
+      section "NIST Technical Series Publications"), both read: "Works authored by NIST
+      employees are not subject to Copyright protection within the United States; foreign
+      rights are reserved. To the extent NIST may assert rights outside of the United
+      States, the public is granted the non-exclusive, perpetual, paid-up, royalty-free,
+      worldwide right to reprint works in all formats including print, electronically, and
+      online, and in all subsequent editions, and derivative works. Please use the
+      recommended citation format below followed by “Republished courtesy of the National
+      Institute of Standards and Technology.” Some works published by NIST may have been
+      written by third parties and may be subject to copyright protection." That statement
+      restricts neither copying nor redistribution and asks for attribution; it does not
+      contradict holding the publication whole. Checked for third-party text (every passage
+      in quotation marks of 60 or more characters, every attribution and every mention of
+      permission, copyright or reprinting was read): ISO/IEC 9241-11 is named in its
+      references (PDF page 132); its glossary entries marked "[NISTIR8062]" are NIST's own
+      publication; RFCs, ISO/IEC standards and OpenID specifications are cited in its
+      bibliography, not quoted; it has no other passage in quotation marks of that length.
+      It carries ONE definition from another party, attributed to its source: in section
+      8.1, "[ISO/IEC9241-11] defines usability as the “extent to which a system, product or
+      service can be used by specified users to achieve specified goals with effectiveness,
+      efficiency and satisfaction in a specified context of use.”" (PDF page 113), and the
+      glossary entry "usability", "The extent to which a product can be used by specified
+      users to achieve specified goals with effectiveness, efficiency, and satisfaction in a
+      specified context of use.", followed by "[ISO/IEC9241-11]" (PDF page 149). Owner
+      decision, 2026-12-11 (federal-reference #132: "I accept your recommendation"): all
+      eight SP 800-63 publications are held whole, as full text, on three legs: the PDF
+      prints that the publication "is not subject to copyright in the United States"; NIST
+      distributes each whole publication, free, at its DOI; and the only third-party text is
+      one short attributed ISO/IEC 9241-11 definition, quoted to discuss usability and not
+      incorporated as a requirement. ADR-0008 records the decision. Reproduced whole.
+    sha256: "fcc3791b8a526656890ea2d795b87d54c1e95b95e6a1fc5bb2d39a2c91ccd8cd"
+    notes: >
+      NIST's page of record (https://csrc.nist.gov/pubs/sp/800/63/c/4/final, read 2026-12-10)
+      lists the DOI https://doi.org/10.6028/NIST.SP.800-63c-4 and this nvlpubs.nist.gov PDF,
+      Date Published "July 2025", "Supersedes SP 800-63C (03/02/2020)". 150 pages. The PDF
+      prints "Approved by the NIST Editorial Review Board on 2025-07-01"; that is an approval,
+      and the PDF prints no publication day.

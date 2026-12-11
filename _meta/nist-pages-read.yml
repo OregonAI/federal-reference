@@ -1,0 +1,132 @@
+# NIST pages read for #42 (SP 800-63) and held under _meta/snapshots/.
+#
+# The repo keeps a page it relies on the way it keeps any upstream source: the bytes as fetched, hashed.
+# EXCEPTION, the two licensing pages (third fix pass of #42): they are held as the page's readable TEXT
+# only (.txt), because the raw page embeds a third-party token in the site's own page-configuration script
+# element and GitHub push protection refuses a push that carries it. For those two the entry records the
+# sha256 of the held text (`sha256`) and, labelled as bytes NOT held, the sha256 of the raw bytes as fetched
+# (`raw_sha256`). The text is the output of corpus_toolkit.html_to_text.html_to_text() (the toolkit path
+# ingest_instruments.py uses for an HTML source: script and style elements removed, tags removed, character
+# entities decoded) with every line trimmed and the empty lines dropped; it carries the whole page's text,
+# navigation included, and no script content.
+# Each page was fetched on 2026-12-11 through ingest_instruments.fetch() (the repo's own fetcher and
+# user agent), paced, from an address printed in a held PDF or linked from a page already fetched.
+# Checked by src/check_nist_publications.py: the hash matches the file, and the page (or, for the two text
+# snapshots, the held text) prints the sentences the documents' bases and notes quote from it.
+# Not held: the csrc pages of the -4 publications and of FIPS 140 (read 2026-12-10, quoted only for their
+# listed dates and supersession).
+pages:
+  - id: nist-licensing-technical-series
+    file: nist-licensing-technical-series.txt
+    url: https://doi.org/10.6028/NIST-TECHPUBS.CROSSMARK-POLICY
+    retrieved: "2026-12-11"
+    sha256: 1121d2d22df96ee33bdae6e6e34e9bee6dcaf22ac75f743285d3ea5b9c5ac226
+    sha256_of: the held text (the .txt file)
+    raw_sha256: 78378123ebd2fe92c73e92eae6c03a1e0fc18a4cb8c4b90f5e126f1825b7f3c6
+    raw_held: false
+    raw_sha256_of: the raw bytes as fetched on 2026-12-11, which are NOT held
+    raw_not_held_because: >
+      The raw page is not held because it embeds a third-party token that GitHub push protection refuses.
+    text_derivation: >
+      corpus_toolkit.html_to_text.html_to_text() on the raw bytes, each line trimmed, empty lines dropped.
+    why: >
+      The DOI printed in the SP 800-63-4 PDFs as the link "NIST Technical Series Policies / Copyright, Fair Use, and Licensing Statements"; it lands on nist.gov/nist-research-library/nist-publications (its canonical link). Its "Copyright, Use, and Licensing" paragraph carries the Technical Series statement.
+  - id: nist-licensing-statements
+    file: nist-licensing-statements.txt
+    url: https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications
+    retrieved: "2026-12-11"
+    sha256: c27af62b2498fed9da52a0d772381edaae94ee268a925bcf0b51231311a1b210
+    sha256_of: the held text (the .txt file)
+    raw_sha256: 1ddb7634ea631ba2a36bd40a620e189af16d0580c20bceadf3d4ed29348bf5c7
+    raw_held: false
+    raw_sha256_of: the raw bytes as fetched on 2026-12-11, which are NOT held
+    raw_not_held_because: >
+      The raw page is not held because it embeds a third-party token that GitHub push protection refuses.
+    text_derivation: >
+      corpus_toolkit.html_to_text.html_to_text() on the raw bytes, each line trimmed, empty lines dropped.
+    why: >
+      The fuller statements page, linked from the page above; section "NIST Technical Series Publications" and its Recommended Format.
+  - id: nist-csrc-sp-800-63-3-upd2
+    file: nist-csrc-sp-800-63-3-upd2.html
+    url: https://csrc.nist.gov/pubs/sp/800/63/3/upd2/final
+    retrieved: "2026-12-11"
+    sha256: 438c490bcc4c31f4d84e1d20f938b8239836e83c8673293f036326ec42256299
+    why: >
+      csrc page of record for the held SP 800-63-3 printing (update 2, 03/02/20).
+  - id: nist-csrc-sp-800-63a-upd2
+    file: nist-csrc-sp-800-63a-upd2.html
+    url: https://csrc.nist.gov/pubs/sp/800/63/a/upd2/final
+    retrieved: "2026-12-11"
+    sha256: 2eef7be08e53d3fe2023a1fde7b9196e64b740bbeaa007cc0f22e24af2f5898b
+    why: >
+      csrc page of record for the held SP 800-63A printing.
+  - id: nist-csrc-sp-800-63b-upd2
+    file: nist-csrc-sp-800-63b-upd2.html
+    url: https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final
+    retrieved: "2026-12-11"
+    sha256: 779fbbc65a7b14b7c3b19b01ea848c67b9072765e4334608e95ee09815a2b3cc
+    why: >
+      csrc page of record for the held SP 800-63B printing.
+  - id: nist-csrc-sp-800-63c-upd2
+    file: nist-csrc-sp-800-63c-upd2.html
+    url: https://csrc.nist.gov/pubs/sp/800/63/c/upd2/final
+    retrieved: "2026-12-11"
+    sha256: 56420a94b0e3b0d0d5f0fc9c9408cd20d3b7b6944dea9ccdefd2629a811ca8b9
+    why: >
+      csrc page of record for the held SP 800-63C printing.
+  - id: nist-csrc-sp-800-63b-upd1
+    file: nist-csrc-sp-800-63b-upd1.html
+    url: https://csrc.nist.gov/pubs/sp/800/63/b/upd1/final
+    retrieved: "2026-12-11"
+    sha256: f06567a9ce8acebd86a3a59f1fd3e29b8844475707b87184ff59f1eb35d81f98
+    why: >
+      The earlier printing of SP 800-63B (12/01/2017) that 6 CFR 37.4(g)(12) incorporates, as linked from the upd2 page. It lists no PDF and no DOI.
+  - id: nist-csrc-sp-800-63-3-upd1
+    file: nist-csrc-sp-800-63-3-upd1.html
+    url: https://csrc.nist.gov/pubs/sp/800/63/3/upd1/final
+    retrieved: "2026-12-11"
+    sha256: 5a7f3ad214a42be33b36a56a2b1e1d1f39f118b0c6afcd85a5556a664981c26e
+    why: >
+      The 12/01/2017 printing of SP 800-63-3, linked from the upd2 page. It lists no PDF and no DOI.
+  - id: nist-csrc-sp-800-63-3-final
+    file: nist-csrc-sp-800-63-3-final.html
+    url: https://csrc.nist.gov/pubs/sp/800/63/3/final
+    retrieved: "2026-12-11"
+    sha256: 23c9c636ab4759951c84d762ed49401b655fc88e32c56609c1ee7134ec52f045
+    why: >
+      The original June 2017 printing of SP 800-63-3 (06/22/2017) that 49 CFR 580.3 incorporates, linked from the upd1 page. It lists "No Download Available".
+  - id: nist-csrc-sp-800-63a-upd1
+    file: nist-csrc-sp-800-63a-upd1.html
+    url: https://csrc.nist.gov/pubs/sp/800/63/a/upd1/final
+    retrieved: "2026-12-11"
+    sha256: 1d479cbb1b5aae26c6330336d8671de809e71089bc749f561eeea6869d9ee79f
+    why: >
+      The 12/01/2017 printing of SP 800-63A, linked from the SP 800-63-3 upd1 page. Lists "No Download Available"; no PDF, no DOI.
+  - id: nist-csrc-sp-800-63c-upd1
+    file: nist-csrc-sp-800-63c-upd1.html
+    url: https://csrc.nist.gov/pubs/sp/800/63/c/upd1/final
+    retrieved: "2026-12-11"
+    sha256: 76522eafdb1f0b9cd58a412fb94527fa469535a98618278af7c7ee80fcf275f9
+    why: >
+      The 12/01/2017 printing of SP 800-63C, linked from the SP 800-63B upd1 page. Lists no PDF and no DOI.
+  - id: nist-csrc-sp-800-63a-final
+    file: nist-csrc-sp-800-63a-final.html
+    url: https://csrc.nist.gov/pubs/sp/800/63/a/final
+    retrieved: "2026-12-11"
+    sha256: 24b4a3805b8785215537f34126ba511bb9df12f29330d58523c5aedd7482b930
+    why: >
+      The original June 2017 printing of SP 800-63A (06/22/2017), linked from the 63A upd1 page. "No Download Available".
+  - id: nist-csrc-sp-800-63b-final
+    file: nist-csrc-sp-800-63b-final.html
+    url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+    retrieved: "2026-12-11"
+    sha256: 27eb4c64cd36431c39684be220e14e896a89dad944c666cb3f893c12cec466bc
+    why: >
+      The original June 2017 printing of SP 800-63B (06/22/2017), linked from the 63B upd1 page. "No Download Available".
+  - id: nist-csrc-sp-800-63c-final
+    file: nist-csrc-sp-800-63c-final.html
+    url: https://csrc.nist.gov/pubs/sp/800/63/c/final
+    retrieved: "2026-12-11"
+    sha256: 81394b2c552487464b525a20ff966ab7d62bde89570f15a3e68d7dc4fb1504dd
+    why: >
+      The original June 2017 printing of SP 800-63C (06/22/2017), linked from the 63C upd1 page. "No Download Available".

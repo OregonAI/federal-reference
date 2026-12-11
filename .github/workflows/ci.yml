@@ -202,7 +202,8 @@ jobs:
       # byte-identically from its committed PDF (hermetic, like nist-sp-800-53-r5 above), and one
       # script proves what they say about themselves (version, supersession, reproduction basis),
       # the split-word repair they opt into, and that a citation to an edition NOT held (FIPS 140-1,
-      # SP 800-63-3, 63B-4, 63C-4) is refused by name and never answered by another edition.
+      # SP 800-63-5) or naming no edition of SP 800-63 is refused and never answered by another
+      # edition. All eight SP 800-63 publications are held (owner decision 2026-12-11, ADR-0008).
       - name: main() itself must not re-flag fips-140-3 as drifted
         run: python3 src/ingest_instruments.py --check --only fips-140-3
       - name: main() itself must not re-flag fips-140-2 as drifted
@@ -211,6 +212,18 @@ jobs:
         run: python3 src/ingest_instruments.py --check --only nist-sp-800-63-4
       - name: main() itself must not re-flag nist-sp-800-63a-4 as drifted
         run: python3 src/ingest_instruments.py --check --only nist-sp-800-63a-4
+      - name: main() itself must not re-flag nist-sp-800-63b-4 as drifted
+        run: python3 src/ingest_instruments.py --check --only nist-sp-800-63b-4
+      - name: main() itself must not re-flag nist-sp-800-63c-4 as drifted
+        run: python3 src/ingest_instruments.py --check --only nist-sp-800-63c-4
+      - name: main() itself must not re-flag nist-sp-800-63-3 as drifted
+        run: python3 src/ingest_instruments.py --check --only nist-sp-800-63-3
+      - name: main() itself must not re-flag nist-sp-800-63a-3 as drifted
+        run: python3 src/ingest_instruments.py --check --only nist-sp-800-63a-3
+      - name: main() itself must not re-flag nist-sp-800-63b-3 as drifted
+        run: python3 src/ingest_instruments.py --check --only nist-sp-800-63b-3
+      - name: main() itself must not re-flag nist-sp-800-63c-3 as drifted
+        run: python3 src/ingest_instruments.py --check --only nist-sp-800-63c-3
       - name: FIPS 140 and SP 800-63 documents, split-word repair and resolution
         run: python3 src/check_nist_publications.py
       # `instrument_kind` is a bare `mcp.extra_document_fields` entry -- corpus-toolkit's

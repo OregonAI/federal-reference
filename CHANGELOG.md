@@ -15,39 +15,75 @@ Repo-curation dates only — official effective dates live in frontmatter.
   fails. Proven by `src/check_source_urls_deadline.py`, added to ci.yml. Concurrency unchanged.
 
 ### Added
-- 2026-12-10 -- **#42 (rest): FIPS 140-3, FIPS 140-2 and SP 800-63-4 / 63A-4 ingested whole; six
-  SP 800-63 publications not ingested, and the question for all eight put to the owner (ADR-0008).**
-  Re-measured over 451 documents: **FIPS 140 is named 59 times** (140-3 12, 140-2 25, 140-1 2, no
-  edition 20; CJIS 6.1 38, IRS Pub 1075 12, 6 CFR 37 and 37.3 9; the 25 count the string `FIPS
-  140-2` / `FIPS PUB 140-2` with its space and dash variants, and CJIS writes `(FIPS) 140-2` three
-  more times and a URL path once) and **SP 800-63 50 times** (800-63-3 and its volumes 29, 800-63-4
-  1, no edition 20), where the issue counted 59 and 48. Held, each from the publisher's PDF at
-  nvlpubs.nist.gov (sha256 in the manifest), each with the edition in its id: `fips-140-3` (11
-  pages; March 22, 2019), `fips-140-2` (69 pages; Change Notice 2, 2002-12-03; **held as
-  superseded by FIPS 140-3**, because CJIS 6.1 cites it 25 times and its text is not 140-3's),
-  `nist-sp-800-63-4` and `nist-sp-800-63a-4` (July 2025; the cover and title page are kept as
-  printed). **FIPS 140-3 reproduces none of its own requirements:** it adopts ISO/IEC 19790:2012(E)
-  and 24759:2017(E), names them and prints none of their text; the document says so. **Open for
-  the owner, one question for all eight SP 800-63 publications:** every one carries the same
-  attributed ISO/IEC 9241-11 definition of "usability" (a glossary entry in 63-4, 63A-4, 63B-4,
-  63C-4 and 63-3; a body sentence in 63A, 63B, 63C, 63B-4, 63C-4), and FIPS 140-2's four Common
-  Criteria definitions are the same kind of question. Two of the eight (63-4, 63A-4) are held on
-  this branch pending the ruling and six (63-3, 63A, 63B, 63C of 2017/2020, and 63B-4, 63C-4) are
-  not ingested; ADR-0008 quotes each passage with its page and records, as a recommendation and
-  not a decision, holding all eight whole. **Resolving inside the corpus, before -> after:** FIPS
-  140 0 -> 57 of 59 (the 2 left name FIPS 140-1; 20 name no edition and return both held editions
-  with a note); SP 800-63 0 -> 1 of 50 (the one mention that names -4). The other 49 are refused
-  on purpose: 29 name -3 (by `-3`, `Revision 3`, or the csrc address `.../800-63/3/final`, which
-  an earlier cut of this change answered with -4), 20 name no edition (the held -4 postdates every
-  citer, so it is named in the note and not returned). Two new citation schemes (`nist-fips-140`,
-  `nist-sp-800-63`) and new branches in `federal_ids.py` -- **the three-repo contract file:
-  executive-regulatory-frameworks and oregon-audits owe a verbatim copy** before a sibling can
-  derive `fips-140-3` or `nist-sp-800-63-4`; `check_citations.py` required the branches (every
-  held id must be derivable from its own citation). A string naming two standards, or `FIPS 140-2
-  or 140-3`, is answered for each. `repair_split_words()` gains an opt-in pass
-  (`pdf_engine: pypdf+pdftotext+joins`; FIPS 140-2's text layer had 3,386 split words under plain
-  pypdf), off for SP 800-53, which stays byte-identical. Gates: `check_nist_publications.py` and
-  four `ingest --check --only` steps; `check_extraction.py` now checks every page of a whole
+- 2026-12-10 -- **#42 (rest): FIPS 140-3, FIPS 140-2 and all eight SP 800-63 publications ingested whole
+  (ADR-0008).** Re-measured over 451 documents: **FIPS 140 is named 59 times** (140-3 12, 140-2 25,
+  140-1 2, no edition 20; CJIS 6.1 38, IRS Pub 1075 12, 6 CFR 37 and 37.3 9; the 25 count the string
+  `FIPS 140-2` / `FIPS PUB 140-2` with its space and dash variants, and CJIS writes `(FIPS) 140-2`
+  three more times and a URL path once) and **SP 800-63 50 times by the issue's regex** (800-63-3 and its volumes 29,
+  800-63-4 1, no edition 20), where the issue counted 59 and 48; **60 times by a regex that also sees a
+  dash with a space or a line break beside it and the en dash** (`800-<newline>63-3`, `800 -63B`,
+  `[NIST SP 800–63–1]`): revision 3 and its volumes 34, 800-63-4 2, 800-63-1 2, no edition 22. Held, each from the publisher's PDF
+  at nvlpubs.nist.gov (sha256 in the manifest), each with the edition in its id: `fips-140-3` (11
+  pages; March 22, 2019), `fips-140-2` (69 pages; Change Notice 2, 2002-12-03; **held as superseded
+  by FIPS 140-3**, because CJIS 6.1 cites it 25 times and its text is not 140-3's), `nist-sp-800-63-4`,
+  `63a-4`, `63b-4` and `63c-4` (July 2025), and **`nist-sp-800-63-3`, `63a-3`, `63b-3` and `63c-3`,
+  held as superseded: NIST withdrew revision 3 on 2025-08-01** (its page says "Withdrawn on August
+  01, 2025", each PDF opens with NIST's withdrawal sheet), and the printing held is the one NIST
+  lists, "June 2017 (includes updates as of 03-02-2020)". **Two federal rules incorporate printings that may be earlier than the one held**:
+  6 CFR 37.4(g)(11) and (g)(12) ("June 2017" for 800-63-3; 63B "June 2017 (including updates as of
+  December. 1, 2017)") and 49 CFR 580.3 ("Revision 3 ... (including sub-parts 800-63-3A, 800-63-3B and
+  800-63-3C), June 2017", with "To enforce any edition other than that specified in this section, NHTSA
+  must publish a document in the Federal Register"). Reading a "June 2017" with no update date as NIST's
+  original printing (06/22/2017) is an **inference**, and the other reading (any printing NIST dates June
+  2017, the held one included) is real: 6 CFR 37.4 prints, as "Available at", the addresses this corpus
+  fetched the held printings from, and its source note is dated Oct. 25, 2024; 49 CFR 580.3's last
+  amendment is Oct. 2, 2019. The corpus does not decide it (ADR-0008, "Left to the owner"). NIST's csrc
+  pages list the 12/01/2017 and 06/22/2017 printings of the base and of each volume (eight pages, held) but,
+  as read on 2026-12-11, link no PDF and no DOI for any of them (the original pages say "No Download
+  Available"), so none is held; each revision-3 document and the resolver's note quote both rules, name the
+  printing each names, say the held text may not be the text the rules incorporate, and say that NIST's Errata
+  tables mark changes after those printings "Substantive" (63-3: 2 after the original; 63A: 6; 63B: 3 and 1;
+  63C: 2). 6 CFR 37.4(g)(12) names SP 800-63B with no revision number, so a citation worded as the rule words
+  it is refused as naming no edition (it is not answered with the held printing). The cover and title page of every whole publication are kept as printed (revision 3 also keeps
+  NIST's withdrawal sheet). **FIPS 140-3 reproduces none of its own requirements:** it adopts
+  ISO/IEC 19790:2012(E) and 24759:2017(E), names them and prints none of their text; the document says
+  so. **The owner decided on 2026-12-11 ("I accept your recommendation", #132) to hold all eight SP
+  800-63 publications whole**, on three legs: each PDF prints "not subject to copyright in the United
+  States"; NIST distributes each whole and free at its DOI; the only third-party text is one
+  attributed ISO/IEC 9241-11 definition of "usability" (a glossary entry in 63-3, 63-4, 63A-4, 63B-4
+  and 63C-4; a body sentence in 63A, 63B, 63C, 63B-4 and 63C-4), quoted to discuss usability. The same
+  ruling covers FIPS 140-2's four Common Criteria definitions. The licensing statement the 800-63-4
+  PDFs link ("Copyright, Fair Use, and Licensing Statements") was read, and its two pages
+  are held as the pages' readable text only (the raw pages embed a third-party token that GitHub push
+  protection refuses; `_meta/nist-pages-read.yml` keeps the sha256 of the raw bytes, labelled as not held) and
+  the csrc pages the notes quote as raw bytes under `_meta/snapshots/`: it grants the public the
+  royalty-free, worldwide right to reprint NIST Technical Series works in all formats, asks for a
+  citation and "Republished courtesy of the National Institute of Standards and Technology" (every
+  whole publication's note now carries NIST's recommended citation, built from its cover, with that line
+  straight after it), and cautions that some NIST works carry third-party text, which the
+  per-publication reading answers. **Resolving inside the corpus, before -> after:** FIPS 140
+  0 -> 57 of 59 (the 2 left name FIPS 140-1; 20 name no edition and return both held editions with a
+  note); SP 800-63 0 -> **36 of 60** by the widened regex (all 34 that name revision 3, answered by the
+  revision-3 document with a withdrawal note and never by -4, and the 2 that name -4; of the other 24, 22
+  name no edition and are refused on purpose, naming both held editions, because the citer's edition is not
+  stated, and 2 name SP 800-63-1, which is not held) and 30 of 50 by the issue's regex (before the second
+  review's grammar fix the widened count was 32 of 60). On the first cut of this branch, with only 63-4
+  and 63A-4 held, it was 1 of 50. This corpus holds revisions 3 and 4 of SP 800-63; NIST also published
+  800-63-1 and 800-63-2, which are refused as not held. Two citation schemes
+  (`nist-fips-140`, `nist-sp-800-63`) and new branches in `federal_ids.py` -- **the three-repo
+  contract file: executive-regulatory-frameworks and oregon-audits owe a verbatim copy** before a
+  sibling can derive `fips-140-3` or `nist-sp-800-63-4`; `check_citations.py` required the branches
+  (every held id must be derivable from its own citation). The SP 800-63 grammar now also reads a
+  series prefix glued to the number (`SP800-63C`, as IRS Pub 1075 writes it) and a dash with whitespace
+  or a line break beside it (but a hyphen spaced on both sides before an edition, as in
+  `SP 800-63 - 2 percent`, is a sentence dash, not an edition). A string naming two
+  standards, or `FIPS 140-2 or 140-3`, is answered for each. `repair_split_words()` gains an opt-in
+  pass (`pdf_engine: pypdf+pdftotext+joins`; FIPS 140-2's text layer had 3,386 split words under
+  plain pypdf), off for SP 800-53, which stays byte-identical. Each whole publication's note now says
+  exactly what is removed (a line that is only an Arabic page number at the head or foot of a page; a line repeated word for word among
+  the first or last three lines of most pages) and what stays (the -4 volumes' second header line, the
+  revision-3 volumes' repeated footer line, the Roman front-matter page numbers). Gates: `check_nist_publications.py`
+  and ten `ingest --check --only` steps; `check_extraction.py` now checks every page of a whole
   publication for split words. **Not done:** `related` edges from the citing documents to the new
   ones (they need `6-cfr-37` regenerated, a live eCFR read).
 - 2026-11-12 — **#42: NIST SP 800-53 Rev. 5 ingested in part, with 259 control documents.**

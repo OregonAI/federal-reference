@@ -31,6 +31,12 @@ PUBS = {
     "FIPS 140": (re.compile(r"FIPS\s*(?:PUB\s*)?140[-\u2011 ]?\d?\b", re.I), "fips-140"),
     "NIST SP 800-63": (re.compile(r"800[-\u2011 ]?63[A-C]?\b", re.I), "nist-sp-800-63"),
 }
+# The issue's SP 800-63 regex does not see a dash with whitespace or a line break beside it
+# (`800-\n63-3`, `800 -63B`, `800- 63-3`) or an en dash (`800\u201363-3`): ten mentions in CJIS SP 6.1
+# and IRS Pub 1075 are outside its "50" (second review of #42). The default here sees them; run with
+# `--issue-regex` to get the issue's own denominator.
+_DASH = "-\u2010\u2011\u2013"
+WIDE_800_63 = re.compile(rf"800\s*[{_DASH}]?\s*63[A-C]?\b", re.I)
 CTRL = re.compile(r"\b([A-Z]{2})-(\d{1,2})(\(\d{1,2}\))?\b")
 FAM = set("AC AT AU CA CM CP IA IR MA MP PE PL PM PS RA SA SC SI SR PT".split())
 REV = re.compile(r"^[\s,(:]*(?:Rev(?:ision|\.)?\s*(\d)|r(\d))", re.I)
@@ -62,7 +68,7 @@ def pub_class(name: str, text: str, m: re.Match) -> str:
     read from the document's own words (the issue's regex stops before a spaced hyphen or a
     trailing edition, so the text is re-read from the start of the match); 800-53 keeps
     mention_class()."""
-    here = text[m.start():m.end() + 8]
+    here = text[m.start():m.end() + 12]
     if name == "FIPS 140":
         v = re.match(r"FIPS\s*(?:PUB\s*)?140\s*[-\u2010\u2011\u2013]\s*(\d)", here, re.I)
         return f"140-{v.group(1)}" if v else "unversioned"
@@ -73,7 +79,8 @@ def pub_class(name: str, text: str, m: re.Match) -> str:
         # is `unreadable`, never "unversioned" (review of #42: those were counted as naming no
         # edition and answered with -4).
         dash = "-\u2010\u2011\u2013"
-        v = re.match(rf"800[{dash} ]?63(?:[{dash}](\d))?([A-C])?(?:[{dash}](\d))?(?![0-9A-Za-z])", here, re.I)
+        sep = rf"\s*[{dash}]\s*"
+        v = re.match(rf"800\s*[{dash}]?\s*63(?:{sep}(\d))?([A-C])?(?:{sep}(\d))?(?![0-9A-Za-z])", here, re.I)
         if not v:
             return "other"
         rev, vol = v.group(1) or v.group(3), (v.group(2) or "").upper()
@@ -91,7 +98,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=str(pathlib.Path(__file__).resolve().parent.parent))
-    root = pathlib.Path(ap.parse_args().root).resolve()
+    ap.add_argument("--issue-regex", action="store_true",
+                    help="count SP 800-63 mentions with the issue's own regex (the old denominator)")
+    args = ap.parse_args()
+    root = pathlib.Path(args.root).resolve()
+    if not args.issue_regex:
+        PUBS["NIST SP 800-63"] = (WIDE_800_63, "nist-sp-800-63")
     os.chdir(root)
     from corpus_toolkit import config as cfg
     from corpus_toolkit.mcp.framework import CorpusFramework

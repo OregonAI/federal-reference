@@ -220,9 +220,20 @@ def fips_140(citation: str) -> list:
 # answered with -4. A suffix the grammar cannot read (`800-63-33`, `800-63-x`, `800-63.3`) is
 # reported as unreadable by nist_800_63(), never as "no edition".
 _D = "-\u2010\u2011\u2013"
+# Whitespace, a line break included, may sit on either side of a dash: held documents print `800-\n63-3`,
+# `800 -63-3` and `800- 63-3` (second review of #42), because a PDF text layer breaks lines at a
+# hyphen and CJIS SP 6.1 spaces its dashes. The same `\s*` the FIPS 140 grammar already allows.
+_SEP = rf"\s*[{_D}]\s*"
+# The dash before an EDITION is stricter (third review of #42): a hyphen-minus with a space on both sides
+# is a sentence dash ("SP 800-63 - 2 percent", "800-63B - 4 pages"), not an edition separator. A space on one
+# side, a line break after it, or a spaced en dash or U+2010/U+2011 dash still reads as an edition.
+_ESEP = rf"(?:[{_D}]\s*|\s+[{_D}]|\s+[\u2010\u2011\u2013]\s*)"
 NIST_800_63 = re.compile(
-    r"(?:NIST\s*(?:Special\s+Publications?\s*|SP\s*)?|Special\s+Publications?\s*|\bSP\s*)?"
-    rf"(?<![0-9A-Za-z-])800[{_D}]63(?:[{_D}](?P<r1>\d))?(?P<vol>[A-C])?(?:[{_D}](?P<r2>\d))?"
+    # The series prefix may be glued to the number (`SP800-63C`, `sp800-63-3.html`), so the lookbehind
+    # that keeps `1800-63` and `x800-63` out applies only when no prefix was consumed.
+    r"(?:(?:NIST\s*(?:Special\s+Publications?\s*|SP\s*)?|Special\s+Publications?\s*|\bSP\s*)"
+    r"|(?<![0-9A-Za-z-]))"
+    rf"800{_SEP}63(?:{_ESEP}(?P<r1>\d))?(?P<vol>[A-C])?(?:{_ESEP}(?P<r2>\d))?"
     r"(?:[\s,(:]*Rev(?:ision|\.)?\s*(?P<r3>\d)|/(?P<r4>\d)/?)?(?![0-9A-Za-z])", re.I)
 # What may not follow a reading of the edition: a further dash-and-word or a `.digit` means the
 # string carries a suffix the grammar did not consume.

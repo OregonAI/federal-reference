@@ -1108,6 +1108,35 @@ def source_dates(src: dict, snap: Path, fresh: bool, doc_path: Path) -> tuple[st
     return (pinned.group(1) if pinned else retrieved), retrieved
 
 
+def _cite_name(printed: str) -> str:
+    """`Paul A. Grassi` -> `Grassi, P.A.`; `Yee-Yin Choong` -> `Choong, Y.-Y.`; the surname is the last word."""
+    *given, surname = printed.split()
+    initials = "".join("-".join(f"{part[0]}." for part in g.split("-")) for g in given)
+    return f"{surname}, {initials}"
+
+
+def nist_recommended_citation(src: dict, retrieved: str) -> str:
+    """NIST's recommended citation for a Technical Series publication, in the form its statement asks
+    (nist.gov "Copyright, Fair Use, and Licensing Statements", held in
+    _meta/snapshots/nist-licensing-statements.txt): `Author/editor (Publication Year), Title, Series and
+    Publication Identifier, Publisher, Persistent Identifier (PID) or URL (Access date)`. Built only from
+    the manifest's `recommended_citation` facts (each read off the PDF's cover and checked against it by
+    check_nist_publications.py), the title, the PID (the DOI the PDF prints, else the source URL) and the
+    access date, which is the date the PDF was retrieved."""
+    rc = src["recommended_citation"]
+    if rc.get("authors"):
+        names = [_cite_name(a) for a in rc["authors"]]
+        who = (names[0] if len(names) == 1 else " and ".join(names) if len(names) == 2
+               else ", ".join(names[:-1]) + ", and " + names[-1])
+    else:
+        who = rc["author_org"]
+    y, m, d = (int(x) for x in retrieved.split("-"))
+    months = ("January February March April May June July August September October November "
+              "December").split()
+    return (f"{who} ({rc['year']}), {src['title']}, {rc['series']}, National Institute of Standards and "
+            f"Technology, {rc.get('pid') or src['url']} (Accessed {months[m - 1]} {d}, {y}).")
+
+
 def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
           as_of: str, retrieved: str, status: str = "current",
           superseded_by: str | None = None, curator_note: str | None = None,
@@ -1314,6 +1343,11 @@ def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
             f"publication is **superseded by {src['superseded_by_citation']}**; the text below is "
             f"the superseded edition as printed at the source URL, and is not the text now in "
             f"force._\n\n> {' '.join(str(src['supersession_note']).split())}\n")
+        if src.get("incorporated_printings"):
+            # Which printing a federal rule incorporates is a fact about the CITER, written by hand in the
+            # manifest from the rule's own words and NIST's csrc pages (second review of #42).
+            parts.append("\n> **Which printing the rules incorporate.** "
+                         f"{' '.join(str(src['incorporated_printings']).split())}\n")
     elif superseded:
         parts.append(
             "\n_NON-AUTHORITATIVE copy. This is a federal requirement and carries penalties "
@@ -1357,15 +1391,40 @@ def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
     if is_nist_800_53(src):
         parts.append(_nist_publication_note(rid, version, fm))
     elif src["instrument_kind"] == "nist_publication":
+        missing = [k for k in ("furniture_kept", "recommended_citation") if not src.get(k)]
+        if missing:
+            # Both are statements about THIS PDF that the generator cannot derive: what its extraction leaves
+            # in the text, and the facts of NIST's recommended citation read off its cover. A whole
+            # publication without them would publish a note that says less than is true.
+            raise ValueError(f"{rid!r} is a whole NIST publication but its manifest entry lacks "
+                             f"{' and '.join(missing)}")
         cover = int(src.get("cover_pages", 0))
+        # EXACTLY what extract_pdf() removes (second review of #42, S5): a line that is only an Arabic page
+        # number (is_page_number) and a line repeated word for word among the first or last
+        # FURNITURE_BAND (3) non-blank lines of more than half the pages (page_furniture). Whatever else the
+        # PDF's text layer prints on every page stays in the text; the manifest's `furniture_kept` says which
+        # lines those are, and check_nist_publications.py counts them from the committed text.
         parts.append("\n> **Whole publication.** Every page of the PDF at the source URL is "
-                     "reproduced below as extracted text, except that page numbers and any running "
-                     "header or footer repeated across the pages are removed"
-                     + (f" (the first {cover} pages, the cover and the title page, are kept as "
+                     "reproduced below as extracted text, except what the extractor removes: a line that is "
+                     "only an Arabic page number (`12`, `Page 12`, `12 of 80`) at the head or foot of a page "
+                     "(among its first or last three lines), and a line repeated word for "
+                     "word among the first or last three lines of more than half the pages (a running header "
+                     "line or a repeated footer). **Not removed**, and left in the text as the PDF prints it: "
+                     f"{' '.join(str(src['furniture_kept']).split())}"
+                     + (f". Nothing is removed from the cover pages (the first {cover} pages, "
+                        f"{src.get('cover_pages_are', 'the cover and the title page')}, are kept as "
                         "printed, with the publication number and title)" if cover else "")
-                     + ". Nothing else is added: no annex or companion document published "
+                     + ". Nothing else is added to the text: no annex or companion document published "
                      "separately is included"
-                     + (f" ({src['not_included']})" if src.get("not_included") else "") + ".\n")
+                     + (f" ({src['not_included']})" if src.get("not_included") else "")
+                     + ".\n")
+        # NIST's Technical Series statement (_meta/snapshots/nist-licensing-statements.txt): "Please use
+        # the recommended citation format below followed by 'Republished courtesy of the National
+        # Institute of Standards and Technology.'" A request, and followed: the citation first, in NIST's
+        # form, and the courtesy line straight after it (second review of #42, S2).
+        parts.append("\n> **Recommended citation** (the form NIST's Technical Series statement asks for): "
+                     f"{nist_recommended_citation(src, retrieved)} "
+                     "Republished courtesy of the National Institute of Standards and Technology.\n")
     # CURATOR NOTES (AGENTS.md hard rule 2): curator content is confined to this section, which
     # precedes `## Full text` so the verbatim body, which runs to the next `## ` heading, is never
     # touched. A manifest entry lists them in `curator_notes`.

@@ -1,7 +1,7 @@
 {
  "corpus": "federal-reference",
- "n_nodes": 715,
- "n_edges": 1314,
+ "n_nodes": 721,
+ "n_edges": 1318,
  "n_edges_external": 0,
  "nodes": [
   {
@@ -4982,6 +4982,13 @@
    "path": "instruments/nist-sp-800-53-r5.sr-9.md"
   },
   {
+   "id": "nist-sp-800-63-3",
+   "title": "Digital Identity Guidelines (SUPERSEDED by NIST SP 800-63-4)",
+   "doc_type": "federal_instrument",
+   "status": "superseded",
+   "path": "instruments/nist-sp-800-63-3.md"
+  },
+  {
    "id": "nist-sp-800-63-4",
    "title": "Digital Identity Guidelines",
    "doc_type": "federal_instrument",
@@ -4989,11 +4996,46 @@
    "path": "instruments/nist-sp-800-63-4.md"
   },
   {
+   "id": "nist-sp-800-63a-3",
+   "title": "Digital Identity Guidelines: Enrollment and Identity Proofing (SUPERSEDED by NIST SP 800-63A-4)",
+   "doc_type": "federal_instrument",
+   "status": "superseded",
+   "path": "instruments/nist-sp-800-63a-3.md"
+  },
+  {
    "id": "nist-sp-800-63a-4",
    "title": "Digital Identity Guidelines: Identity Proofing and Enrollment",
    "doc_type": "federal_instrument",
    "status": "current",
    "path": "instruments/nist-sp-800-63a-4.md"
+  },
+  {
+   "id": "nist-sp-800-63b-3",
+   "title": "Digital Identity Guidelines: Authentication and Lifecycle Management (SUPERSEDED by NIST SP 800-63B-4)",
+   "doc_type": "federal_instrument",
+   "status": "superseded",
+   "path": "instruments/nist-sp-800-63b-3.md"
+  },
+  {
+   "id": "nist-sp-800-63b-4",
+   "title": "Digital Identity Guidelines: Authentication and Authenticator Management",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/nist-sp-800-63b-4.md"
+  },
+  {
+   "id": "nist-sp-800-63c-3",
+   "title": "Digital Identity Guidelines: Federation and Assertions (SUPERSEDED by NIST SP 800-63C-4)",
+   "doc_type": "federal_instrument",
+   "status": "superseded",
+   "path": "instruments/nist-sp-800-63c-3.md"
+  },
+  {
+   "id": "nist-sp-800-63c-4",
+   "title": "Digital Identity Guidelines: Federation and Assertions",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/nist-sp-800-63c-4.md"
   },
   {
    "id": "pl-113-128",
@@ -11580,6 +11622,26 @@
    "from": "nist-sp-800-53-r5.sr-9",
    "type": "related",
    "to": "nist-sp-800-53-r5"
+  },
+  {
+   "from": "nist-sp-800-63-3",
+   "type": "related",
+   "to": "nist-sp-800-63-4"
+  },
+  {
+   "from": "nist-sp-800-63a-3",
+   "type": "related",
+   "to": "nist-sp-800-63a-4"
+  },
+  {
+   "from": "nist-sp-800-63b-3",
+   "type": "related",
+   "to": "nist-sp-800-63b-4"
+  },
+  {
+   "from": "nist-sp-800-63c-3",
+   "type": "related",
+   "to": "nist-sp-800-63c-4"
   }
  ]
 }
