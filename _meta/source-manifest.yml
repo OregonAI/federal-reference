@@ -1199,16 +1199,22 @@ sources:
   # (the operator's 2026-09-12 ruling on #42), so no intake `signal` is recorded. Each is held as
   # a WHOLE publication (nothing is cut out), at the edition the held documents actually cite, and
   # the revision is in the id. Re-measured 2026-12-10 over the 451 held documents: FIPS 140 is
-  # named 59 times (CJIS SP 6.1 38, IRS Pub 1075 12, 6 CFR 37 9), as 140-3 (6 CFR 37; CJIS in two
-  # places), 140-2 (CJIS, 29 places) and unversioned (IRS Pub 1075, CJIS); SP 800-63 is
-  # named 50 times (IRS Pub 1075 15, 49 CFR 580 and 580.3 20, 6 CFR 37 7, CJIS 6, ARC-AMPE 2),
-  # almost all as 800-63-3 and its parts A, B and C, and once (CJIS) as 800-63-4.
+  # named 59 times (CJIS SP 6.1 38, IRS Pub 1075 12, 6 CFR 37 9), as 140-3 (12: 6 CFR 37, CJIS in
+  # two places, IRS Pub 1075 once), 140-2 (25, all CJIS: counted as the string `FIPS 140-2` or
+  # `FIPS PUB 140-2` with its space and dash variants; CJIS also writes `(FIPS) 140-2` three times
+  # and a URL path once, which that count does not include), 140-1 (2) and no edition (20); SP
+  # 800-63 is named 50 times (IRS Pub 1075 15, 49 CFR 580 and 580.3 20, 6 CFR 37 7, CJIS 6,
+  # ARC-AMPE 2): 29 name 800-63-3 or its parts A, B and C (one of them only in a csrc address,
+  # `.../sp/800-63/3/final`), 1 names 800-63-4 (CJIS) and 20 name no edition.
   #
-  # NOT HELD, AND WHY (ADR-0008): the five SP 800-63 publications whose PDF quotes a sentence of
-  # ISO/IEC 9241-11 in its own body (800-63-3, 63A, 63B and 63C of 2017/2020, and 63B-4 and 63C-4
-  # of 2025). Whether a one-sentence attributed quotation of a third party's definition inside a
-  # NIST publication keeps that publication reproducible whole is not decided by ADR-0002 or
-  # ADR-0007, so those six are not ingested; they wait for the owner. See docs/adr/0008.
+  # THE OPEN QUESTION (ADR-0008), for the owner: ALL EIGHT SP 800-63 publications (800-63-3, 63A,
+  # 63B and 63C of 2017/2020; 800-63-4, 63A-4, 63B-4 and 63C-4 of 2025) carry the same attributed
+  # definition of "usability" from ISO/IEC 9241-11, in a glossary entry or in a sentence of the
+  # body. Whether one attributed third-party definition inside a NIST publication keeps that
+  # publication reproducible whole is not decided by ADR-0002 or ADR-0007. TWO of the eight
+  # (800-63-4, 63A-4) are held below, pending the owner's ruling; the SIX others are not ingested.
+  # The recommendation (hold all eight whole) is a recommendation, not a decision. FIPS 140-2's
+  # four Common Criteria definitions are in the same open question. See docs/adr/0008.
   - id: "fips-140-3"
     url: "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.140-3.pdf"
     format: "pdf"
@@ -1245,7 +1251,8 @@ sources:
       the DOI https://doi.org/10.6028/NIST.FIPS.140-3 and this nvlpubs.nist.gov PDF as the
       publication, gives Date Published March 22, 2019, "Supersedes FIPS 140-2 (12/03/2002)", and
       states nothing superseding FIPS 140-3. 11 pages. NIST's copyright and licensing policy page
-      was not read: the one address tried returned 404 and no other was guessed.
+      was not read (the one address tried, a guess and not a link the PDF prints, returned 404;
+      no other was guessed).
 
   - id: "fips-140-2"
     url: "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.140-2.pdf"
@@ -1265,15 +1272,16 @@ sources:
       FIPS 140-3 (March 22, 2019), held here as fips-140-3, states that it "supersedes FIPS 140-2,
       Security Requirements for Cryptographic Modules, in its entirety", and NIST's page of record
       lists FIPS 140-3 as superseding this publication. This text is held because CJIS SP 6.1
-      cites FIPS 140-2 by name in 29 places, and a citation to 140-2 is not answered by
+      cites FIPS 140-2 by name in 25 places (counted as the string `FIPS 140-2` or `FIPS PUB 140-2`,
+      with its space and dash variants), and a citation to 140-2 is not answered by
       the 140-3 text (FIPS 140-3 says it aligns with ISO/IEC 19790:2012 and adds non-invasive
       physical requirements). The same CJIS policy says FIPS 140-2
       certificates "will not be acceptable after September 21, 2026"; whether any given module
       certificate is still valid is a question for NIST's validated-modules lists, not this document.
     not_included: "Annexes A to D of FIPS 140-2 are separate PDFs on NIST's site and are not in the document at the source URL"
     why: >
-      Required by documents already held: CJIS SP 6.1 names FIPS 140-2 29 times
-      (authenticator, encryption-in-transit and wireless requirements, its Appendix G.2 explainer,
+      Required by documents already held: CJIS SP 6.1 names FIPS 140-2 25 times (counted as in the
+      supersession note; authenticator, encryption-in-transit and wireless requirements, its Appendix G.2 explainer,
       and its list of incorporated standards). Held as superseded, never as current.
     reproduction_basis: >
       17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on 2026-12-10
@@ -1283,11 +1291,28 @@ sources:
       no restriction on redistribution. Its cover notes a Government Printing Office edition "for
       sale by" the National Technical Information Service, which is a price and not a restriction
       on reproduction. The PDF marks no passage as another party's text. OPEN FOR THE OWNER, and
-      not decided here: four glossary entries (Protection Profile, Target of Evaluation, TOE
-      Security Functions, TOE Security Policy) define Common Criteria (ISO/IEC 15408) terms; the PDF
-      neither quotes nor attributes them, and whether their wording tracks the Common Criteria text
-      was not checked, because that text is not on a NIST host. Everything the PDF prints is
-      reproduced; Annexes A to D, published separately, are not in this document.
+      not decided here (the same question as the SP 800-63 definition of "usability", ADR-0008):
+      the glossary carries four definitions of Common Criteria terms, which the PDF gives as its
+      own entries, two of them prefixed "used in the Common Criteria", and which it does not put in
+      quotation marks or attribute to a source. Quoted exactly: "Protection Profile: an
+      implementation-independent set of security requirements for a category of Targets of
+      Evaluation (TOEs) that meet specific consumer needs." (PDF page 15); "Target of Evaluation
+      (TOE): an information technology product or system and associated administrator and user
+      guidance documentation that is the subject of an evaluation." (PDF page 16); "TOE Security
+      Functions (TSF): used in the Common Criteria, a set of the TOE consisting of all hardware,
+      software, and firmware that must be relied upon for the correct enforcement of the TOE
+      Security Policy." (PDF page 16); "TOE Security Policy (TSP): used in the Common Criteria, a
+      set of rules that regulate how assets are managed, protected, and distributed within a
+      Target of Evaluation." (PDF page 16). Whether their wording tracks the Common Criteria text
+      (ISO/IEC 15408) was not checked, because that text is not on a NIST host. Everything the
+      PDF prints except page numbers is reproduced; Annexes A to D, published separately, are not
+      in this document.
+    curator_notes:
+      - >
+        The statistical random number generator tests of Section 4.9.1, Power-Up Tests (the poker
+        test, PDF page 65), print a formula whose symbols this text extraction gives out of reading
+        order. The full text below is the extraction, unaltered, and is not a correct reading of
+        that formula. Read it in the PDF at the source URL, page 65.
     sha256: "b883f1f3cbd10e9ca41b9c01ab4ba1f968b6e60759f2b8e29682c8a214133bdc"
     notes: >
       NIST's page of record (https://csrc.nist.gov/pubs/fips/140-2/upd2/final, read 2026-12-10)
@@ -1299,11 +1324,16 @@ sources:
     url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-4.pdf"
     format: "pdf"
     pdf_engine: "pypdf+pdftotext+joins"
+    # The cover and the title page print the publication number and title, which are also the
+    # running header; both pages are kept as printed (S2 of the review of #42).
+    cover_pages: 2
     instrument_kind: "nist_publication"
     citation: "NIST SP 800-63-4"
     title: "Digital Identity Guidelines"
     version: "Rev. 4"
-    # The PDF prints "July 2025" and no day; amended_on stays unset rather than invent one.
+    # The PDF prints "July 2025" and no publication day (it prints the NIST Editorial Review Board
+    # approval, "Approved by the NIST Editorial Review Board on 2025-04-28", which is not a
+    # publication date); amended_on stays unset rather than invent one.
     printed_date: "July 2025"
     why: >
       Required by a document already held: CJIS SP 6.1 names "NIST Special Publications 800-63-4
@@ -1316,25 +1346,43 @@ sources:
       may be used by nongovernmental organizations on a voluntary basis and is not subject to
       copyright in the United States. Attribution would, however, be appreciated by NIST." Four of
       its authors are named with contractor affiliations (Electrosoft); the statement is NIST's own
-      for the publication as a whole. Checked for third-party text: the body names ISO/IEC 27001 and
-      ISO/IEC 9241-11 only in bibliographic form, its quotations are of NIST's own words or of
-      Executive Order 13681 (a U.S. government work), and it quotes no definition or passage from
-      any other party. Reproduced whole.
+      for the publication as a whole. Checked for third-party text: the body names ISO/IEC 27001
+      and ISO/IEC 9241-11 in bibliographic form, and its quotations are of NIST's own words or of
+      Executive Order 13681 (a U.S. government work). It carries ONE definition from another party,
+      attributed to its source: the glossary entry "usability", "The extent to which a product can
+      be used by specified users to achieve specified goals with effectiveness, efficiency, and
+      satisfaction in a specified context of use.", followed by "[ISO/IEC9241-11]" (PDF page 93).
+      OPEN FOR THE OWNER, and not decided here: whether that one attributed definition keeps the
+      publication reproducible whole is the question ADR-0008 puts for all eight SP 800-63
+      publications; this one is held pending the owner's ruling, on the recommendation recorded
+      there (an NIST publication not subject to copyright in the United States, distributed whole
+      by NIST at its DOI, whose only third-party content is one attributed definition that cannot
+      be cut from a verbatim text). The PDF (page 3) also lists "NIST Technical Series Policies /
+      Copyright, Fair Use, and Licensing Statements", which its link annotation points at
+      https://doi.org/10.6028/NIST-TECHPUBS.CROSSMARK-POLICY; that statement was NOT read, and no
+      claim here rests on it. The owner reads it before merge. Reproduced whole.
     sha256: "71ceafc5652fc4656b86cee357da685064d426b79f38710bbb7faccf76a9c1ae"
     notes: >
       NIST's page of record (https://csrc.nist.gov/pubs/sp/800/63/4/final, read 2026-12-10) lists
       the DOI https://doi.org/10.6028/NIST.SP.800-63-4 and this nvlpubs.nist.gov PDF, Date
       Published "July 2025", "Supersedes SP 800-63-3 (03/02/2020)". 96 pages. It is the base
-      volume; 800-63A-4 is held, 800-63B-4 and 800-63C-4 are not (docs/adr/0008).
+      volume; 800-63A-4 is held, 800-63B-4 and 800-63C-4 are not (docs/adr/0008). The PDF prints
+      "Approved by the NIST Editorial Review Board on 2025-04-28"; that is an approval, and the
+      PDF prints no publication day.
 
   - id: "nist-sp-800-63a-4"
     url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a-4.pdf"
     format: "pdf"
     pdf_engine: "pypdf+pdftotext+joins"
+    # The cover and the title page print the publication number and title, which are also the
+    # running header; both pages are kept as printed (S2 of the review of #42).
+    cover_pages: 2
     instrument_kind: "nist_publication"
     citation: "NIST SP 800-63A-4"
     title: "Digital Identity Guidelines: Identity Proofing and Enrollment"
     version: "Rev. 4"
+    # The PDF prints "July 2025" and no publication day; its "Approved by the NIST Editorial Review
+    # Board on 2025-05-30" is an approval, not a publication date.
     printed_date: "July 2025"
     why: >
       Required by documents already held: IRS Pub 1075 names "NIST Special Publications 800-63 and
@@ -1349,11 +1397,22 @@ sources:
       authors are named with contractor affiliations (Cacapon Cyber Solutions, Altmode Networks,
       Calvert Consulting); the statement is NIST's own for the publication as a whole. Checked for
       third-party text: ISO/IEC 9241-11, 16982, 25060, 19795 and 30107-3 are named and cited as
-      standards its requirements must conform to, and ISO/IEC 9241-11 is paraphrased ("focuses on
-      the users, goals, and context of use") and not quoted; no definition or passage of another
-      party is quoted. Reproduced whole.
+      standards its requirements must conform to, and in section 8.1 ISO/IEC 9241-11 is
+      paraphrased ("focuses on the users, goals, and context of use"). It carries ONE definition
+      from another party, attributed to its source: the glossary entry "usability", "The extent to
+      which a product can be used by specified users to achieve specified goals with effectiveness,
+      efficiency, and satisfaction in a specified context of use.", followed by "[ISO/IEC9241-11]"
+      (PDF page 113). OPEN FOR THE OWNER, and not decided here: whether that one attributed
+      definition keeps the publication reproducible whole is the question ADR-0008 puts for all
+      eight SP 800-63 publications; this one is held pending the owner's ruling, on the
+      recommendation recorded there. The PDF (page 3) also lists "NIST Technical Series Policies /
+      Copyright, Fair Use, and Licensing Statements", which its link annotation points at
+      https://doi.org/10.6028/NIST-TECHPUBS.CROSSMARK-POLICY; that statement was NOT read, and no
+      claim here rests on it. The owner reads it before merge. Reproduced whole.
     sha256: "673303ac62904bf486571f5e49fd1043ec3632109e8fd81da785a62f8dc4d15c"
     notes: >
       NIST's page of record (https://csrc.nist.gov/pubs/sp/800/63/a/4/final, read 2026-12-10) lists
       the DOI https://doi.org/10.6028/NIST.SP.800-63a-4 and this nvlpubs.nist.gov PDF, Date
-      Published "July 2025", "Supersedes SP 800-63A (03/02/2020)". 114 pages.
+      Published "July 2025", "Supersedes SP 800-63A (03/02/2020)". 114 pages. The PDF prints "Approved
+      by the NIST Editorial Review Board on 2025-05-30"; that is an approval, and the PDF prints no
+      publication day.

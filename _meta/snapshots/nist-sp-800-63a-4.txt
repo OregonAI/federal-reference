@@ -1,4 +1,6 @@
 NIST Special Publication
+NIST SP 800-63A-4
+Digital Identity Guidelines
 Identity Proofing and Enrollment
 David Temoshok
 Christine Abruzzi
@@ -12,6 +14,8 @@ Maria Vachino
 This publication is available free of charge from:
 https://doi.org/10.6028/NIST.SP.800-63A-4
 NIST Special Publication
+NIST SP 800-63A-4
+Digital Identity Guidelines
 Identity Proofing and Enrollment
 David Temoshok Andrew Regenscheid
 Ryan Galluzzo Computer Security Division

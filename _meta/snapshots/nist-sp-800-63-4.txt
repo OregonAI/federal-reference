@@ -1,4 +1,6 @@
 NIST Special Publication
+NIST SP 800-63-4
+Digital Identity Guidelines
 David Temoshok
 Diana Proud-Madruga
 Yee-Yin Choong
@@ -10,6 +12,8 @@ Andrew Regenscheid
 This publication is available free of charge from:
 https://doi.org/10.6028/NIST.SP.800-63-4
 NIST Special Publication
+NIST SP 800-63-4
+Digital Identity Guidelines
 David Temoshok
 Ryan Galluzzo
 Connie LaSalle

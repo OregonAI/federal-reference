@@ -66,10 +66,13 @@ because a held document cites it, cut from the publication's one snapshot. The e
 _Avoid_: control family, baseline — a family is twenty-odd documents' worth, and a baseline
 (SP 800-53B) is a different publication this corpus does not hold.
 
-**Whole publication** — a NIST publication held as one document with everything its PDF prints and
-nothing cut out (FIPS 140-3, SP 800-63-4), as against a publication held in part (SP 800-53).
-The edition is in the id (`fips-140-2`, `nist-sp-800-63a-4`); an edition not held is refused by
-name, never answered by another. A superseded edition cited by name (FIPS 140-2) is held and marked
+**Whole publication** — a NIST publication held as one document with every page of its PDF and
+nothing cut out (page numbers and running headers are the only text removed; the cover and title
+page are kept), as against a publication held in part (SP 800-53). The edition is in the id
+(`fips-140-2`, `nist-sp-800-63a-4`); an edition not held is refused by name, never answered by
+another, in whatever way the citer writes it (`800-63-3`, `Revision 3`, `Rev. 3`, an en dash, the
+csrc address `.../800-63/3/`), and a citation of SP 800-63 naming NO edition is refused too, because
+every held citer predates -4. A superseded edition cited by name (FIPS 140-2) is held and marked
 superseded. See ADR-0008.
 
 ## Text and provenance

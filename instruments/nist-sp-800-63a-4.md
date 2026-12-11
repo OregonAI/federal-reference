@@ -18,14 +18,22 @@ reproduction_basis: '17 U.S.C. § 105 — work of the U.S. government (NIST), de
   the United States. Attribution would, however, be appreciated by NIST." Some authors are named with
   contractor affiliations (Cacapon Cyber Solutions, Altmode Networks, Calvert Consulting); the statement
   is NIST''s own for the publication as a whole. Checked for third-party text: ISO/IEC 9241-11, 16982,
-  25060, 19795 and 30107-3 are named and cited as standards its requirements must conform to, and ISO/IEC
-  9241-11 is paraphrased ("focuses on the users, goals, and context of use") and not quoted; no definition
-  or passage of another party is quoted. Reproduced whole.'
+  25060, 19795 and 30107-3 are named and cited as standards its requirements must conform to, and in section
+  8.1 ISO/IEC 9241-11 is paraphrased ("focuses on the users, goals, and context of use"). It carries ONE
+  definition from another party, attributed to its source: the glossary entry "usability", "The extent
+  to which a product can be used by specified users to achieve specified goals with effectiveness, efficiency,
+  and satisfaction in a specified context of use.", followed by "[ISO/IEC9241-11]" (PDF page 113). OPEN
+  FOR THE OWNER, and not decided here: whether that one attributed definition keeps the publication reproducible
+  whole is the question ADR-0008 puts for all eight SP 800-63 publications; this one is held pending the
+  owner''s ruling, on the recommendation recorded there. The PDF (page 3) also lists "NIST Technical Series
+  Policies / Copyright, Fair Use, and Licensing Statements", which its link annotation points at https://doi.org/10.6028/NIST-TECHPUBS.CROSSMARK-POLICY;
+  that statement was NOT read, and no claim here rests on it. The owner reads it before merge. Reproduced
+  whole.'
 superseded_by: null
 source_url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a-4.pdf
 source_format: pdf
 retrieved: '2026-12-10'
-source_sha256: ad162b8d58c747e3513884e6161b90bf7de4b2bc332bc897c04f98c949009e43
+source_sha256: e1b41c4398d4d91323641a57d63f2dc48414bcf9993f6541455b8287cfe2527e
 status: current
 content_mode: verbatim
 maintainer: '@morficflux'
@@ -41,7 +49,7 @@ verified_by: ''
 - Version: Rev. 4
 - Text as of: 2026-12-10
 - Extent: 114 pages
-- Reproduction basis: 17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on 2026-12-10 against the publication itself. Its Authority statement (PDF page 3) reads "This publication may be used by nongovernmental organizations on a voluntary basis and is not subject to copyright in the United States. Attribution would, however, be appreciated by NIST." Some authors are named with contractor affiliations (Cacapon Cyber Solutions, Altmode Networks, Calvert Consulting); the statement is NIST's own for the publication as a whole. Checked for third-party text: ISO/IEC 9241-11, 16982, 25060, 19795 and 30107-3 are named and cited as standards its requirements must conform to, and ISO/IEC 9241-11 is paraphrased ("focuses on the users, goals, and context of use") and not quoted; no definition or passage of another party is quoted. Reproduced whole.
+- Reproduction basis: 17 U.S.C. § 105 — work of the U.S. government (NIST), determined per document on 2026-12-10 against the publication itself. Its Authority statement (PDF page 3) reads "This publication may be used by nongovernmental organizations on a voluntary basis and is not subject to copyright in the United States. Attribution would, however, be appreciated by NIST." Some authors are named with contractor affiliations (Cacapon Cyber Solutions, Altmode Networks, Calvert Consulting); the statement is NIST's own for the publication as a whole. Checked for third-party text: ISO/IEC 9241-11, 16982, 25060, 19795 and 30107-3 are named and cited as standards its requirements must conform to, and in section 8.1 ISO/IEC 9241-11 is paraphrased ("focuses on the users, goals, and context of use"). It carries ONE definition from another party, attributed to its source: the glossary entry "usability", "The extent to which a product can be used by specified users to achieve specified goals with effectiveness, efficiency, and satisfaction in a specified context of use.", followed by "[ISO/IEC9241-11]" (PDF page 113). OPEN FOR THE OWNER, and not decided here: whether that one attributed definition keeps the publication reproducible whole is the question ADR-0008 puts for all eight SP 800-63 publications; this one is held pending the owner's ruling, on the recommendation recorded there. The PDF (page 3) also lists "NIST Technical Series Policies / Copyright, Fair Use, and Licensing Statements", which its link annotation points at https://doi.org/10.6028/NIST-TECHPUBS.CROSSMARK-POLICY; that statement was NOT read, and no claim here rests on it. The owner reads it before merge. Reproduced whole.
 
 
 _NON-AUTHORITATIVE copy. This is a federal requirement and carries penalties state policy does not — read it at the source URL before relying on it. This copy is the Rev. 4 edition held at the source URL, not necessarily NIST's current release, which is not necessarily the text in force when a rule citing it was written._
@@ -50,12 +58,14 @@ _NON-AUTHORITATIVE copy. This is a federal requirement and carries penalties sta
 > Publication date as the document prints it: July 2025.
 
 
-> **Whole publication.** Everything the PDF at the source URL prints is reproduced below, nothing more: no annex or companion document published separately is included.
+> **Whole publication.** Every page of the PDF at the source URL is reproduced below as extracted text, except that page numbers and any running header or footer repeated across the pages are removed (the first 2 pages, the cover and the title page, are kept as printed, with the publication number and title). Nothing else is added: no annex or companion document published separately is included.
 
 
 ## Full text
 
 NIST Special Publication
+NIST SP 800-63A-4
+Digital Identity Guidelines
 Identity Proofing and Enrollment
 David Temoshok
 Christine Abruzzi
@@ -69,6 +79,8 @@ Maria Vachino
 This publication is available free of charge from:
 https://doi.org/10.6028/NIST.SP.800-63A-4
 NIST Special Publication
+NIST SP 800-63A-4
+Digital Identity Guidelines
 Identity Proofing and Enrollment
 David Temoshok Andrew Regenscheid
 Ryan Galluzzo Computer Security Division

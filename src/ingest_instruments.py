@@ -680,7 +680,7 @@ def _join_unread_fragments(line: str, pop_words: set[str]) -> str:
     return "".join(pieces) + line[last:]
 
 
-def extract_pdf(path: Path, engine: str = "pypdf") -> tuple[str, dict]:
+def extract_pdf(path: Path, engine: str = "pypdf", cover_pages: int = 0) -> tuple[str, dict]:
     """PDF -> text, stripping page furniture ONLY where page furniture can occur.
 
     THE BAND IS THE WHOLE POINT. Both filters used to run against every line on every page,
@@ -698,11 +698,16 @@ def extract_pdf(path: Path, engine: str = "pypdf") -> tuple[str, dict]:
     page_furniture() only ever LEARNS from the first and last three non-blank lines, so
     applying what it learned outside that band was never justified: a running header that
     also occurs as body prose would be erased document-wide.
+
+    `cover_pages` (a manifest field, default 0): the first N pages are a cover and a title page,
+    and the running header they share with the body (`NIST SP 800-63-4` / `Digital Identity
+    Guidelines`) is the publication's number and title THERE, not furniture. Those pages are kept
+    exactly as printed. Left at 0, nothing changes (SP 800-53's output is byte-identical).
     """
     pages = pdf_pages(path, engine)
     head, foot = page_furniture(pages)
     out = []
-    for lines in pages:
+    for pno, lines in enumerate(pages):
         stripped = [l.strip() for l in lines]
         filled = [i for i, s in enumerate(stripped) if s]
         # Same 3-line band page_furniture() learns from, measured in NON-BLANK lines so a
@@ -711,7 +716,8 @@ def extract_pdf(path: Path, engine: str = "pypdf") -> tuple[str, dict]:
         for i, s in enumerate(stripped):
             if not s:
                 continue
-            if i in band and (s in head or s in foot or is_page_number(s, len(pages))):
+            if pno >= cover_pages and i in band and (
+                    s in head or s in foot or is_page_number(s, len(pages))):
                 continue
             out.append(s)
     text = re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
@@ -1351,10 +1357,21 @@ def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
     if is_nist_800_53(src):
         parts.append(_nist_publication_note(rid, version, fm))
     elif src["instrument_kind"] == "nist_publication":
-        parts.append("\n> **Whole publication.** Everything the PDF at the source URL prints is "
-                     "reproduced below, nothing more: no annex or companion document published "
+        cover = int(src.get("cover_pages", 0))
+        parts.append("\n> **Whole publication.** Every page of the PDF at the source URL is "
+                     "reproduced below as extracted text, except that page numbers and any running "
+                     "header or footer repeated across the pages are removed"
+                     + (f" (the first {cover} pages, the cover and the title page, are kept as "
+                        "printed, with the publication number and title)" if cover else "")
+                     + ". Nothing else is added: no annex or companion document published "
                      "separately is included"
                      + (f" ({src['not_included']})" if src.get("not_included") else "") + ".\n")
+    # CURATOR NOTES (AGENTS.md hard rule 2): curator content is confined to this section, which
+    # precedes `## Full text` so the verbatim body, which runs to the next `## ` heading, is never
+    # touched. A manifest entry lists them in `curator_notes`.
+    if src.get("curator_notes"):
+        parts.append("\n## Curator notes\n\n" + "\n".join(
+            "- " + " ".join(str(n).split()) for n in src["curator_notes"]) + "\n")
     parts.append("\n## Full text\n\n" + text + "\n")
     return "\n".join(parts)
 
@@ -1599,7 +1616,8 @@ def main() -> int:
                 part_status = src.get("status", "current")
                 part_superseded_by = src.get("superseded_by")
                 # Held in part: the catalog and what precedes it (see held_scope()).
-                text, stats = extract_pdf(snap, src.get("pdf_engine", "pypdf"))
+                text, stats = extract_pdf(snap, src.get("pdf_engine", "pypdf"),
+                                          int(src.get("cover_pages", 0)))
                 text = held_scope_for(src, text)
             else:
                 text, stats = extract_pdf(snap)

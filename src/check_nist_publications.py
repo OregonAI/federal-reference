@@ -104,8 +104,8 @@ def test_split_word_second_pass() -> None:
     """pypdf splits words inside FIPS 140-2's 2003 text layer (3,386 of them), and the counting
     rule of repair_split_words() leaves ~26 where poppler read a word pypdf also produced whole
     elsewhere on the page (`i n`). The second pass joins two adjacent fragments ONLY when neither
-    is a word poppler read on that page and their concatenation is one -- the same test
-    check_extraction.split_word_problems() applies independently."""
+    is a word poppler read on that page and their concatenation is one -- the same criterion
+    check_extraction.split_word_problems() applies (a second check, not an independent one)."""
     from ingest_instruments import repair_split_words as _repair
 
     def repair_split_words(py, pop):
@@ -342,6 +342,92 @@ def test_mixed_strings() -> None:
     check("an unheld edition beside a held one: held returned, 140-1 refused by name",
           ids == ["fips-140-2"] and "140-1" in note and "not held" in note.lower(), f"{ids} {note[:200]}")
 
+def test_cover_and_title_pages_are_kept() -> None:
+    """S2 (review of #42): furniture learning treated the running header `NIST SP 800-63-4` /
+    `Digital Identity Guidelines` as furniture and stripped it from the cover and title page too,
+    so the full text opened "NIST Special Publication / David Temoshok" with no publication number
+    or title. A manifest entry may name `cover_pages`: those leading pages are never stripped."""
+    import ingest_instruments as ii
+
+    pages = [["NIST Special Publication", "NIST SP 1-1", "Guidelines", "A. Author"]]
+    pages += [["NIST SP 1-1 July 2025", "Guidelines", f"body {n}", "NIST SP 1-1", "Guidelines", str(n)]
+              for n in range(2, 7)]
+    orig = ii.pdf_pages
+    ii.pdf_pages = lambda path, engine="pypdf": pages
+    try:
+        plain = ii.extract_pdf(pathlib.Path("x.pdf"))[0].splitlines()
+        kept = ii.extract_pdf(pathlib.Path("x.pdf"), cover_pages=1)[0].splitlines()
+    finally:
+        ii.pdf_pages = orig
+    check("without cover_pages the furniture rule strips the cover (the behaviour SP 800-53 keeps)",
+          plain[:2] == ["NIST Special Publication", "A. Author"], str(plain[:4]))
+    check("with cover_pages the cover keeps its publication number and title",
+          kept[:4] == ["NIST Special Publication", "NIST SP 1-1", "Guidelines", "A. Author"], str(kept[:5]))
+    check("the same furniture is still stripped from every later page",
+          [l for l in kept[4:] if l in ("NIST SP 1-1", "Guidelines")] == [], str(kept[4:]))
+
+    for did, ident in (("nist-sp-800-63-4", "NIST SP 800-63-4"), ("nist-sp-800-63a-4", "NIST SP 800-63A-4")):
+        fm, body = load(did)
+        full = body.split("## Full text", 1)[-1].strip().splitlines()
+        check(f"{did}: the full text opens with the printed cover (series, publication number, title)",
+              full[:3] == ["NIST Special Publication", ident, "Digital Identity Guidelines"], str(full[:4]))
+        check(f"{did}: the title page that follows keeps them too (both pages print them)",
+              full[:40].count(ident) >= 2 and full[:40].count("Digital Identity Guidelines") >= 2, str(full[:40]))
+        check(f"{did}: the note says exactly what is removed (running headers and page numbers)",
+              "running header" in body.split("## Full text", 1)[0] and "page numbers" in body.split("## Full text", 1)[0]
+              and "Everything the PDF" not in body.split("## Full text", 1)[0])
+
+
+def test_recorded_statements_are_true() -> None:
+    """M1, S3, S4, S5, N2 (review of #42): what the documents record about themselves must be
+    true of the PDFs. Expected values were read off the committed PDFs with pdftotext."""
+    # M1: both held SP 800-63 publications carry ONE attributed ISO/IEC 9241-11 definition in the
+    # glossary (63-4 PDF page 93, 63A-4 PDF page 113), so neither basis may say it quotes none.
+    for did, page in (("nist-sp-800-63-4", "93"), ("nist-sp-800-63a-4", "113")):
+        fm, body = load(did)
+        glance = body.split("## Full text", 1)[0]
+        for where, text in (("frontmatter", str(fm.get("reproduction_basis"))), ("At a glance", glance)):
+            check(f"{did} {where}: does not say it quotes no definition or passage",
+                  "quotes no definition" not in text and "no definition or passage" not in text)
+            check(f"{did} {where}: records the attributed ISO/IEC 9241-11 glossary definition and its page",
+                  "ISO/IEC 9241-11" in text and "usability" in text and f"page {page}" in text
+                  and "OPEN FOR THE OWNER" in text, text[:80])
+            check(f"{did} {where}: records the licensing statement the PDF links as NOT read",
+                  "CROSSMARK-POLICY" in text and "not read" in text.lower(), text[:80])
+    # M1: FIPS 140-2's four Common Criteria definitions, quoted with their pages, in the same question.
+    fm, body = load("fips-140-2")
+    basis = str(fm.get("reproduction_basis"))
+    for term, page in (("Protection Profile: an implementation-independent set of security requirements for "
+                        "a category of Targets of Evaluation (TOEs) that meet specific consumer needs.", "15"),
+                       ("Target of Evaluation (TOE): an information technology product or system and associated "
+                        "administrator and user guidance documentation that is the subject of an evaluation.", "16"),
+                       ("TOE Security Functions (TSF): used in the Common Criteria, a set of the TOE consisting of "
+                        "all hardware, software, and firmware that must be relied upon for the correct enforcement "
+                        "of the TOE Security Policy.", "16"),
+                       ("TOE Security Policy (TSP): used in the Common Criteria, a set of rules that regulate how "
+                        "assets are managed, protected, and distributed within a Target of Evaluation.", "16")):
+        check(f"fips-140-2 basis quotes {term[:30]!r}... with PDF page {page}",
+              " ".join(basis.split()).count(term) == 1 and f"page {page}" in basis.split(term, 1)[-1][:40], term[:30])
+    # S3: the poker-test formula is held in the extraction's order; a curator note says so, with the page.
+    notes = body.split("## Full text", 1)[0].split("## Curator notes", 1)
+    check("fips-140-2: a Curator notes section precedes the full text and names the poker-test formula's page",
+          len(notes) == 2 and "poker" in notes[1] and "PDF page 65" in notes[1]
+          and "reading order" in notes[1], str(notes[-1][:200]))
+    check("fips-140-2: the formula is not retyped as mirrored text (the full text is the extraction as it is)",
+          "16/5000" in body.split("## Full text", 1)[1] and "X = (16/5000)" not in body)
+    # S5: one count of CJIS's FIPS 140-2 references, and how it was counted.
+    import re as _re
+    for path in ("_meta/source-manifest.yml", "instruments/fips-140-2.md"):
+        t = (ROOT / path).read_text(encoding="utf-8")
+        head = t.split("## Full text", 1)[0]
+        check(f"{path}: CJIS's FIPS 140-2 references are counted once, as 25, and not as 29",
+              not _re.search(r"140-2[^.]{0,80}\b29\b|\b29\b[^.]{0,40}140-2", head), "")
+    # N2: the 800-63-4 PDFs print an ERB approval date, not a publication day.
+    t = (ROOT / "_meta" / "source-manifest.yml").read_text(encoding="utf-8")
+    check("manifest: records the ERB approval dates, not 'no day'", "2025-04-28" in t and "2025-05-30" in t
+          and 'and no day' not in t)
+
+
 def test_federal_ids() -> None:
     """The cross-corpus contract: a sibling derives an id from the citation string alone, and
     check_citations.py requires every held document's id to be derivable from its own citation.
@@ -370,12 +456,14 @@ def test_federal_ids() -> None:
 
 def main() -> int:
     test_federal_ids()
+    test_cover_and_title_pages_are_kept()
     test_resolution()
     test_revision_3_in_every_form()
     test_mixed_strings()
     test_whole_publication_split_check()
     test_split_word_second_pass()
     test_held_publications()
+    test_recorded_statements_are_true()
     print()
     if FAILS:
         print(f"FAILED: {len(FAILS)} assertion(s):\n  " + "\n  ".join(FAILS), file=sys.stderr)

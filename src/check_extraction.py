@@ -63,7 +63,7 @@ def tokens(text: str) -> list[str]:
     return TOKEN.findall(text)
 
 
-def raw_tokens_pdf(path: Path, engine: str = "pypdf") -> list[str]:
+def raw_tokens_pdf(path: Path, engine: str = "pypdf", cover_pages: int = 0) -> list[str]:
     """Tokens in the raw PDF, minus only what page furniture legitimately removes.
 
     Furniture is identified with the SAME functions the extractor uses, restricted to the
@@ -75,14 +75,14 @@ def raw_tokens_pdf(path: Path, engine: str = "pypdf") -> list[str]:
     pages = pdf_pages(path, engine)
     head, foot = page_furniture(pages)
     kept: list[str] = []
-    for lines in pages:
+    for pno, lines in enumerate(pages):
         stripped = [l.strip() for l in lines]
         filled = [i for i, s in enumerate(stripped) if s]
         band = set(filled[:FURNITURE_BAND]) | set(filled[-FURNITURE_BAND:])
         for i, s in enumerate(stripped):
             if not s:
                 continue
-            if i in band and (s in head or s in foot or is_page_number(s, len(pages))):
+            if pno >= cover_pages and i in band and (s in head or s in foot or is_page_number(s, len(pages))):
                 continue
             kept.extend(tokens(s))
     return kept
@@ -112,8 +112,9 @@ def prefix_problem(expect: list[str], got: list[str]) -> str | None:
 def split_word_problems(py_lines: list[str], pop_lines: list[str]) -> list[str]:
     """Adjacent words on one held line whose concatenation poppler reads as ONE word on the same
     page while neither half is a word poppler read -- a word still split in the committed text.
-    Independent of repair_split_words (it asks poppler's word set, not the repair's alignment), so
-    a repair that missed a split is caught here instead of agreeing with itself."""
+    It asks poppler's word set, not the repair's alignment, so a repair that MISSED a split is
+    caught here. It is not independent of the joiner's criterion (poppler's word boundaries), so
+    it cannot catch a join that follows poppler where poppler glued two real words."""
     pop_words = {w for line in pop_lines for w in line.split()}
     found = []
     for line in py_lines:
@@ -194,7 +195,7 @@ def main() -> int:
             root = ET.fromstring(raw_path.read_bytes())
             expect = tokens(extract_usc(root, usc_title, usc_sec)[0])
         else:
-            expect = raw_tokens_pdf(raw_path, src.get("pdf_engine", "pypdf"))
+            expect = raw_tokens_pdf(raw_path, src.get("pdf_engine", "pypdf"), int(src.get("cover_pages", 0)))
 
         # The document that owns this snapshot whole (the part, or the publication itself);
         # section documents carry only a slice and are covered by provenance's slice check.
@@ -222,7 +223,10 @@ def main() -> int:
             continue
         if got == expect and kind == "nist_publication":
             # Held whole, through poppler's repair of pypdf's split words: the comparison above is
-            # the extractor against itself, so the split-word check is the independent half.
+            # the extractor against itself. The split-word check below is a SECOND CHECK, not an
+            # independent one: it asks the same question of poppler's words that the joiner asked
+            # (split_word_problems applies the joiner's own criterion, in its stricter form), so a
+            # join that follows poppler's gluing of two real words can never be flagged by it.
             problem = held_split_words(raw_path, src.get("pdf_engine", "pypdf"), whole=True)
             if problem:
                 print(f"  FAIL  {sid}: {problem}")
