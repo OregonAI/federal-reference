@@ -15,6 +15,33 @@ Repo-curation dates only — official effective dates live in frontmatter.
   fails. Proven by `src/check_source_urls_deadline.py`, added to ci.yml. Concurrency unchanged.
 
 ### Added
+- 2026-12-10 -- **#42 (rest): FIPS 140-3, FIPS 140-2 and SP 800-63-4 / 63A-4 ingested whole; six
+  SP 800-63 publications held back for the owner (ADR-0008).** Re-measured over 451 documents:
+  **FIPS 140 is named 59 times** (140-3 12, 140-2 25, 140-1 2, no edition 20; CJIS 6.1 38, IRS Pub
+  1075 12, 6 CFR 37 and 37.3 9) and **SP 800-63 50 times** (800-63-3 and its volumes 28, 800-63-4 1,
+  no edition 21), where the issue counted 59 and 48. Held, each from the publisher's PDF at
+  nvlpubs.nist.gov (sha256 in the manifest), each with the edition in its id: `fips-140-3` (11
+  pages; March 22, 2019), `fips-140-2` (69 pages; Change Notice 2, 2002-12-03; **held as
+  superseded by FIPS 140-3**, because CJIS 6.1 cites it 25 times and its text is not 140-3's),
+  `nist-sp-800-63-4` and `nist-sp-800-63a-4` (July 2025). **FIPS 140-3 reproduces none of its own
+  requirements:** it adopts ISO/IEC 19790:2012(E) and 24759:2017(E), names them and prints none of
+  their text; the document says so. **Not ingested, awaiting the owner:** SP 800-63-3, 63A, 63B,
+  63C (withdrawn by NIST 2025-08-01) and 63B-4, 63C-4, because each PDF quotes a sentence of ISO/IEC
+  9241-11 in its own body, a question ADR-0002 and ADR-0007 do not decide; ADR-0008 quotes each
+  passage and recommends holding all six whole. **Resolving inside the corpus, before -> after:**
+  FIPS 140 0 -> 57 of 59 (the 2 left name FIPS 140-1; 20 name no edition and return both held
+  editions with a note); SP 800-63 0 -> 16 of 50 (1 names -4; 15 name no edition and return -4
+  with a note that it is not the -3 a pre-2025 rule meant; 34 refused on purpose: 28 name -3,
+  6 are volumes B/C). Two new citation schemes (`nist-fips-140`, `nist-sp-800-63`) and two new branches in
+  `federal_ids.py` -- **the three-repo contract file: executive-regulatory-frameworks and
+  oregon-audits owe a verbatim copy** before a sibling can derive `fips-140-3` or
+  `nist-sp-800-63-4`; `check_citations.py` required the branches (every held id must be derivable
+  from its own citation). `repair_split_words()` gains an opt-in pass
+  (`pdf_engine: pypdf+pdftotext+joins`; FIPS 140-2's text layer had 3,386 split words under plain
+  pypdf), off for SP 800-53, which stays byte-identical. Gates: `check_nist_publications.py` and
+  four `ingest --check --only` steps; `check_extraction.py` now checks every page of a whole
+  publication for split words. **Not done:** `related` edges from the citing documents to the new
+  ones (they need `6-cfr-37` regenerated, a live eCFR read).
 - 2026-11-12 — **#42: NIST SP 800-53 Rev. 5 ingested in part, with 259 control documents.**
   Held documents cite it constantly and every citation resolved to nothing. `nist-sp-800-53-r5`
   holds the front matter and Chapter Three (the control catalog) verbatim from the PDF of record
