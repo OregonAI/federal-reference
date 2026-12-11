@@ -31,6 +31,12 @@ PUBS = {
     "FIPS 140": (re.compile(r"FIPS\s*(?:PUB\s*)?140[-\u2011 ]?\d?\b", re.I), "fips-140"),
     "NIST SP 800-63": (re.compile(r"800[-\u2011 ]?63[A-C]?\b", re.I), "nist-sp-800-63"),
 }
+# The issue's SP 800-63 regex does not see a dash with whitespace or a line break beside it
+# (`800-\n63-3`, `800 -63B`, `800- 63-3`) or an en dash (`800\u201363-3`): ten mentions in CJIS SP 6.1
+# and IRS Pub 1075 are outside its "50" (second review of #42). The default here sees them; run with
+# `--issue-regex` to get the issue's own denominator.
+_DASH = "-\u2010\u2011\u2013"
+WIDE_800_63 = re.compile(rf"800\s*[{_DASH}]?\s*63[A-C]?\b", re.I)
 CTRL = re.compile(r"\b([A-Z]{2})-(\d{1,2})(\(\d{1,2}\))?\b")
 FAM = set("AC AT AU CA CM CP IA IR MA MP PE PL PM PS RA SA SC SI SR PT".split())
 REV = re.compile(r"^[\s,(:]*(?:Rev(?:ision|\.)?\s*(\d)|r(\d))", re.I)
@@ -57,11 +63,47 @@ def mention_class(text: str, m: re.Match) -> str:
     return {"5": "rev5", "4": "rev4", None: "unversioned"}.get(rev, "other-rev")
 
 
+def pub_class(name: str, text: str, m: re.Match) -> str:
+    """The edition a FIPS 140 or SP 800-63 mention names (`140-2`, `63-3`, `63B-4`, `unversioned`),
+    read from the document's own words (the issue's regex stops before a spaced hyphen or a
+    trailing edition, so the text is re-read from the start of the match); 800-53 keeps
+    mention_class()."""
+    here = text[m.start():m.end() + 12]
+    if name == "FIPS 140":
+        v = re.match(r"FIPS\s*(?:PUB\s*)?140\s*[-\u2010\u2011\u2013]\s*(\d)", here, re.I)
+        return f"140-{v.group(1)}" if v else "unversioned"
+    if name == "NIST SP 800-63":
+        # Read from the document's own words with its OWN expressions (not federal_ids.py's), so the
+        # classification stays an independent cross-check. Revision 3 is written as `-3`, as
+        # `Revision 3` / `Rev. 3`, and in the csrc address `/800-63/3/`; a suffix of any other shape
+        # is `unreadable`, never "unversioned" (review of #42: those were counted as naming no
+        # edition and answered with -4).
+        dash = "-\u2010\u2011\u2013"
+        sep = rf"\s*[{dash}]\s*"
+        v = re.match(rf"800\s*[{dash}]?\s*63(?:{sep}(\d))?([A-C])?(?:{sep}(\d))?(?![0-9A-Za-z])", here, re.I)
+        if not v:
+            return "other"
+        rev, vol = v.group(1) or v.group(3), (v.group(2) or "").upper()
+        tail = text[m.start() + v.end():m.start() + v.end() + 40]
+        if not rev:
+            t = re.match(r"[\s,(:]*Rev(?:ision|\.)?\s*(\d)(?![0-9A-Za-z])|/(\d)/?(?![0-9A-Za-z])", tail, re.I)
+            rev = (t.group(1) or t.group(2)) if t else None
+        if re.match(rf"[{dash}]\w|\.\d", text[m.start() + v.end():m.start() + v.end() + 2]):
+            return f"63{vol} unreadable suffix"
+        return f"63{vol}-{rev}" if rev else f"63{vol} unversioned"
+    return "n/a"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", default=str(pathlib.Path(__file__).resolve().parent.parent))
-    root = pathlib.Path(ap.parse_args().root).resolve()
+    ap.add_argument("--issue-regex", action="store_true",
+                    help="count SP 800-63 mentions with the issue's own regex (the old denominator)")
+    args = ap.parse_args()
+    root = pathlib.Path(args.root).resolve()
+    if not args.issue_regex:
+        PUBS["NIST SP 800-63"] = (WIDE_800_63, "nist-sp-800-63")
     os.chdir(root)
     from corpus_toolkit import config as cfg
     from corpus_toolkit.mcp.framework import CorpusFramework
@@ -97,7 +139,7 @@ def main() -> int:
         for doc_id, text in docs:
             spans = [x.span() for x in rx.finditer(text)]
             for k, m in enumerate(rx.finditer(text)):
-                cls = mention_class(text, m) if name == "NIST SP 800-53" else "n/a"
+                cls = mention_class(text, m) if name == "NIST SP 800-53" else pub_class(name, text, m)
                 # The window is the mention in its own words, cut at the neighbouring mentions
                 # of the same publication so one citation's window cannot answer for another.
                 lo = max(m.start() - 30, spans[k - 1][1] if k else 0)
@@ -115,6 +157,9 @@ def main() -> int:
             for cls in ("rev5", "unversioned", "rev4", "other-rev", "different-publication"):
                 if by_class[cls]:
                     print(f"      {cls:22} {by_class[cls]:4} mentions, {resolved[cls]:4} resolve")
+        else:
+            for cls, n in sorted(by_class.items()):
+                print(f"      {cls:22} {n:4} mentions, {resolved[cls]:4} resolve")
         print(f"      by document: {dict(per_doc.most_common())}")
 
     print("\nCONTROL-ID COVERAGE (not mention-level resolution): control ids cited in documents that "

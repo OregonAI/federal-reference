@@ -572,13 +572,17 @@ def pdf_pages(path: Path, engine: str = "pypdf") -> list[list[str]]:
         out = subprocess.run(["pdftotext", "-enc", "UTF-8", str(path), "-"], check=True,
                              capture_output=True).stdout.decode("utf-8")
         return poppler_pages(out, len(PdfReader(str(path)).pages))
-    if engine not in ("pypdf", "pypdf+pdftotext"):
-        raise ValueError(f"unknown pdf_engine {engine!r} (pypdf, pdftotext or pypdf+pdftotext)")
+    if engine not in ("pypdf", "pypdf+pdftotext", "pypdf+pdftotext+joins"):
+        raise ValueError(f"unknown pdf_engine {engine!r} (pypdf, pdftotext, pypdf+pdftotext or "
+                         f"pypdf+pdftotext+joins)")
     pages = [(p.extract_text() or "").splitlines() for p in PdfReader(str(path)).pages]
-    return repair_split_words(pages, pdf_pages(path, "pdftotext")) if engine != "pypdf" else pages
+    return (repair_split_words(pages, pdf_pages(path, "pdftotext"),
+                               fragments=engine.endswith("+joins"))
+            if engine != "pypdf" else pages)
 
 
-def repair_split_words(py_pages: list[list[str]], pop_pages: list[list[str]]) -> list[list[str]]:
+def repair_split_words(py_pages: list[list[str]], pop_pages: list[list[str]],
+                       fragments: bool = False) -> list[list[str]]:
     """pypdf's pages with every word pypdf SPLIT rejoined where poppler read it whole.
 
     pypdf splits words inside some text layers (`Matt hew Barrett`, `federa l`, `AC-20 .`). poppler
@@ -591,6 +595,12 @@ def repair_split_words(py_pages: list[list[str]], pop_pages: list[list[str]]) ->
     in both engines, only the spacing between them differs. A hyphen poppler dropped cannot
     match (the characters differ), so it is never adopted. Whitespace outside the repaired spans
     is left exactly as pypdf had it (anchor_sections depends on the double space in `SC-7  BOUNDARY`).
+
+    `fragments=True` (engine `pypdf+pdftotext+joins`, chosen by FIPS 140 and SP 800-63, #42) adds
+    the second pass below. It is OFF for `pypdf+pdftotext` so that SP 800-53 Rev. 5, whose 259
+    control documents are cut from this extraction, stays byte-identical: turning it on changes
+    about 1,400 of that document's lines (it also rejoins `organization-` / `defined` across a line
+    break, which is faithful but is churn nobody asked for there).
     """
     from collections import Counter
     if len(py_pages) != len(pop_pages):
@@ -617,11 +627,60 @@ def repair_split_words(py_pages: list[list[str]], pop_pages: list[list[str]]) ->
                 last = toks[i + k - 1][1]
                 i += k
             lines.append("".join(pieces) + line[last:])
-        out.append(lines)
+        # SECOND PASS (FIPS 140-2's 2003 text layer and SP 800-63A-4's glossary, #42): the counting
+        # above cannot join a split when pypdf also produced the whole word elsewhere on the page
+        # (the counts balance). Two adjacent fragments are joined here when their concatenation is
+        # a word poppler read on this page and AT LEAST ONE of them is not a word poppler read on
+        # it -- a fragment poppler never saw as a word cannot be a real word of this page. The same
+        # test, in its stricter form, is what src/check_extraction.py's split_word_problems()
+        # applies independently. `_join_unread_fragments` also joins a word pypdf broke ACROSS two
+        # lines (`authentic` / `ation events`) on the same evidence.
+        if not fragments:
+            out.append(lines)
+            continue
+        pop_words = {w for line in pop for w in line.split()}
+        out.append([l.translate(LIGATURES) for l in _join_fragments_across_lines(
+            [_join_unread_fragments(l, pop_words) for l in lines], pop_words)])
     return out
 
 
-def extract_pdf(path: Path, engine: str = "pypdf") -> tuple[str, dict]:
+# Typographic ligature glyphs pypdf keeps (`veri\ufb01cation`, 11 times in SP 800-63-4 and 63A-4); poppler
+# writes the letters. A reader searching "verification" must find it, and the PDF prints "fi".
+LIGATURES = {ord(c): l for c, l in zip("\ufb00\ufb01\ufb02\ufb03\ufb04", ("ff", "fi", "fl", "ffi", "ffl"))}
+
+
+def _join_fragments_across_lines(lines: list[str], pop_words: set[str]) -> list[str]:
+    out: list[str] = []
+    for line in lines:
+        if out and out[-1].split() and line.split():
+            a, b = out[-1].split()[-1], line.split()[0]
+            if a + b in pop_words and (a not in pop_words or b not in pop_words):
+                head = out[-1].rstrip()
+                out[-1] = head[:len(head) - len(a)] + a + line.lstrip()
+                continue
+        out.append(line)
+    return out
+
+
+def _join_unread_fragments(line: str, pop_words: set[str]) -> str:
+    toks = [(m.start(), m.end(), m.group()) for m in re.finditer(r"\S+", line)]
+    pieces, i, last = [], 0, 0
+    while i < len(toks) - 1:
+        a, b = toks[i][2], toks[i + 1][2]
+        # `pr oduction-` at a line end: poppler reads the compound whole (`production-grade`),
+        # so the hyphenated half only has to be the start of a word it read.
+        hyphen_start = (b.endswith("-") and a not in pop_words
+                        and any(w.startswith(a + b[:-1]) for w in pop_words))
+        if (a + b in pop_words and (a not in pop_words or b not in pop_words)) or hyphen_start:
+            pieces.append(line[last:toks[i][0]] + a + b)
+            last = toks[i + 1][1]
+            i += 2
+        else:
+            i += 1
+    return "".join(pieces) + line[last:]
+
+
+def extract_pdf(path: Path, engine: str = "pypdf", cover_pages: int = 0) -> tuple[str, dict]:
     """PDF -> text, stripping page furniture ONLY where page furniture can occur.
 
     THE BAND IS THE WHOLE POINT. Both filters used to run against every line on every page,
@@ -639,11 +698,16 @@ def extract_pdf(path: Path, engine: str = "pypdf") -> tuple[str, dict]:
     page_furniture() only ever LEARNS from the first and last three non-blank lines, so
     applying what it learned outside that band was never justified: a running header that
     also occurs as body prose would be erased document-wide.
+
+    `cover_pages` (a manifest field, default 0): the first N pages are a cover and a title page,
+    and the running header they share with the body (`NIST SP 800-63-4` / `Digital Identity
+    Guidelines`) is the publication's number and title THERE, not furniture. Those pages are kept
+    exactly as printed. Left at 0, nothing changes (SP 800-53's output is byte-identical).
     """
     pages = pdf_pages(path, engine)
     head, foot = page_furniture(pages)
     out = []
-    for lines in pages:
+    for pno, lines in enumerate(pages):
         stripped = [l.strip() for l in lines]
         filled = [i for i, s in enumerate(stripped) if s]
         # Same 3-line band page_furniture() learns from, measured in NON-BLANK lines so a
@@ -652,7 +716,8 @@ def extract_pdf(path: Path, engine: str = "pypdf") -> tuple[str, dict]:
         for i, s in enumerate(stripped):
             if not s:
                 continue
-            if i in band and (s in head or s in foot or is_page_number(s, len(pages))):
+            if pno >= cover_pages and i in band and (
+                    s in head or s in foot or is_page_number(s, len(pages))):
                 continue
             out.append(s)
     text = re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
@@ -1043,6 +1108,35 @@ def source_dates(src: dict, snap: Path, fresh: bool, doc_path: Path) -> tuple[st
     return (pinned.group(1) if pinned else retrieved), retrieved
 
 
+def _cite_name(printed: str) -> str:
+    """`Paul A. Grassi` -> `Grassi, P.A.`; `Yee-Yin Choong` -> `Choong, Y.-Y.`; the surname is the last word."""
+    *given, surname = printed.split()
+    initials = "".join("-".join(f"{part[0]}." for part in g.split("-")) for g in given)
+    return f"{surname}, {initials}"
+
+
+def nist_recommended_citation(src: dict, retrieved: str) -> str:
+    """NIST's recommended citation for a Technical Series publication, in the form its statement asks
+    (nist.gov "Copyright, Fair Use, and Licensing Statements", held in
+    _meta/snapshots/nist-licensing-statements.txt): `Author/editor (Publication Year), Title, Series and
+    Publication Identifier, Publisher, Persistent Identifier (PID) or URL (Access date)`. Built only from
+    the manifest's `recommended_citation` facts (each read off the PDF's cover and checked against it by
+    check_nist_publications.py), the title, the PID (the DOI the PDF prints, else the source URL) and the
+    access date, which is the date the PDF was retrieved."""
+    rc = src["recommended_citation"]
+    if rc.get("authors"):
+        names = [_cite_name(a) for a in rc["authors"]]
+        who = (names[0] if len(names) == 1 else " and ".join(names) if len(names) == 2
+               else ", ".join(names[:-1]) + ", and " + names[-1])
+    else:
+        who = rc["author_org"]
+    y, m, d = (int(x) for x in retrieved.split("-"))
+    months = ("January February March April May June July August September October November "
+              "December").split()
+    return (f"{who} ({rc['year']}), {src['title']}, {rc['series']}, National Institute of Standards and "
+            f"Technology, {rc.get('pid') or src['url']} (Accessed {months[m - 1]} {d}, {y}).")
+
+
 def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
           as_of: str, retrieved: str, status: str = "current",
           superseded_by: str | None = None, curator_note: str | None = None,
@@ -1087,7 +1181,7 @@ def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
     # `existing_rel` by the caller, from whatever is already committed) is unioned in rather
     # than derived here.
     _auto_rel = ({"related": [superseded_by] if superseded_by else []}
-                 if superseded and src["instrument_kind"] == "cfr_part" else
+                 if superseded and src["instrument_kind"] in ("cfr_part", "nist_publication") else
                  {"related": cited_section_ids(rid)}
                  if src["instrument_kind"] == "cfr_part" else
                  {"related": cited_control_ids(rid)}
@@ -1105,7 +1199,9 @@ def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
         # THE TITLE CARRIES THE SUPERSESSION, same reasoning as split_cfr_sections.build():
         # a sibling corpus resolving through corpus-index.json's [title, doc_type, path] rows
         # sees only the title, and `status: superseded` in frontmatter is invisible there.
-        "title": (f"{src['title']} (SUPERSEDED {src.get('amended_on')})"
+        "title": (f"{src['title']} (SUPERSEDED by {src['superseded_by_citation']})"
+                  if superseded and src["instrument_kind"] == "nist_publication"
+                  else f"{src['title']} (SUPERSEDED {src.get('amended_on')})"
                   if superseded and src.get("amended_on") else src["title"]),
         "doc_type": "federal_instrument",
         "citation": (f"{src['citation']} (Rev. {version})"
@@ -1197,7 +1293,7 @@ def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
              f"- Version: {version or 'not versioned'}\n"
              f"- Text as of: {fm['as_of']}"
              + (f" (removed from the CFR {fm['amended_on']})"
-                if superseded and fm.get("amended_on") else
+                if superseded and fm.get("amended_on") and src["instrument_kind"] == "cfr_part" else
                 f" (upstream last amended {fm['amended_on']})" if fm.get("amended_on") else "")
              + (f"\n- {fm['currency']} (OLRC)" if fm.get("currency") else "")
              + f"\n- Extent: {stat_line}\n"
@@ -1232,7 +1328,27 @@ def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
             f"> {note} {_CURATOR_NOTE_BOUNDARY} Do not read "
             f"this as current law{drop_in} — no specific section-to-section "
             f"correspondence is recorded here.\n")
-    if superseded:
+    if superseded and src["instrument_kind"] == "nist_publication":
+        # A superseded NIST publication is held because documents already held cite it BY NAME
+        # (CJIS SP 6.1 prints FIPS 140-2 thirty-odd times), and answering that citation with the
+        # successor's text would be the wrong answer that looks right. The note is the
+        # manifest's own `supersession_note`, hand-written and reviewed in the PR; it is not
+        # derived here.
+        if not (src.get("supersession_note") and superseded_by and src.get("superseded_by_citation")):
+            raise ValueError(f"{rid!r} is superseded but its manifest entry lacks superseded_by, "
+                             "superseded_by_citation or supersession_note")
+        parts.append(
+            "\n_NON-AUTHORITATIVE copy. This is a federal requirement and carries penalties "
+            "state policy does not — read it at the source URL before relying on it. This "
+            f"publication is **superseded by {src['superseded_by_citation']}**; the text below is "
+            f"the superseded edition as printed at the source URL, and is not the text now in "
+            f"force._\n\n> {' '.join(str(src['supersession_note']).split())}\n")
+        if src.get("incorporated_printings"):
+            # Which printing a federal rule incorporates is a fact about the CITER, written by hand in the
+            # manifest from the rule's own words and NIST's csrc pages (second review of #42).
+            parts.append("\n> **Which printing the rules incorporate.** "
+                         f"{' '.join(str(src['incorporated_printings']).split())}\n")
+    elif superseded:
         parts.append(
             "\n_NON-AUTHORITATIVE copy. This is a federal requirement and carries penalties "
             "state policy does not — read it at the source URL before relying on it. This is "
@@ -1249,6 +1365,10 @@ def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
             "state policy does not — read it at the source URL before relying on it. This copy "
             f"is {edition}, which is not necessarily the text in force when a rule citing it "
             "was written._\n")
+        if src.get("printed_date") and not is_nist_800_53(src):
+            # Only a month is printed on some publications (SP 800-63-4: "July 2025"), and a day
+            # is never invented for `amended_on`; the printed date is stated here instead.
+            parts.append(f"\n> Publication date as the document prints it: {src['printed_date']}.\n")
     else:
         parts.append(
             "\n_NON-AUTHORITATIVE copy. This is a federal requirement and carries penalties "
@@ -1270,6 +1390,47 @@ def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
             "U.S.C. citation by name rather than by silence.\n")
     if is_nist_800_53(src):
         parts.append(_nist_publication_note(rid, version, fm))
+    elif src["instrument_kind"] == "nist_publication":
+        missing = [k for k in ("furniture_kept", "recommended_citation") if not src.get(k)]
+        if missing:
+            # Both are statements about THIS PDF that the generator cannot derive: what its extraction leaves
+            # in the text, and the facts of NIST's recommended citation read off its cover. A whole
+            # publication without them would publish a note that says less than is true.
+            raise ValueError(f"{rid!r} is a whole NIST publication but its manifest entry lacks "
+                             f"{' and '.join(missing)}")
+        cover = int(src.get("cover_pages", 0))
+        # EXACTLY what extract_pdf() removes (second review of #42, S5): a line that is only an Arabic page
+        # number (is_page_number) and a line repeated word for word among the first or last
+        # FURNITURE_BAND (3) non-blank lines of more than half the pages (page_furniture). Whatever else the
+        # PDF's text layer prints on every page stays in the text; the manifest's `furniture_kept` says which
+        # lines those are, and check_nist_publications.py counts them from the committed text.
+        parts.append("\n> **Whole publication.** Every page of the PDF at the source URL is "
+                     "reproduced below as extracted text, except what the extractor removes: a line that is "
+                     "only an Arabic page number (`12`, `Page 12`, `12 of 80`) at the head or foot of a page "
+                     "(among its first or last three lines), and a line repeated word for "
+                     "word among the first or last three lines of more than half the pages (a running header "
+                     "line or a repeated footer). **Not removed**, and left in the text as the PDF prints it: "
+                     f"{' '.join(str(src['furniture_kept']).split())}"
+                     + (f". Nothing is removed from the cover pages (the first {cover} pages, "
+                        f"{src.get('cover_pages_are', 'the cover and the title page')}, are kept as "
+                        "printed, with the publication number and title)" if cover else "")
+                     + ". Nothing else is added to the text: no annex or companion document published "
+                     "separately is included"
+                     + (f" ({src['not_included']})" if src.get("not_included") else "")
+                     + ".\n")
+        # NIST's Technical Series statement (_meta/snapshots/nist-licensing-statements.txt): "Please use
+        # the recommended citation format below followed by 'Republished courtesy of the National
+        # Institute of Standards and Technology.'" A request, and followed: the citation first, in NIST's
+        # form, and the courtesy line straight after it (second review of #42, S2).
+        parts.append("\n> **Recommended citation** (the form NIST's Technical Series statement asks for): "
+                     f"{nist_recommended_citation(src, retrieved)} "
+                     "Republished courtesy of the National Institute of Standards and Technology.\n")
+    # CURATOR NOTES (AGENTS.md hard rule 2): curator content is confined to this section, which
+    # precedes `## Full text` so the verbatim body, which runs to the next `## ` heading, is never
+    # touched. A manifest entry lists them in `curator_notes`.
+    if src.get("curator_notes"):
+        parts.append("\n## Curator notes\n\n" + "\n".join(
+            "- " + " ".join(str(n).split()) for n in src["curator_notes"]) + "\n")
     parts.append("\n## Full text\n\n" + text + "\n")
     return "\n".join(parts)
 
@@ -1511,8 +1672,11 @@ def main() -> int:
                         f"{rid}: agency_guidance supports format html or pdf, not {fmt!r} "
                         "— declare one rather than letting a parser be guessed")
             elif src["instrument_kind"] == "nist_publication":
+                part_status = src.get("status", "current")
+                part_superseded_by = src.get("superseded_by")
                 # Held in part: the catalog and what precedes it (see held_scope()).
-                text, stats = extract_pdf(snap, src.get("pdf_engine", "pypdf"))
+                text, stats = extract_pdf(snap, src.get("pdf_engine", "pypdf"),
+                                          int(src.get("cover_pages", 0)))
                 text = held_scope_for(src, text)
             else:
                 text, stats = extract_pdf(snap)

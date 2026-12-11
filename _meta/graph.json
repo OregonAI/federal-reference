@@ -1,7 +1,7 @@
 {
  "corpus": "federal-reference",
- "n_nodes": 711,
- "n_edges": 1313,
+ "n_nodes": 721,
+ "n_edges": 1318,
  "n_edges_external": 0,
  "nodes": [
   {
@@ -3141,6 +3141,20 @@
    "path": "instruments/cjis-sp-6-1.md"
   },
   {
+   "id": "fips-140-2",
+   "title": "Security Requirements for Cryptographic Modules (SUPERSEDED by FIPS 140-3)",
+   "doc_type": "federal_instrument",
+   "status": "superseded",
+   "path": "instruments/fips-140-2.md"
+  },
+  {
+   "id": "fips-140-3",
+   "title": "Security Requirements for Cryptographic Modules",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/fips-140-3.md"
+  },
+  {
    "id": "irs-pub-1075-11-2021",
    "title": "Tax Information Security Guidelines for Federal, State and Local Agencies",
    "doc_type": "federal_instrument",
@@ -4966,6 +4980,62 @@
    "doc_type": "federal_instrument",
    "status": "current",
    "path": "instruments/nist-sp-800-53-r5.sr-9.md"
+  },
+  {
+   "id": "nist-sp-800-63-3",
+   "title": "Digital Identity Guidelines (SUPERSEDED by NIST SP 800-63-4)",
+   "doc_type": "federal_instrument",
+   "status": "superseded",
+   "path": "instruments/nist-sp-800-63-3.md"
+  },
+  {
+   "id": "nist-sp-800-63-4",
+   "title": "Digital Identity Guidelines",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/nist-sp-800-63-4.md"
+  },
+  {
+   "id": "nist-sp-800-63a-3",
+   "title": "Digital Identity Guidelines: Enrollment and Identity Proofing (SUPERSEDED by NIST SP 800-63A-4)",
+   "doc_type": "federal_instrument",
+   "status": "superseded",
+   "path": "instruments/nist-sp-800-63a-3.md"
+  },
+  {
+   "id": "nist-sp-800-63a-4",
+   "title": "Digital Identity Guidelines: Identity Proofing and Enrollment",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/nist-sp-800-63a-4.md"
+  },
+  {
+   "id": "nist-sp-800-63b-3",
+   "title": "Digital Identity Guidelines: Authentication and Lifecycle Management (SUPERSEDED by NIST SP 800-63B-4)",
+   "doc_type": "federal_instrument",
+   "status": "superseded",
+   "path": "instruments/nist-sp-800-63b-3.md"
+  },
+  {
+   "id": "nist-sp-800-63b-4",
+   "title": "Digital Identity Guidelines: Authentication and Authenticator Management",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/nist-sp-800-63b-4.md"
+  },
+  {
+   "id": "nist-sp-800-63c-3",
+   "title": "Digital Identity Guidelines: Federation and Assertions (SUPERSEDED by NIST SP 800-63C-4)",
+   "doc_type": "federal_instrument",
+   "status": "superseded",
+   "path": "instruments/nist-sp-800-63c-3.md"
+  },
+  {
+   "id": "nist-sp-800-63c-4",
+   "title": "Digital Identity Guidelines: Federation and Assertions",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/nist-sp-800-63c-4.md"
   },
   {
    "id": "pl-113-128",
@@ -8954,6 +9024,11 @@
    "to": "nist-sp-800-53-r5"
   },
   {
+   "from": "fips-140-2",
+   "type": "related",
+   "to": "fips-140-3"
+  },
+  {
    "from": "irs-pub-1075-11-2021",
    "type": "related",
    "to": "nist-sp-800-53-r5"
@@ -11547,6 +11622,26 @@
    "from": "nist-sp-800-53-r5.sr-9",
    "type": "related",
    "to": "nist-sp-800-53-r5"
+  },
+  {
+   "from": "nist-sp-800-63-3",
+   "type": "related",
+   "to": "nist-sp-800-63-4"
+  },
+  {
+   "from": "nist-sp-800-63a-3",
+   "type": "related",
+   "to": "nist-sp-800-63a-4"
+  },
+  {
+   "from": "nist-sp-800-63b-3",
+   "type": "related",
+   "to": "nist-sp-800-63b-4"
+  },
+  {
+   "from": "nist-sp-800-63c-3",
+   "type": "related",
+   "to": "nist-sp-800-63c-4"
   }
  ]
 }

@@ -62,7 +62,8 @@ _sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 # or the two can disagree about which section a citation names -- the exact substitution
 # ADR-0004/-0006 exist to refuse. RANGE and LIST_SEC are still NOT imported, for the
 # reason above: this resolver builds them per PART.
-from federal_ids import MAX_RANGE, NIST_800_53, NIST_CONTROL, USC, nist_800_53  # noqa: E402
+from federal_ids import (FIPS_140, MAX_RANGE, NIST_800_53, NIST_800_63, NIST_CONTROL, USC,  # noqa: E402
+                         fips_140, nist_800_53, nist_800_63)
 
 INSTRUMENTS = pathlib.Path(__file__).resolve().parent.parent / "instruments"
 
@@ -724,3 +725,158 @@ def _nist(m, nodes=None):
 
 
 register_scheme("nist-sp-800-53", NIST_800_53, resolver=_nist)
+
+
+# --------------------------------------------------------------------------- FIPS 140, SP 800-63
+# #42 (continued). The two grammars (FIPS_140, NIST_800_63) are federal_ids.py's, the SAME
+# patterns the sibling-facing candidates() uses, so a sibling and this resolver cannot disagree
+# about what was cited. That file is the three-repo, byte-identical contract, so this change
+# obliges two propagation PRs (executive-regulatory-frameworks and oregon-audits); check_citations.py
+# requires every held document's id to be derivable from its own citation, which is why the
+# branch could not be left out.
+#
+# THE EDITION IS PART OF THE IDENTITY, as for SP 800-53 above. FIPS 140-2 and 140-3 differ (140-3
+# adopts ISO/IEC 19790:2012), and SP 800-63-3 (withdrawn 2025-08-01) and 800-63-4 differ in what
+# they require of identity proofing and authenticators, so neither is ever the answer to a
+# citation of the other. Both FIPS 140 editions and both SP 800-63 editions are held.
+
+
+def _fips_140_one(ver, held):
+    """(ids, note) for ONE edition named (a digit) or none named (None)."""
+    if ver is None:
+        if not held:
+            return [], "no edition of FIPS 140 is held by this corpus."
+        return list(held.values()), (
+            "the citation names no edition of FIPS 140, so both held editions are returned: "
+            + " and ".join(f"FIPS 140-{v} ({i})" for v, i in held.items())
+            + ". FIPS 140-3 is the edition in force; FIPS 140-2 is superseded by it. Which one a "
+              "requirement meant depends on when it was written; this resolver cannot tell.")
+    if ver in held:
+        if ver == "2":
+            return [held[ver]], (
+                "FIPS 140-2 is superseded by FIPS 140-3; the text returned is the superseded "
+                "edition, which is what the citation names. FIPS 140-3 is "
+                + ("held as fips-140-3." if "3" in held else "not held."))
+        return [held[ver]], None
+    return [], (
+        f"FIPS 140-{ver} is not held. This corpus holds "
+        + (" and ".join(f"FIPS 140-{v}" for v in held) or "no edition of FIPS 140")
+        + "; a citation to another edition is never answered by one of those, because the "
+          "editions differ in what they require.")
+
+
+def _fips_140(m, nodes=None):
+    # EVERY edition the string names, not only the first (`FIPS 140-2 or 140-3` answers both).
+    held = {v: f"fips-140-{v}" for v in ("3", "2") if f"fips-140-{v}" in HELD}
+    ids: list[str] = []
+    notes: list[str] = []
+    for ver in fips_140(m.string):
+        got, note = _fips_140_one(ver, held)
+        ids += [i for i in got if i not in ids]
+        if note:
+            notes.append(note)
+    return ids, " ".join(notes) or None
+
+
+register_scheme("nist-fips-140", FIPS_140, resolver=_fips_140)
+
+# ALL EIGHT SP 800-63 PUBLICATIONS ARE HELD (owner decision 2026-12-11, docs/adr/0008): the base
+# and the three volumes, in the 2017/2020 edition (revision 3, withdrawn by NIST on 2025-08-01 and
+# held as superseded) and in the 2025 edition (revision 4). A citation naming an edition is answered
+# by THAT edition's document and never by the other's; a citation naming no edition is refused.
+_SP_800_63_HELD = {(vol, rev): f"nist-sp-800-63{vol.lower()}-{rev}"
+                   for vol in ("", "A", "B", "C") for rev in ("3", "4")}
+# THE PRINTING OF REVISION 3. NIST republished revision 3 twice with errata, so its csrc pages list three
+# printings of each volume: 06/22/2017 (the original), 12/01/2017 and 03/02/2020. Only the last is held:
+# the other two pages linked no PDF and no DOI when read on 2026-12-11 (the original pages say "No Download
+# Available"). Two federal rules incorporate revision 3 by name and each names a printing that MAY be an
+# EARLIER one (second and third reviews of #42), so the answer to a citation from either may be a printing
+# that differs:
+#   6 CFR 37.4(g)(11)  "NIST SP 800-63-3 ... June 2017"        -> no update date: read as the original, 06/22/2017 (an INFERENCE)
+#   6 CFR 37.4(g)(12)  "NIST SP 800-63B ... June 2017 (including updates as of December. 1, 2017)" -> 12/01/2017 (the rule's own date)
+#   49 CFR 580.3       "NIST Special Publication 800-63-3, Revision 3, ... (including sub-parts 800-63-3A,
+#                      800-63-3B and 800-63-3C), June 2017" and "To enforce any edition other than that
+#                      specified in this section, NHTSA must publish a document in the Federal Register"
+#                      -> no update date: read as the original (an INFERENCE)
+# The inference has an opposite reading (the rule may mean any printing NIST dates June 2017, the held one
+# included); this corpus does not decide it (ADR-0008, "Left to the owner"). The note never goes silent about
+# it (AGENTS.md rule 3). A citation that names REVISION 3 and an earlier printing resolves to the one printing
+# held. A citation that names no revision -- 6 CFR 37.4(g)(12) as the rule writes it -- is refused as naming no
+# edition (below), and is NOT answered with the printing held.
+_SP_800_63_R3_PRINTING = (
+    "The printing held is the one NIST lists as June 2017 including updates as of 03-02-2020 (03/02/20); it "
+    "may differ from the printings two federal rules incorporate, and the printings NIST lists before it are "
+    "not held. 6 CFR 37.4(g)(11) incorporates SP 800-63-3 \"June 2017\" and 6 CFR 37.4(g)(12) incorporates "
+    "SP 800-63B \"June 2017 (including updates as of December. 1, 2017)\" (the 12/01/2017 printing, as the "
+    "rule's own date says); 49 CFR 580.3 incorporates \"NIST Special Publication 800-63-3, Revision 3, "
+    "Digital Identity Guidelines (including sub-parts 800-63-3A, 800-63-3B and 800-63-3C), June 2017\" and "
+    "says \"To enforce any edition other than that specified in this section, NHTSA must publish a document "
+    "in the Federal Register\". Reading a \"June 2017\" with no update date as NIST's original printing "
+    "(06/22/2017) is an inference, not something either rule says: the rule may mean any printing NIST dates "
+    "June 2017, and the address 6 CFR 37.4 prints for it is the address this document was fetched from. "
+    "NIST's Errata tables in the held PDFs mark changes after those earlier printings, and some of them "
+    "\"Substantive\", so the text returned may not be the text the rules incorporate. NIST's csrc "
+    "page for each earlier printing linked no PDF, as read on 2026-12-11, so none is held. A citation that names "
+    "revision 3 and an earlier printing is answered with the printing held, and this note says so. 6 CFR "
+    "37.4(g)(12) names no revision of SP 800-63B, so a citation worded as the rule words it is refused as "
+    "naming no edition, with both held editions named (ADR-0008, decision 6).")
+
+
+def _sp_800_63_one(vol, rev, unreadable, held, held_list):
+    """(ids, note) for ONE SP 800-63 citation."""
+    if unreadable:
+        return [], (
+            f"SP 800-63{vol}: the edition is written in a way that cannot be read (an unknown "
+            f"suffix, or two different revisions at once), so it is not returned. Held SP 800-63 "
+            f"publications: {held_list}; none is returned for a citation whose edition is unknown.")
+    if rev is None:
+        # NO EDITION IS NOT -4, AND IT IS NOT -3. Every held citer predates SP 800-63-4 (July 2025),
+        # so -4 is not the edition any of them cited; but which of the two held editions a citer meant
+        # is not stated either, and this resolver cannot see the citer's date. Both are NAMED, neither
+        # is returned (review of #42, supervisor's ruling; the owner may reverse it -- see the build
+        # report for the FIPS 140 precedent, which returns both with a note).
+        both = [held[(vol, r)] for r in ("3", "4") if (vol, r) in held]
+        if both:
+            return [], (
+                f"the citation names no edition of SP 800-63{vol}, and the citer's edition is not "
+                f"stated, so nothing is returned. Two editions are held: "
+                + " and ".join(
+                    f"{held[(vol, r)]} (SP 800-63{vol}-{r}, "
+                    + ("June 2017 including updates as of 03-02-2020, withdrawn by NIST on August 1, 2025"
+                       if r == "3" else "July 2025, the edition in force") + ")"
+                    for r in ("3", "4") if (vol, r) in held)
+                + ". A requirement written before July 2025 meant revision 3; cite the edition "
+                  f"(`NIST SP 800-63{vol}-3` or `NIST SP 800-63{vol}-4`) to read one.")
+        return [], (f"SP 800-63{vol} (no edition named, so the citer's edition is not stated) is not held. "
+                    f"Held SP 800-63 publications: {held_list}.")
+    if (vol, rev) in held:
+        if rev == "3":
+            ident = held[(vol, rev)]
+            return [ident], (
+                f"SP 800-63{vol}-3 was withdrawn by NIST on August 1, 2025 and superseded in its entirety by "
+                f"SP 800-63{vol}-4 (held as nist-sp-800-63{vol.lower()}-4); the text returned is the withdrawn "
+                f"edition, which is what the citation names, and is not the text now in force. "
+                + _SP_800_63_R3_PRINTING)
+        return [held[(vol, rev)]], None
+    # NOT "NIST published only 3 and 4": NIST also published 800-63-1 and 800-63-2 (the held 800-63-3
+    # supersedes -2 and lists -1; CJIS SP 6.1 cites -1). This says only what the corpus holds.
+    return [], (f"SP 800-63{vol}-{rev} is not held (this corpus holds revisions 3 and 4 of SP 800-63) and a "
+                f"citation to it is never answered by another revision. Held SP 800-63 publications: "
+                f"{held_list}.")
+
+
+def _sp_800_63(m, nodes=None):
+    # EVERY SP 800-63 citation in the string, not only the first.
+    held = {k: v for k, v in _SP_800_63_HELD.items() if v in HELD}
+    held_list = ", ".join(f"{v} ({HELD[v].get('citation')})" for v in held.values()) or "none"
+    ids: list[str] = []
+    notes: list[str] = []
+    for vol, rev, unreadable in nist_800_63(m.string):
+        got, note = _sp_800_63_one(vol, rev, unreadable, held, held_list)
+        ids += [i for i in got if i not in ids]
+        if note:
+            notes.append(note)
+    return ids, " ".join(notes) or None
+
+
+register_scheme("nist-sp-800-63", NIST_800_63, resolver=_sp_800_63)

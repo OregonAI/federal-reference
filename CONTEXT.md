@@ -66,6 +66,23 @@ because a held document cites it, cut from the publication's one snapshot. The e
 _Avoid_: control family, baseline — a family is twenty-odd documents' worth, and a baseline
 (SP 800-53B) is a different publication this corpus does not hold.
 
+**Whole publication** — a NIST publication held as one document with every page of its PDF and
+nothing cut out (only a line that is just an Arabic page number at the head or foot of a page, and a line repeated word for word
+among the first or last three lines of most pages, are removed; the cover and title page are kept, and
+each document names what stays: a second header line, a repeated footer line, Roman page numbers), as against a publication held in part (SP 800-53). The edition is in the id
+(`fips-140-2`, `nist-sp-800-63a-4`, `nist-sp-800-63b-3`); an edition not held is refused by name, never
+answered by another, in whatever way the citer writes it (`800-63-3`, `Revision 3`, `Rev. 3`, an en
+dash, the csrc address `.../800-63/3/`). Both editions of FIPS 140 and of SP 800-63 are held, so a
+citation naming one is answered by that one; a citation of SP 800-63 naming NO edition is refused,
+because the citer's edition is not stated (most held citers predate -4, but CJIS 6.1 cites 800-63-4).
+A superseded edition cited by name (FIPS 140-2; SP 800-63 revision 3, withdrawn by NIST on 2025-08-01)
+is held and marked superseded, with the printing it is: two federal rules (6 CFR 37.4, 49 CFR 580.3)
+incorporate printings of revision 3 that may be earlier than the one held (reading an unqualified "June
+2017" as the original printing is an inference, with an opposite reading), and NIST's csrc pages linked
+no PDF for any earlier printing, as read on 2026-12-11, so the document and the resolver's note name both
+rules and say the held text may differ. 6 CFR 37.4(g)(12), which names SP 800-63B with no revision, is
+refused as naming no edition. Revisions 1 and 2 of SP 800-63 are refused as not held. See ADR-0008.
+
 ## Text and provenance
 
 **`as_of`** — the date the text this corpus holds was current. A property of our snapshot.

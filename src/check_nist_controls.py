@@ -411,7 +411,10 @@ def test_publication_kind_is_not_800_53() -> None:
     src = {"id": "fips-140-3", "url": "https://example.test/f.pdf", "format": "pdf",
            "instrument_kind": "nist_publication", "citation": "FIPS 140-3",
            "title": "Security Requirements for Cryptographic Modules", "version": "140-3",
-           "amended_on": "2019-03-22", "reproduction_basis": "basis under test"}
+           "amended_on": "2019-03-22", "reproduction_basis": "basis under test",
+           "furniture_kept": "the Roman page numbers of the front matter (i to vi)",
+           "recommended_citation": {"author_org": "Information Technology Laboratory", "year": "2019",
+                                    "series": "FIPS PUB 140-3", "pid": "https://doi.org/10.6028/NIST.FIPS.140-3"}}
     body = "FIPS PUB 140-3\n" + "Security requirements. " * 120
     check("a nist_publication that is not SP 800-53 is not cut at the 800-53 catalog",
           held_scope_for(src, body) == body)
