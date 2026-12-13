@@ -15,6 +15,15 @@ Repo-curation dates only — official effective dates live in frontmatter.
   fails. Proven by `src/check_source_urls_deadline.py`, added to ci.yml. Concurrency unchanged.
 
 ### Added
+- 2026-12-13 -- **#134: the `Dockerfile` builds the semantic (vector) index in the image build, on the pinned
+  static CPU model (corpus-toolkit#256).** Stage 1 fetches `minishlab/potion-retrieval-32M` at the commit
+  `_meta/corpus.yml` names (checked against `_meta/semantic-model.manifest.json`) and runs
+  `corpus-build-semantic-index`; the serving image copies only `/embeddings`, sets `CORPUS_EMBEDDINGS_DIR`, holds
+  no model, and fails the build if the index and the corpus disagree on document count. `corpus.yml` names
+  `semantic_backend`, `semantic_model` and `semantic_model_revision`. The index is no longer built on a GPU host and
+  mounted; queries need `CORPUS_SEMANTIC_ENCODER_URL` at run time, and without it search is keyword-only.
+  Stage 1's toolkit install is derived from `requirements.txt` (still the only pin site). Pinned by
+  `src/check_image_embeddings.py`, run in ci.yml. Needs corpus-toolkit v1.41.0 (already the pin on main).
 - 2026-12-10 -- **#42 (rest): FIPS 140-3, FIPS 140-2 and all eight SP 800-63 publications ingested whole
   (ADR-0008).** Re-measured over 451 documents: **FIPS 140 is named 59 times** (140-3 12, 140-2 25,
   140-1 2, no edition 20; CJIS 6.1 38, IRS Pub 1075 12, 6 CFR 37 and 37.3 9; the 25 count the string
