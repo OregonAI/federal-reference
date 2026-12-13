@@ -75,9 +75,9 @@ m = index.build_index(config_mod.load('_meta/corpus.yml'))['n_documents']; \
 assert n == m, f'embeddings index covers {n} documents, the corpus has {m}'"
 # Pre-build the FTS index so the first request is instant.
 #
-# A few hundred documents (721 measured 2026-12-13), so this is fast. The step earns its place for the OTHER reason: it fails the
-# BUILD if content is missing, rather than shipping an image that starts fine, reports
-# healthy, and answers nothing.
+# A few hundred documents (721 measured 2026-12-13), so this is fast. The step earns its place
+# for the OTHER reason: it fails the BUILD if content is missing, rather than shipping an
+# image that starts fine, reports healthy, and answers nothing.
 #
 # It also proves src/citation_schemes.py IMPORTS. `plugins.citation_module` is loaded by
 # CorpusFramework and nothing else, so a broken module passes every validator in CI and then
