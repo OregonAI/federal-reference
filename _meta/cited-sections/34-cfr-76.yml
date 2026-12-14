@@ -7,14 +7,15 @@
 # Committed rather than computed during the build because CI cannot reach the sibling
 # repositories this is derived from; a build-time scan would find zero and split nothing.
 #
-# NOT SCAN-DERIVED. Oregon's rules (executive-regulatory-frameworks) cite 34 CFR 76 once, at
+# NOT SCAN-DERIVED: do NOT run the regenerate command above for this part -- it would erase the
+# three entries below and orphan their section documents. Oregon's rules (executive-regulatory-frameworks) cite 34 CFR 76 once, at
 # part level, and Oregon's audits not at all; no Oregon source cites a section of it, so the
 # scan above finds no section to write. The three sections below
 # are split because the STATE CTE corpus (OregonAI/states-career-technical-education) cites
 # them, counted by hand on 2026-12-14 at its main, and because the owner decided on
 # 2026-12-14 to "Mirror 34 CFR part 76" (federal-reference#137). `cited_in: ["states-cte"]`
-# marks that signal; it is not an Oregon citation count. The rest of the part (116 sections)
-# is held whole in instruments/34-cfr-76.md and is searchable there; as with 34 CFR 99, only
+# marks that signal; it is not an Oregon citation count. The rest of the part (the other 113
+# of its 116 sections) is held whole in instruments/34-cfr-76.md and is searchable there; as with 34 CFR 99, only
 # cited sections get their own document. "Part 76" is also cited 8 times, at part level.
 
 signal_source: "states-career-technical-education"
