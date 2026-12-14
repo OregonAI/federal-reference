@@ -29,6 +29,10 @@ Repo-curation dates only — official effective dates live in frontmatter.
   as `related`. Pinned by `src/check_usc_chapter.py`, run in ci.yml. The U.S.C. refusal in `src/citation_schemes.py`
   counts held documents, so it now names 40 held sections (these 39 and 20 USC 1232g). Not in this change: the
   regulations state plans cite (34 CFR 76.104, 76.707, 76.720), which need an owner decision on holding 34 CFR 76.
+  Review follow-up: the `usc_section` extraction floor (200 characters) is pinned in `src/check_extraction_guard.py`;
+  `src/check_usc_chapter.py` also fails when a title or the chapter registry disagrees with the Code's credit; `act`
+  is written only with `act_section` (so 20 U.S.C. 2308 no longer names the Act); ADR-0006 records the
+  named-chapter exception and the 39 documents say "Partial hold, named chapter" instead of the cited-section note.
 - 2026-12-13 -- **#134: the `Dockerfile` builds the semantic (vector) index in the image build, on the pinned
   static CPU model (corpus-toolkit#256).** Stage 1 fetches `minishlab/potion-retrieval-32M` at the commit
   `_meta/corpus.yml` names (checked against `_meta/semantic-model.manifest.json`) and runs
