@@ -130,6 +130,11 @@ mcp:
     # disambiguate (unlike CJIS or IRS Pub 1075) -- only a history. Required non-empty on
     # every usc_section document; see check_instrument_kind.py.
     - currency
+    # #137: the Perkins Act's own numbering for a codified section (20 U.S.C. 2342 is section
+    # 122), read from the Code's own credit by ingest_instruments.usc_act_section(). Plans cite
+    # the Act's numbers far more than the Code's.
+    - act
+    - act_section
 
 status:
   # Quarterly, and this is the OPPOSITE of the audits corpus's reasoning. An audit report is
