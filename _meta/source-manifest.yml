@@ -2349,3 +2349,598 @@ sources:
       Date Published "July 2025", "Supersedes SP 800-63C (03/02/2020)". 150 pages. The PDF
       prints "Approved by the NIST Editorial Review Board on 2025-07-01"; that is an approval,
       and the PDF prints no publication day.
+
+  # #137: 20 U.S.C. chapter 44 -- the Carl D. Perkins Career and Technical Education Act of
+  # 2006 as it reads in the Code, every section the Code prints (39 sections on 38 of the
+  # 114 numbers from 2301 to 2414; `_meta/usc-chapters/20-usc-ch44.yml` lists what is printed and what is not).
+  # Release point 119-154 (OLRC: "current through Public Law 119-154"). Each entry's snapshot is
+  # that one section's own bytes cut from the title (`snapshot: section`, ingest_instruments.
+  # trim_usc_title), so the 22 MB title is not committed 39 times. `act_law` is the base act
+  # whose own section numbers the Code credits (Pub. L. 88-210); the Act's section number is
+  # read from each section's credit, never typed here. The entries are written to be verified
+  # by `src/check_usc_chapter.py`, which re-derives every number from the committed snapshot.
+  - id: "20-usc-2301"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2301"
+    title: "Purpose (Perkins Act section 2)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 2) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2302"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2302"
+    title: "Definitions (Perkins Act section 3)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 3) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2303"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2303"
+    title: "Transition provisions (Perkins Act section 4)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 4) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2304"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2304"
+    title: "Privacy (Perkins Act section 5)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 5) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2305"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2305"
+    title: "Limitation (Perkins Act section 6)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 6) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2306"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2306"
+    title: "Special rule (Perkins Act section 7)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 7) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2306a"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2306a"
+    title: "Prohibitions (Perkins Act section 8)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 8) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2307"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2307"
+    title: "Authorization of appropriations (Perkins Act section 9)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 9) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2308"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2308"
+    title: "Interdepartmental Task Force on Vocational Education and Related Programs"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (no section number of the 2006 Act: the Code credits this section to another act) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2321"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2321"
+    title: "Reservations and State allotment (Perkins Act section 111)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 111) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2322"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2322"
+    title: "Within State allocation (Perkins Act section 112)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 112) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2323"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2323"
+    title: "Accountability (Perkins Act section 113)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 113) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2324"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2324"
+    title: "National activities (Perkins Act section 114)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 114) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2325"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2325"
+    title: "Assistance for the outlying areas (Perkins Act section 115)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 115) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2326"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2326"
+    title: "Native American programs (Perkins Act section 116)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 116) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2327"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2327"
+    title: "Tribally controlled postsecondary career and technical institutions (Perkins Act section 117)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 117) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2328"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2328"
+    title: "Repealed (formerly section 118 of the Perkins Act)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 118) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2341"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2341"
+    title: "State administration (Perkins Act section 121)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 121) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2342"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2342"
+    title: "State plan (Perkins Act section 122)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 122) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2343"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2343"
+    title: "Improvement plans (Perkins Act section 123)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 123) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2344"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2344"
+    title: "State leadership activities (Perkins Act section 124)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 124) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2351"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2351"
+    title: "Distribution of funds to secondary education programs (Perkins Act section 131)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 131) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2352"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2352"
+    title: "Distribution of funds for postsecondary education programs (Perkins Act section 132)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 132) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2353"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2353"
+    title: "Special rules for career and technical education (Perkins Act section 133)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 133) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2354"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2354"
+    title: "Local application for career and technical education programs (Perkins Act section 134)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 134) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2355"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2355"
+    title: "Local uses of funds (Perkins Act section 135)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 135) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2391"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2391"
+    title: "Fiscal requirements (Perkins Act section 211)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 211) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2392"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2392"
+    title: "Authority to make payments (Perkins Act section 212)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 212) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2393"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2393"
+    title: "Construction (Perkins Act section 213)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 213) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2394"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2394"
+    title: "Voluntary selection and participation (Perkins Act section 214)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 214) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2395"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2395"
+    title: "Limitation for certain students (Perkins Act section 215)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 215) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2396"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2396"
+    title: "Federal laws guaranteeing civil rights (Perkins Act section 216)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 216) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2397"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2397"
+    title: "Participation of private school personnel and children (Perkins Act section 217)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 217) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2398"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2398"
+    title: "Limitation on Federal regulations (Perkins Act section 218)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 218) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2399"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2399"
+    title: "Study on programs of study aligned to high-skill, high-wage occupations (Perkins Act section 219)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 219) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2411"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2411"
+    title: "Joint funding (Perkins Act section 221)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 221) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2412"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2412"
+    title: "Prohibition on use of funds to induce out-of-State relocation of businesses (Perkins Act section 222)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 222) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2413"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2413"
+    title: "State administrative costs (Perkins Act section 223)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 223) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "20-usc-2414"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "20 USC 2414"
+    title: "Student assistance and other Federal programs (Perkins Act section 224)"
+    snapshot: "section"
+    act: "Carl D. Perkins Career and Technical Education Act of 2006"
+    act_law: "88-210"
+    signal: "named"
+    why: >
+      The Perkins Act as amended (Perkins V) is what state career and technical education plans
+      answer; plans cite the Act's own section numbers (section 224) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
