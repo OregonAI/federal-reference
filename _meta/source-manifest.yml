@@ -243,6 +243,25 @@ sources:
       authority signal alone.
     reproduction_basis: "17 U.S.C. § 105 — edition of the CFR published by the U.S. government"
 
+  - id: "34-cfr-76"
+    sha256: "e0f8f7de47742588f3e083d2d00bb271c04c6c2727e05622bf39b92d17f53ec5"
+    url: "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-34.xml?part=76"
+    format: "xml"
+    instrument_kind: "cfr_part"
+    citation: "34 CFR 76"
+    title: "State-Administered Formula Grant Programs"
+    issuing_body: "Department of Education"
+    signal: "named"
+    why: >
+      The Department of Education's general rules for State-administered programs, which
+      state career and technical education plans cite (federal-reference#137). The signal is
+      the state CTE corpus (OregonAI/states-career-technical-education, measured 2026-12-14:
+      34 CFR 76.104 cited 14 times, 76.707 8 times, 76.720 3 times, "Part 76" 8 times) and
+      the owner's decision of 2026-12-14 ("Mirror 34 CFR part 76"), not an Oregon citation
+      count: Oregon's rules cite the part once, at part level (1 authority claim, 1 mention
+      in ERF's catalog), no Oregon rule or audit cites any section of it.
+    reproduction_basis: "17 U.S.C. § 105 — edition of the CFR published by the U.S. government"
+
   - id: "42-cfr-455"
     sha256: "224a9eb9a0fc1d6d3cc88c3a75ae2b73f19aa81117f7362d3cce835f04f3197e"
     url: "https://www.ecfr.gov/api/versioner/v1/full/2026-08-13/title-42.xml?part=455"

@@ -55,14 +55,14 @@ catalog_targets_total: 1359
 # number here is checked against a sibling number in this file.
 catalog_non_cfr_targets: 784
 scanned_targets: 575
-held_parts: 45
+held_parts: 46
 audit_only_parts: 7
-unheld_parts: 537
+unheld_parts: 536
 total_authority_claims_all_parts: 651
-total_authority_claims_held: 601
+total_authority_claims_held: 602
 # Denominator for "we hold the top N": how many of the claims below a maintainer
 # would account for by ingesting the first N entries of `queue:`.
-total_authority_claims_unheld: 50
+total_authority_claims_unheld: 49
 
 queue:
   - part_id: "17-cfr-227"
@@ -298,13 +298,6 @@ queue:
     cited_in: ["erf"]
   - part_id: "34-cfr-301"
     citation: "34 CFR 301"
-    authority_claims: 1
-    mentions: 1
-    mentions_erf: 1
-    mentions_audits: 0
-    cited_in: ["erf"]
-  - part_id: "34-cfr-76"
-    citation: "34 CFR 76"
     authority_claims: 1
     mentions: 1
     mentions_erf: 1
