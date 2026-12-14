@@ -1,7 +1,7 @@
 {
  "corpus": "federal-reference",
- "n_nodes": 764,
- "n_edges": 1392,
+ "n_nodes": 784,
+ "n_edges": 1428,
  "n_edges_external": 0,
  "nodes": [
   {
@@ -782,6 +782,139 @@
    "path": "instruments/28-cfr-35.md"
   },
   {
+   "id": "29-usc-3271",
+   "title": "Purpose (AEFLA section 202)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3271.md"
+  },
+  {
+   "id": "29-usc-3272",
+   "title": "Definitions (AEFLA section 203)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3272.md"
+  },
+  {
+   "id": "29-usc-3273",
+   "title": "Home schools (AEFLA section 204)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3273.md"
+  },
+  {
+   "id": "29-usc-3274",
+   "title": "Rule of construction regarding postsecondary transition and concurrent enrollment activities (AEFLA section 205)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3274.md"
+  },
+  {
+   "id": "29-usc-3275",
+   "title": "Authorization of appropriations (AEFLA section 206)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3275.md"
+  },
+  {
+   "id": "29-usc-3291",
+   "title": "Reservation of funds; grants to eligible agencies; allotments (AEFLA section 211)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3291.md"
+  },
+  {
+   "id": "29-usc-3292",
+   "title": "Performance accountability system (AEFLA section 212)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3292.md"
+  },
+  {
+   "id": "29-usc-3293",
+   "title": "Educational assistance and training",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3293.md"
+  },
+  {
+   "id": "29-usc-3301",
+   "title": "State administration (AEFLA section 221)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3301.md"
+  },
+  {
+   "id": "29-usc-3302",
+   "title": "State distribution of funds; matching requirement (AEFLA section 222)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3302.md"
+  },
+  {
+   "id": "29-usc-3303",
+   "title": "State leadership activities (AEFLA section 223)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3303.md"
+  },
+  {
+   "id": "29-usc-3304",
+   "title": "State plan (AEFLA section 224)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3304.md"
+  },
+  {
+   "id": "29-usc-3305",
+   "title": "Programs for corrections education and other institutionalized individuals (AEFLA section 225)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3305.md"
+  },
+  {
+   "id": "29-usc-3321",
+   "title": "Grants and contracts for eligible providers (AEFLA section 231)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3321.md"
+  },
+  {
+   "id": "29-usc-3322",
+   "title": "Local application (AEFLA section 232)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3322.md"
+  },
+  {
+   "id": "29-usc-3323",
+   "title": "Local administrative cost limits (AEFLA section 233)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3323.md"
+  },
+  {
+   "id": "29-usc-3331",
+   "title": "Administrative provisions (AEFLA section 241)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3331.md"
+  },
+  {
+   "id": "29-usc-3332",
+   "title": "National leadership activities (AEFLA section 242)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3332.md"
+  },
+  {
+   "id": "29-usc-3333",
+   "title": "Integrated English literacy and civics education (AEFLA section 243)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/29-usc-3333.md"
+  },
+  {
    "id": "34-cfr-300.101",
    "title": "34 CFR 300.101 — Free appropriate public education (FAPE)",
    "doc_type": "federal_instrument",
@@ -1438,6 +1571,13 @@
    "doc_type": "federal_instrument",
    "status": "current",
    "path": "instruments/34-cfr-303.md"
+  },
+  {
+   "id": "34-cfr-463",
+   "title": "Adult Education and Family Literacy Act Programs",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.md"
   },
   {
    "id": "34-cfr-76.104",
@@ -6158,6 +6298,96 @@
    "from": "28-cfr-35",
    "type": "related",
    "to": "28-cfr-35.151"
+  },
+  {
+   "from": "29-usc-3271",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3272",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3273",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3274",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3275",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3291",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3292",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3301",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3302",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3303",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3304",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3305",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3321",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3322",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3323",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3331",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3332",
+   "type": "related",
+   "to": "pl-113-128"
+  },
+  {
+   "from": "29-usc-3333",
+   "type": "related",
+   "to": "pl-113-128"
   },
   {
    "from": "34-cfr-300.101",
@@ -12143,6 +12373,96 @@
    "from": "nist-sp-800-63c-3",
    "type": "related",
    "to": "nist-sp-800-63c-4"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3271"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3272"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3273"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3274"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3275"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3291"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3292"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3301"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3302"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3303"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3304"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3305"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3321"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3322"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3323"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3331"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3332"
+  },
+  {
+   "from": "pl-113-128",
+   "type": "related",
+   "to": "29-usc-3333"
   },
   {
    "from": "pl-115-224",
