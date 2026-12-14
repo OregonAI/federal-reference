@@ -132,7 +132,7 @@ decision and not a drift.
 federal-reference#140 asked for 29 U.S.C. chapter 32, subchapter II (WIOA title II, the
 Adult Education and Family Literacy Act): 19 printed sections, on 19 of the 63 numbers from
 29 U.S.C. 3271 to 3333. State adult education plans answer that Act and cite it by the Act's
-own section numbers (section 231, section 243). The rest of chapter 32 (subchapter I, 88
+own section numbers (section 231, section 243). The rest of chapter 32 (subchapter I, 69
 sections; subchapter III, 5) is not asked for and is not held. This is a second use of the
 exception above, and the first at the level of a subchapter, so it is recorded here.
 
@@ -144,6 +144,9 @@ exception above, and the first at the level of a subchapter, so it is recorded h
   section must be a held document and no other held section of that title may fall inside the
   span. A section of the same title outside the span (another subchapter) is neither required
   nor forbidden, which is what lets a subchapter be held without its chapter.
+  The same rule now bounds the Perkins chapter by its own span (20 U.S.C. 2301 to 2414); the
+  earlier check forbade any held 20 U.S.C. section from 2300 to 2499, so a stray 2300 or 2450
+  is no longer flagged. A section outside a chapter's span is outside the chapter.
 - The registry's span and lists are read from the Code's own chapter, not from memory: the
   subchapter's sections, and the Act's number for each, come from the structured source credits
   (`<ref href="/us/pl/113/128/tII/s231">`). 29 U.S.C. 3293 is credited to Pub. L. 101-649,

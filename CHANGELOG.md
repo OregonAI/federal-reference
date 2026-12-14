@@ -20,7 +20,7 @@ Repo-curation dates only — official effective dates live in frontmatter.
   section number; 34 CFR part 463 held whole.** Re-measured from the OLRC Title 29 USLM XML (1,836,837 bytes zipped,
   "current through Public Law 119-154"): the subchapter prints 19 sections on 19 of the 63 numbers from 29 U.S.C. 3271 to
   3333; the other 44 numbers have no section in Title 29 and are listed in `_meta/usc-chapters/29-usc-ch32-subch2.yml`.
-  Only the subchapter is held (subchapter I, 88 sections, and subchapter III, 5, are not). `act_section` is read from
+  Only the subchapter is held (subchapter I, 69 sections, and subchapter III, 5, are not). `act_section` is read from
   each section's credit (29 U.S.C. 3272 is section 203, 3321 is 231, 3333 is 243) and is absent for 29 U.S.C. 3293, which
   the Code credits to Pub. L. 101-649, title VIII, section 801. Titles end "(AEFLA section N)": the Code's short-title
   note names the subchapter the "Adult Education and Family Literacy Act" (its full name is in `act`), and 34 CFR 463.1
