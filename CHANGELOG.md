@@ -15,6 +15,20 @@ Repo-curation dates only — official effective dates live in frontmatter.
   fails. Proven by `src/check_source_urls_deadline.py`, added to ci.yml. Concurrency unchanged.
 
 ### Added
+- 2026-12-13 -- **#137: 20 U.S.C. chapter 44, the Carl D. Perkins Career and Technical Education Act of 2006 as it
+  reads in the Code, held section by section (39 documents, release point 119-154), each carrying the Act's own
+  section number.** Re-measured from the OLRC Title 20 USLM XML (3,356,450 bytes zipped, "current through Public Law
+  119-154"): the chapter prints 39 sections on 38 of the 114 numbers from 2301 to 2414 (2306 and 2306a); the other
+  76 numbers have no section in the Code and are listed in `_meta/usc-chapters/20-usc-ch44.yml`. 20 U.S.C. 2328 is
+  held as the Code prints it, a repealed entry (`status: superseded`, repealed 2018-07-31 by Pub. L. 115-224, title I,
+  section 117). New frontmatter `act` and `act_section` (served over MCP, `_meta/corpus.yml`): `act_section` is read
+  from the structured credit in each section (20 U.S.C. 2342 is section 122, 2355 is section 135) and is absent where
+  the Code credits the section to another act (20 U.S.C. 2308, Pub. L. 101-392, section 4). Each snapshot is that one
+  section's own bytes cut from the title (`snapshot: section` in the manifest, `trim_usc_title()`), so the 22 MB title
+  is not committed 39 times. `pl-115-224` and the 34 sections whose credit, heading or notes cite it list each other
+  as `related`. Pinned by `src/check_usc_chapter.py`, run in ci.yml. The U.S.C. refusal in `src/citation_schemes.py`
+  counts held documents, so it now names 40 held sections (these 39 and 20 USC 1232g). Not in this change: the
+  regulations state plans cite (34 CFR 76.104, 76.707, 76.720), which need an owner decision on holding 34 CFR 76.
 - 2026-12-13 -- **#134: the `Dockerfile` builds the semantic (vector) index in the image build, on the pinned
   static CPU model (corpus-toolkit#256).** Stage 1 fetches `minishlab/potion-retrieval-32M` at the commit
   `_meta/corpus.yml` names (checked against `_meta/semantic-model.manifest.json`) and runs

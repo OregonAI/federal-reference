@@ -1,7 +1,7 @@
 {
  "corpus": "federal-reference",
- "n_nodes": 721,
- "n_edges": 1318,
+ "n_nodes": 760,
+ "n_edges": 1386,
  "n_edges_external": 0,
  "nodes": [
   {
@@ -367,6 +367,279 @@
    "doc_type": "federal_instrument",
    "status": "current",
    "path": "instruments/20-usc-1232g.md"
+  },
+  {
+   "id": "20-usc-2301",
+   "title": "Purpose (Perkins Act section 2)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2301.md"
+  },
+  {
+   "id": "20-usc-2302",
+   "title": "Definitions (Perkins Act section 3)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2302.md"
+  },
+  {
+   "id": "20-usc-2303",
+   "title": "Transition provisions (Perkins Act section 4)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2303.md"
+  },
+  {
+   "id": "20-usc-2304",
+   "title": "Privacy (Perkins Act section 5)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2304.md"
+  },
+  {
+   "id": "20-usc-2305",
+   "title": "Limitation (Perkins Act section 6)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2305.md"
+  },
+  {
+   "id": "20-usc-2306",
+   "title": "Special rule (Perkins Act section 7)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2306.md"
+  },
+  {
+   "id": "20-usc-2306a",
+   "title": "Prohibitions (Perkins Act section 8)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2306a.md"
+  },
+  {
+   "id": "20-usc-2307",
+   "title": "Authorization of appropriations (Perkins Act section 9)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2307.md"
+  },
+  {
+   "id": "20-usc-2308",
+   "title": "Interdepartmental Task Force on Vocational Education and Related Programs",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2308.md"
+  },
+  {
+   "id": "20-usc-2321",
+   "title": "Reservations and State allotment (Perkins Act section 111)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2321.md"
+  },
+  {
+   "id": "20-usc-2322",
+   "title": "Within State allocation (Perkins Act section 112)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2322.md"
+  },
+  {
+   "id": "20-usc-2323",
+   "title": "Accountability (Perkins Act section 113)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2323.md"
+  },
+  {
+   "id": "20-usc-2324",
+   "title": "National activities (Perkins Act section 114)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2324.md"
+  },
+  {
+   "id": "20-usc-2325",
+   "title": "Assistance for the outlying areas (Perkins Act section 115)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2325.md"
+  },
+  {
+   "id": "20-usc-2326",
+   "title": "Native American programs (Perkins Act section 116)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2326.md"
+  },
+  {
+   "id": "20-usc-2327",
+   "title": "Tribally controlled postsecondary career and technical institutions (Perkins Act section 117)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2327.md"
+  },
+  {
+   "id": "20-usc-2328",
+   "title": "Repealed (formerly section 118 of the Perkins Act) (SUPERSEDED 2018-07-31)",
+   "doc_type": "federal_instrument",
+   "status": "superseded",
+   "path": "instruments/20-usc-2328.md"
+  },
+  {
+   "id": "20-usc-2341",
+   "title": "State administration (Perkins Act section 121)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2341.md"
+  },
+  {
+   "id": "20-usc-2342",
+   "title": "State plan (Perkins Act section 122)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2342.md"
+  },
+  {
+   "id": "20-usc-2343",
+   "title": "Improvement plans (Perkins Act section 123)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2343.md"
+  },
+  {
+   "id": "20-usc-2344",
+   "title": "State leadership activities (Perkins Act section 124)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2344.md"
+  },
+  {
+   "id": "20-usc-2351",
+   "title": "Distribution of funds to secondary education programs (Perkins Act section 131)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2351.md"
+  },
+  {
+   "id": "20-usc-2352",
+   "title": "Distribution of funds for postsecondary education programs (Perkins Act section 132)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2352.md"
+  },
+  {
+   "id": "20-usc-2353",
+   "title": "Special rules for career and technical education (Perkins Act section 133)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2353.md"
+  },
+  {
+   "id": "20-usc-2354",
+   "title": "Local application for career and technical education programs (Perkins Act section 134)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2354.md"
+  },
+  {
+   "id": "20-usc-2355",
+   "title": "Local uses of funds (Perkins Act section 135)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2355.md"
+  },
+  {
+   "id": "20-usc-2391",
+   "title": "Fiscal requirements (Perkins Act section 211)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2391.md"
+  },
+  {
+   "id": "20-usc-2392",
+   "title": "Authority to make payments (Perkins Act section 212)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2392.md"
+  },
+  {
+   "id": "20-usc-2393",
+   "title": "Construction (Perkins Act section 213)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2393.md"
+  },
+  {
+   "id": "20-usc-2394",
+   "title": "Voluntary selection and participation (Perkins Act section 214)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2394.md"
+  },
+  {
+   "id": "20-usc-2395",
+   "title": "Limitation for certain students (Perkins Act section 215)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2395.md"
+  },
+  {
+   "id": "20-usc-2396",
+   "title": "Federal laws guaranteeing civil rights (Perkins Act section 216)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2396.md"
+  },
+  {
+   "id": "20-usc-2397",
+   "title": "Participation of private school personnel and children (Perkins Act section 217)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2397.md"
+  },
+  {
+   "id": "20-usc-2398",
+   "title": "Limitation on Federal regulations (Perkins Act section 218)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2398.md"
+  },
+  {
+   "id": "20-usc-2399",
+   "title": "Study on programs of study aligned to high-skill, high-wage occupations (Perkins Act section 219)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2399.md"
+  },
+  {
+   "id": "20-usc-2411",
+   "title": "Joint funding (Perkins Act section 221)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2411.md"
+  },
+  {
+   "id": "20-usc-2412",
+   "title": "Prohibition on use of funds to induce out-of-State relocation of businesses (Perkins Act section 222)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2412.md"
+  },
+  {
+   "id": "20-usc-2413",
+   "title": "State administrative costs (Perkins Act section 223)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2413.md"
+  },
+  {
+   "id": "20-usc-2414",
+   "title": "Student assistance and other Federal programs (Perkins Act section 224)",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/20-usc-2414.md"
   },
   {
    "id": "23-cfr-645.301",
@@ -5527,6 +5800,176 @@
    "from": "20-usc-1232g",
    "type": "implemented_by",
    "to": "34-cfr-99"
+  },
+  {
+   "from": "20-usc-2301",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2302",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2303",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2306a",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2307",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2321",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2322",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2323",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2324",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2325",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2326",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2327",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2328",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2341",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2342",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2343",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2344",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2351",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2353",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2354",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2355",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2391",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2392",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2393",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2394",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2395",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2396",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2397",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2398",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2399",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2411",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2412",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2413",
+   "type": "related",
+   "to": "pl-115-224"
+  },
+  {
+   "from": "20-usc-2414",
+   "type": "related",
+   "to": "pl-115-224"
   },
   {
    "from": "23-cfr-645.301",
@@ -11642,6 +12085,176 @@
    "from": "nist-sp-800-63c-3",
    "type": "related",
    "to": "nist-sp-800-63c-4"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2301"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2302"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2303"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2306a"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2307"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2321"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2322"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2323"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2324"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2325"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2326"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2327"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2328"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2341"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2342"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2343"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2344"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2351"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2353"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2354"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2355"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2391"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2392"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2393"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2394"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2395"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2396"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2397"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2398"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2399"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2411"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2412"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2413"
+  },
+  {
+   "from": "pl-115-224",
+   "type": "related",
+   "to": "20-usc-2414"
   }
  ]
 }
