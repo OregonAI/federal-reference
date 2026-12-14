@@ -1,7 +1,7 @@
 {
  "corpus": "federal-reference",
- "n_nodes": 760,
- "n_edges": 1386,
+ "n_nodes": 764,
+ "n_edges": 1392,
  "n_edges_external": 0,
  "nodes": [
   {
@@ -1438,6 +1438,34 @@
    "doc_type": "federal_instrument",
    "status": "current",
    "path": "instruments/34-cfr-303.md"
+  },
+  {
+   "id": "34-cfr-76.104",
+   "title": "34 CFR 76.104 — A State shall include certain certifications in its State plan",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-76.104.md"
+  },
+  {
+   "id": "34-cfr-76.707",
+   "title": "34 CFR 76.707 — When obligations are made",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-76.707.md"
+  },
+  {
+   "id": "34-cfr-76.720",
+   "title": "34 CFR 76.720 — State reporting requirements",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-76.720.md"
+  },
+  {
+   "id": "34-cfr-76",
+   "title": "State-Administered Formula Grant Programs",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-76.md"
   },
   {
    "id": "34-cfr-99.1",
@@ -7050,6 +7078,36 @@
    "from": "34-cfr-303",
    "type": "related",
    "to": "34-cfr-303.401"
+  },
+  {
+   "from": "34-cfr-76.104",
+   "type": "related",
+   "to": "34-cfr-76"
+  },
+  {
+   "from": "34-cfr-76.707",
+   "type": "related",
+   "to": "34-cfr-76"
+  },
+  {
+   "from": "34-cfr-76.720",
+   "type": "related",
+   "to": "34-cfr-76"
+  },
+  {
+   "from": "34-cfr-76",
+   "type": "related",
+   "to": "34-cfr-76.104"
+  },
+  {
+   "from": "34-cfr-76",
+   "type": "related",
+   "to": "34-cfr-76.707"
+  },
+  {
+   "from": "34-cfr-76",
+   "type": "related",
+   "to": "34-cfr-76.720"
   },
   {
    "from": "34-cfr-99.1",
