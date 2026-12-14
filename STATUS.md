@@ -6,17 +6,17 @@ Generated 2026-12-13. Non-authoritative; see DISCLAIMER.md.
 
 | doc_type | count |
 |---|---|
-| federal_instrument | 760 |
+| federal_instrument | 764 |
 
-**Total: 760**
+**Total: 764**
 
 ## Source manifest
 
-113 declared source(s) across 1 group(s) in `source-manifest.yml`.
+114 declared source(s) across 1 group(s) in `source-manifest.yml`.
 
 ## Freshness (reverify every 90 days)
 
-760 of 760 document(s) overdue for re-verification.
+764 of 764 document(s) overdue for re-verification.
 
 | id | doc_type | last_verified |
 |---|---|---|
@@ -70,5 +70,5 @@ Generated 2026-12-13. Non-authoritative; see DISCLAIMER.md.
 | 2-cfr-200.521 | federal_instrument | never |
 | 2-cfr-200.53 | federal_instrument | never |
 | 2-cfr-200.62 | federal_instrument | never |
-| … | *710 more* | |
+| … | *714 more* | |
 

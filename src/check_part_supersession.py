@@ -249,6 +249,12 @@ def main() -> int:
           "unmeasured '28' the original hand-written note carried",
           "30" in real_default_note and "7" in real_default_note, real_default_note)
 
+    cte_note = ii._default_curator_note("34-cfr-76")
+    check("_default_curator_note() for 34 CFR 76 (cited only by the state CTE corpus) names "
+          "that corpus and never credits Oregon material with its count",
+          "Oregon material" not in cte_note and "from states-cte" not in cte_note
+          and "career and technical education" in cte_note and "25" in cte_note, cte_note)
+
     # --- THE REAL CASE: 45 CFR 75, from the actual committed snapshot, fully offline -------
     real_snap = ii.SNAPSHOTS / "45-cfr-75.xml"
     real_doc_path = ii.OUT_DIR / "45-cfr-75.md"

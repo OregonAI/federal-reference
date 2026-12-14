@@ -890,7 +890,11 @@ def cited_section_ids(part_id: str) -> list[str]:
 # that conflation happens"). `audits` is oregon-audits' body-text citations -- the same word
 # the ORIGINAL hand-written 45 CFR 75 note used ("Oregon's single audits cite Part 75").
 # `erf` is executive-regulatory-frameworks' -- Oregon's own rules, not a second audits count.
-_SIGNAL_LABELS = {"audits": "Oregon's single audits", "erf": "Oregon rules"}
+_SIGNAL_LABELS = {"audits": "Oregon's single audits", "erf": "Oregon rules",
+                  "states-cte": "the state career and technical education corpus"}
+# Tags that name a sibling corpus, not Oregon material (same set as
+# split_cfr_sections.SIBLING_CORPUS_TAGS); a note built only from these must not say "Oregon".
+_SIBLING_SIGNALS = {"states-cte"}
 
 
 def citation_signal_counts(part_id: str) -> dict[str, int]:
@@ -944,7 +948,8 @@ def _default_curator_note(rid: str) -> str:
     breakdown = ", ".join(
         f"{n} from {_SIGNAL_LABELS.get(sig, sig)}"
         for sig, n in sorted(counts.items(), key=lambda kv: -kv[1]))
-    return (f"It is held because Oregon material cites sections within it {total} "
+    who = "material in a sibling corpus" if set(counts) <= _SIBLING_SIGNALS else "Oregon material"
+    return (f"It is held because {who} cites sections within it {total} "
             f"time{'s' if total != 1 else ''} across the {n_secs} section"
             f"{'s' if n_secs != 1 else ''} held here — {breakdown}.")
 

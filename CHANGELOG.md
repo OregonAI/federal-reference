@@ -15,6 +15,21 @@ Repo-curation dates only — official effective dates live in frontmatter.
   fails. Proven by `src/check_source_urls_deadline.py`, added to ci.yml. Concurrency unchanged.
 
 ### Added
+- 2026-12-13 -- **#137: 34 CFR part 76 (State-Administered Formula Grant Programs) held whole, with three sections
+  split out: 76.104, 76.707 and 76.720.** Re-measured from eCFR 2026-12-10 (`part=76`): 116 section elements, 4 of them
+  reserved, 18,559 words in the part document's `## Full text`. The three section documents are cut from the held
+  part and checked against the source's own character stream (797, 1,086 and 2,092 alphanumeric characters, identical).
+  The signal is not an Oregon citation count: Oregon's rules cite the part once, at part level, and no Oregon rule or
+  audit cites a section of it. The split list comes from the state CTE corpus (`states-career-technical-education`,
+  measured 2026-12-14: 76.104 cited 14 times, 76.707 8 times, 76.720 3 times, "Part 76" 8 times) and the owner's
+  decision of 2026-12-14 ("Mirror 34 CFR part 76"). `_meta/cited-sections/34-cfr-76.yml` says so in its header and tags
+  the counts `cited_in: ["states-cte"]`; it is written by hand, not by `scan_cited_sections.py`. As for 34 CFR 99
+  (32 sections, 24 documents) only cited sections get their own document, so 113 of the 116 sections are held in the
+  part document alone and searchable there. The section documents' "Cited by" line now names the state CTE corpus for
+  that tag instead of "Oregon material" (`cited_by_line()`, pinned in `src/check_section_split.py`). The part is
+  removed from `_meta/ingest-queue.yml`; its four totals were edited by hand, because regenerating from the sibling
+  checkouts at hand also moved 14 unrelated rows.
+
 - 2026-12-13 -- **#137: 20 U.S.C. chapter 44, the Carl D. Perkins Career and Technical Education Act of 2006 as it
   reads in the Code, held section by section (39 documents, release point 119-154), each carrying the Act's own
   section number.** Re-measured from the OLRC Title 20 USLM XML (3,356,450 bytes zipped, "current through Public Law
