@@ -351,6 +351,23 @@ def _removal_clause(consolidation: dict | None, target_doc: str | None) -> str:
     return "and no successor section is recorded here"
 
 
+# `cited_in` tags that name a sibling corpus rather than Oregon material. 34 CFR part 76 is held
+# because the state CTE corpus cites 76.104, 76.707 and 76.720 (federal-reference#137); Oregon's
+# rules and audits cite them 0 times, so "Cited by Oregon material" would be false there.
+SIBLING_CORPUS_TAGS = {"states-cte": "the state career and technical education corpus "
+                                      "(states-career-technical-education)"}
+
+
+def cited_by_line(cites: int, cited_in: list[str]) -> str:
+    """The At-a-glance line saying who cites a section, never crediting Oregon with a
+    sibling corpus's count."""
+    n = f"{cites} time{'s' if cites != 1 else ''}"
+    if any(t in SIBLING_CORPUS_TAGS for t in cited_in):
+        who = ", ".join(SIBLING_CORPUS_TAGS.get(t, t) for t in cited_in)
+        return f"Cited by {who}: {n}"
+    return f"Cited by Oregon material: {n} ({', '.join(cited_in)})"
+
+
 def build(ctx: PartCtx, sec: str, head: str, body: str, meta: dict, sha: str,
           amended_on: str | None, superseded_by: str | None,
           hist: HistCtx | None = None, consolidation: dict | None = None,
@@ -420,8 +437,7 @@ def build(ctx: PartCtx, sec: str, head: str, body: str, meta: dict, sha: str,
              f"- Part: {ctx.title} CFR {ctx.part} — {ctx.part_title}\n"
              f"- Text as of: {fm['as_of']}"
              + (f" (section last amended {amended_on})" if amended_on else "")
-             + f"\n- Cited by Oregon material: {cites} time{'s' if cites != 1 else ''} "
-               f"({', '.join(meta['cited_in'])})\n"
+             + f"\n- {cited_by_line(cites, meta['cited_in'])}\n"
              f"- Reproduction basis: {fm['reproduction_basis']}\n"]
 
     if live:

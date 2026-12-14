@@ -168,6 +168,21 @@ def main() -> int:
           "Uniform Guidance" not in live_doc and "2 CFR 200" not in live_doc,
           "first part's text leaked into the second part's document")
 
+    # --- a section held for a sibling corpus's citations is not "cited by Oregon material" ---
+    # 34 CFR 76.104 is held because the state CTE corpus cites it (federal-reference#137), and
+    # Oregon's own rules and audits cite it 0 times. The At-a-glance line must say whose count
+    # it is, not claim an Oregon citation.
+    cte_doc = splitter.build(ctx37, "37.72", secs["37.72"][0], secs["37.72"][1],
+                              {"citations": 14, "cited_in": ["states-cte"]},
+                              sha="deadbeef", amended_on=None, superseded_by=None)
+    check("a section cited only by the state CTE corpus does not claim Oregon material cites it",
+          "Cited by Oregon material" not in cte_doc, "claimed an Oregon citation")
+    check("it names the state CTE corpus and its count of 14 instead",
+          "Cited by the state career and technical education corpus (states-career-technical-"
+          "education): 14 times" in cte_doc, "state CTE line not found")
+    check("an Oregon-sourced section keeps its 'Cited by Oregon material' line",
+          "Cited by Oregon material: 5 times (audits)" in live_doc, "Oregon line changed")
+
     # --- removed-section prose: consolidation record present, WITH scope -------------------
     saved = dict(CONSOLIDATIONS)
     try:
