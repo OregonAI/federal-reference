@@ -103,6 +103,9 @@ as authority (ADR-0006). Held as *current text* like a CFR section, with one add
 `currency` field carrying OLRC's own stamp, "current through Pub. L. N". The version is
 deliberately NOT in the id — see ADR-0006 for why this is an exception to *version is
 identity* rather than a violation of it.
+A section of an Act that plans cite by the Act's own numbering also carries `act` (the Act's
+name) and `act_section` (its number in the Act, read from the Code's own source credit);
+both are absent when the Code credits the section to a different act.
 _Avoid_: Statute, U.S.C. entry, public law — the first two are vague about codified versus
 enacted, and a **public law** is a different document this corpus also holds. The codified
 section and the enacted text diverge as later acts amend the code, and neither is ever

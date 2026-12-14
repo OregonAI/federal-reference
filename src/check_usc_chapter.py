@@ -11,7 +11,7 @@ committed corpus.
 WHAT IT GUARDS (federal-reference#137).
 
 1. THE SNAPSHOT IS ONE SECTION, NOT THE TITLE. OLRC serves USLM only per title (22 MB for
-   Title 20). One snapshot per held section would commit that file 41 times. `trim_usc_title`
+   Title 20). One snapshot per held section would commit that file 39 times. `trim_usc_title`
    cuts the one `<section>` element out of the release-point XML BYTE FOR BYTE, with the
    title's `<meta>` (which carries the release-point stamp `currency` is built from), so the
    committed snapshot is exactly the source's own bytes for that section and
@@ -131,6 +131,7 @@ def main() -> int:
         return 1
 
     printed = [str(s["section"]) for s in reg["printed"]]
+    reg_act = {str(s["section"]).lower(): s.get("act_section") for s in reg["printed"]}
     omitted = [str(n) for n in reg.get("not_printed") or []]
     check("the registry lists the Code's sections (non-vacuous)", len(printed) >= 39,
           f"{len(printed)}")
@@ -173,6 +174,18 @@ def main() -> int:
         check(f"{did}: snapshot is the one section, not the title",
               len(list(root.iter(f"{USLM_NS}section"))) == 1
               and snap.stat().st_size < 2_000_000, f"{snap.stat().st_size} bytes")
+        title = str(fm.get("title") or "")
+        if derived:
+            check(f"{did}: title names the Act's section {derived}",
+                  f"section {derived})" in title, title)
+        else:
+            check(f"{did}: title names no Act section (the Code credits it to another act)",
+                  "Perkins Act section" not in title, title)
+        check(f"{did}: `act` is present exactly when the Code gives an Act section",
+              bool(fm.get("act")) == bool(derived), f"act={fm.get('act')!r} derived={derived!r}")
+        reg_as = reg_act.get(sec.lower())
+        check(f"{did}: registry act_section {reg_as!r} equals what its snapshot says "
+              f"({derived!r})", (str(reg_as) if reg_as else None) == derived)
         cites = usc_cites_public_law(el, "115-224")
         rel = set((fm.get("relationships") or {}).get("related") or [])
         check(f"{did}: related lists {PUBLIC_LAW} exactly when the Code cites Pub. L. 115-224",

@@ -2357,8 +2357,9 @@ sources:
   # that one section's own bytes cut from the title (`snapshot: section`, ingest_instruments.
   # trim_usc_title), so the 22 MB title is not committed 39 times. `act_law` is the base act
   # whose own section numbers the Code credits (Pub. L. 88-210); the Act's section number is
-  # read from each section's credit, never typed here. The entries are written to be verified
-  # by `src/check_usc_chapter.py`, which re-derives every number from the committed snapshot.
+  # read from each section's credit. The `title` suffix repeats it by hand (and the `why:` prose
+  # names it unchecked); `src/check_usc_chapter.py` fails if a title disagrees with the credit,
+  # and re-derives every number from the committed snapshot.
   - id: "20-usc-2301"
     url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
     format: "xml"

@@ -513,7 +513,7 @@ _USC_TITLE_CACHE: dict[str, bytes] = {}
 
 def usc_title_bytes(url: str) -> bytes:
     """The decompressed title XML for a release-point URL, fetched ONCE per run and kept under
-    `_meta/.cache/` (git-ignored) so a chapter of 41 sections costs one 3 MB download."""
+    `_meta/.cache/` (git-ignored) so a chapter of 39 sections costs one 3 MB download."""
     if url in _USC_TITLE_CACHE:
         return _USC_TITLE_CACHE[url]
     cache = ROOT / "_meta" / ".cache" / "usc" / (url.rsplit("/", 1)[-1] + ".xml")
@@ -1318,8 +1318,10 @@ def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
         # its own section numbers (20 U.S.C. 2342 is section 122 of the Perkins Act).
         # `act_section` is read from the Code's own credit (usc_act_section) and is simply
         # absent when the Code credits the section to a different act.
-        **({"act": src["act"]} if src.get("act") and src["instrument_kind"] == "usc_section"
-           else {}),
+        # `act` rides only with `act_section`: a section the Code credits to a different act
+        # (20 USC 2308, Pub. L. 101-392) is not "of" the named Act's numbering.
+        **({"act": src["act"]} if src.get("act") and src.get("act_section")
+           and src["instrument_kind"] == "usc_section" else {}),
         **({"act_section": src["act_section"]}
            if src.get("act_section") and src["instrument_kind"] == "usc_section" else {}),
         "reproduction_basis": " ".join(str(src["reproduction_basis"]).split()),
@@ -1492,7 +1494,17 @@ def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
             + ", ".join(gap)
             + " of this instrument, which are NOT held here. A citation to one of those is "
               "not answered by the text below, and must not be treated as if it were.\n")
-    if src["instrument_kind"] == "usc_section":
+    if src["instrument_kind"] == "usc_section" and src.get("act_law"):
+        # #137: a whole chapter held by name (ADR-0006, named-chapter exception), not
+        # because an Oregon rule cites each section.
+        parts.append(
+            "\n> **Partial hold, named chapter (ADR-0006).** This section is held because "
+            "its whole chapter of the U.S. Code was named for holding (federal-reference#137), "
+            "not because an Oregon rule cites this section. The corpus still holds only some "
+            "sections of the Code: `usc-section` in `src/citation_schemes.py` names the "
+            "current count and refuses any other U.S.C. citation by name rather than by "
+            "silence.\n")
+    elif src["instrument_kind"] == "usc_section":
         parts.append(
             "\n> **Partial hold (ADR-0006).** This corpus holds the U.S. Code sections "
             "Oregon cites, section by section, on demand — never a title, and never the "

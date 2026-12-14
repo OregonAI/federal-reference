@@ -64,7 +64,7 @@ def main() -> int:
     check("a long cfr_part with real stats is not flagged",
           reason is None, repr(reason))
 
-    # --- every OTHER kind keeps the original flat floor (no structural stats to trust)
+    # --- every kind other than cfr_part and usc_section keeps the original flat floor (no structural stats to trust)
     reason = extraction_is_broken("irs_publication", "x" * 500, {"chars": 500})
     check("a short irs_publication (no structural signal) is still flagged",
           reason is not None, "extraction_is_broken returned None instead of a reason")
@@ -73,12 +73,25 @@ def main() -> int:
     check("a long irs_publication clears the flat floor",
           reason is None, repr(reason))
 
+    # --- usc_section has its own, lower floor (#137): 20 U.S.C. 2305 is 85 words, but a
+    # heading with nothing under it is still caught
+    reason = extraction_is_broken("usc_section", "x" * 199, {"chars": 199})
+    check("a usc_section under 200 chars (a heading with no text) is flagged",
+          reason is not None, "extraction_is_broken returned None instead of a reason")
+    reason = extraction_is_broken("usc_section", "x" * 200, {"chars": 200})
+    check("a usc_section of exactly 200 chars is not flagged",
+          reason is None, repr(reason))
+    reason = extraction_is_broken("usc_section", "x" * 600, {"chars": 600})
+    check("a short but real usc_section (2305 is 85 words) clears the usc floor",
+          reason is None, repr(reason))
+
     print()
     if fails:
         print(f"FAILED: {len(fails)} assertion(s): {'; '.join(fails)}", file=sys.stderr)
         return 1
     print("extraction_is_broken() clears a genuinely short cfr_part, still catches a "
-          "structurally empty one, and leaves every other kind's flat floor unchanged.")
+          "structurally empty one, and leaves every other kind's flat floor unchanged, "
+          "and holds usc_section to its own 200-character floor.")
     return 0
 
 

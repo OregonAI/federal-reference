@@ -106,3 +106,23 @@ refusal, every coverage claim and every count in prose has to be written to surv
 
 **ADR-0004's central rule survives unchanged.** A U.S.C. section is still never mapped onto a
 public law. This ADR widens what may be *held*; it does not license aliasing what is not.
+
+## Amendment, 2026-12-13: a chapter may be held by name (#137)
+
+The Decision above holds only sections an Oregon rule cites. federal-reference#137 asked for
+all of 20 U.S.C. chapter 44 (the Perkins Act, 39 printed sections), because state career and
+technical education plans answer the Act as a whole and cite it by the Act's own section
+numbers. That is an exception to "never the Code speculatively", recorded here so it is a
+decision and not a drift.
+
+- The exception is per chapter and by name: a manifest entry carries `act_law` and
+  `signal: named`, and `_meta/usc-chapters/<chapter>.yml` lists every section the Code prints
+  and every number it does not, so "the chapter is whole" is checkable
+  (`src/check_usc_chapter.py`).
+- Documents held this way print "Partial hold, named chapter" in place of the cited-section
+  wording, so a reader is never told a section was held because Oregon cites it when it was not.
+- Nothing else changes: the corpus still holds some sections of the Code, never a title, and a
+  U.S.C. section is still never mapped onto a public law. The `related` edges between
+  pl-115-224 and its codified sections are graph edges, not citation aliases.
+- Whether this exception stands, or the chapter should be cut back to cited sections, is the
+  owner's decision.
