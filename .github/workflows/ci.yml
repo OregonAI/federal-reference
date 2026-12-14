@@ -234,6 +234,12 @@ jobs:
       # from #35.
       - name: instrument_kind must be one of the known values
         run: python3 src/check_instrument_kind.py
+      # #134 (corpus-toolkit#256): the image builds its own semantic index in a build stage.
+      # Reads the Dockerfile, corpus.yml and requirements.txt as text (no docker, no model);
+      # it pins the stage layout, that the final image takes only /embeddings, and that
+      # requirements.txt stays the one place the toolkit version is written.
+      - name: The image must build its embeddings index in a stage, from one toolkit pin
+        run: python3 src/check_image_embeddings.py
       # corpus-verify-provenance CANNOT catch extraction loss: source_sha256 hashes the
       # committed .txt, and that .txt is written by the extractor from the same string that
       # goes into the document, so the whole chain compares the extractor against itself.

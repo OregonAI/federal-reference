@@ -21,7 +21,7 @@ _meta/.cache/
 # which is the worst way for a corpus to be wrong. The Dockerfile header says the same thing;
 # it is repeated here because this is the file where someone would try to remove it.
 
-# Mounted at runtime from the host, not copied. The artifact is built out of band on a GPU
-# machine; a git-clone build cannot see it anyway (gitignored), and COPYing it would put
-# hundreds of MB of vectors into an image that reads them from a bind mount.
+# A local index build, never copied: the image builds its own from the content it holds
+# (the Dockerfile's `embeddings` stage, written to /embeddings), and a stale local one inside
+# the context must not be mistaken for it.
 _meta/embeddings/

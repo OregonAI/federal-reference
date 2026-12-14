@@ -65,17 +65,25 @@ content_roots:
     # NOT here, even though it is federal.
 
 plugins:
-  # Vector search over the prebuilt embeddings artifact. The implementation is shared --
-  # corpus_toolkit.semantic.search -- rather than a per-repo copy, because eight copies of a
-  # loader do not stay identical and the details that drift are the expensive ones (the
-  # convert-once matmul, the dim probe that fails a mismatched model closed).
+  # Semantic (vector) search. The implementation is shared -- corpus_toolkit.semantic.search --
+  # rather than a per-repo copy, because eight copies of a loader do not stay identical and the
+  # details that drift are the expensive ones (the convert-once matmul, the dim probe that
+  # fails a mismatched model closed).
   #
-  # `_meta/embeddings/` is gitignored and mounted at runtime: it is derived from the
-  # documents beside it, it needs a GPU to build, and it is far too large to commit. If the
-  # mount is missing the server does NOT fail -- available() returns False and search_corpus
-  # serves keyword-only, silently. That is the documented sharp edge, so the compose
-  # healthcheck asserts availability rather than trusting a green container.
+  # THE INDEX IS BUILT IN THE IMAGE BUILD (federal-reference#134, corpus-toolkit#256): the
+  # Dockerfile's `embeddings` stage fetches the model named below at the commit named below,
+  # checks it against _meta/semantic-model.manifest.json, and builds the index from the very
+  # documents the image holds. Nothing is built by hand, uploaded or mounted, and
+  # `_meta/embeddings/` is only where a local build lands (gitignored). Queries are encoded by
+  # the shared static-model encoder (CORPUS_SEMANTIC_ENCODER_URL at run time), so the serving
+  # image holds the index and no model. If the index cannot be loaded the server does NOT fail --
+  # available() returns False and search_corpus serves keyword-only; check corpus_overview().
+  # To change the model: change all three semantic_* keys below and regenerate the manifest
+  # (docs/semantic.md in corpus-toolkit, "Building the index in the image build").
   semantic_search_module: "corpus_toolkit.semantic.search"
+  semantic_backend: "model2vec"
+  semantic_model: "minishlab/potion-retrieval-32M"
+  semantic_model_revision: "6fc8051fab2a1e0ee76689cf08c853792ac285e7"
   citation_module: "src.citation_schemes"
   extra_schema_checks: []
   # The 29 cited sections of 2 CFR 200 share the part's snapshot via `snapshot_id` instead of
