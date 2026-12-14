@@ -421,12 +421,105 @@ def usc_amended_on(section_el) -> str:
     dated amendment: an undated `amended_on` is not a fact this corpus can state.
     """
     credit = section_el.find(f"{USLM_NS}sourceCredit")
+    if credit is None and section_el.get("status") == "repealed":
+        # A repealed entry prints no sourceCredit: its HEADING is the record ("Repealed. Pub. L.
+        # 115-224, title I, § 117, <date>July 31, 2018</date>"), and that dated reference is
+        # the repeal. The date is read from the heading's own structured <date>, never from
+        # the prose (#137).
+        heading = section_el.find(f"{USLM_NS}heading")
+        dates = ([d.get("date") for d in heading.iter(f"{USLM_NS}date") if d.get("date")]
+                 if heading is not None else [])
+        if not dates:
+            raise ValueError("repealed section's heading carries no dated reference")
+        return max(dates)
     if credit is None:
         raise ValueError("section has no <sourceCredit>; cannot state amended_on")
     dates = [d.get("date") for d in credit.iter(f"{USLM_NS}date") if d.get("date")]
     if not dates:
         raise ValueError("<sourceCredit> carries no dated amendment; cannot state amended_on")
     return max(dates)
+
+
+_ACT_REF = re.compile(r"^/us/pl/(\d+)/(\d+)(?:/t[A-Za-z]+)?/s(\d+[a-z]?)(?:/|$)")
+
+
+def usc_act_section(section_el, act_law: str) -> str | None:
+    """The ACT's own section number for a codified section, read from the Code's own credit.
+
+    Plans cite "section 122 of Perkins" and the Code files that as 20 U.S.C. 2342. Every
+    sourceCredit opens with a STRUCTURED reference to the base act's own numbering --
+    `<ref href="/us/pl/88/210/tI/s122">` -- so the number is read from that attribute, the
+    first reference to `act_law` ("88-210": the Vocational Education Act of 1963, which the
+    Perkins Act's sections are numbered in) in the credit. A repealed entry has no credit; the
+    Code's removal note ("Section, Pub. L. 88-210, title I, § 118, as added ...") names it the
+    same way, so the first such reference in the notes is used. None when the Code credits the
+    section to a different act (20 U.S.C. 2308 is Pub. L. 101-392, § 4): no number is guessed.
+    """
+    law = tuple(act_law.split("-", 1))
+    sources = [section_el.find(f"{USLM_NS}sourceCredit")]
+    if section_el.get("status") == "repealed":
+        sources.append(section_el.find(f"{USLM_NS}notes"))
+    for src in sources:
+        first = next((r for r in src.iter(f"{USLM_NS}ref")), None) if src is not None else None
+        if first is None:
+            continue
+        # the FIRST reference decides: a credit that opens with another act is that act's
+        m = _ACT_REF.match(first.get("href") or "")
+        return m.group(3) if m and (m.group(1), m.group(2)) == law else None
+    return None
+
+
+def usc_cites_public_law(section_el, law: str) -> bool:
+    """True when the section's own credit, heading or notes cite Pub. L. `law` ("115-224") --
+    through a structured `<ref href="/us/pl/115/224...">`, not a text match."""
+    congress, number = law.split("-", 1)
+    prefix = f"/us/pl/{congress}/{number}"
+    return any((r.get("href") or "") == prefix or (r.get("href") or "").startswith(prefix + "/")
+               for r in section_el.iter(f"{USLM_NS}ref"))
+
+
+def trim_usc_title(raw: bytes, title: str, sec: str) -> bytes:
+    """One section of a USLM title, cut out BYTE FOR BYTE, with the title's own header.
+
+    OLRC serves USLM only per title (Title 20: 22 MB), so a snapshot per held section would
+    commit the whole title once per section -- ADR-0006's own "Consequences" names the cost.
+    The snapshot of a chapter's section is therefore the source's own bytes for that one
+    `<section>` element, inside the title's own root tag and `<meta>` (which carries the
+    `docPublicationName` release-point stamp `currency` is built from). Nothing inside the
+    section is re-serialized or altered, and `extract_usc()` reads the result unchanged.
+    Raises when the section is absent or the title's layout is not the one assumed, rather
+    than writing a snapshot that does not hold the section.
+    """
+    text = raw.decode("utf-8")
+    ident = f'identifier="/us/usc/t{title}/s{sec}"'
+    m = re.search(rf"<section\b[^>]*{re.escape(ident)}[^>]*>", text)
+    if not m:
+        raise ValueError(f"no <section> for {title} USC {sec} in the raw USLM")
+    end = text.find("</section>", m.end())
+    if end < 0 or "<section" in text[m.end():end]:
+        raise ValueError(f"{title} USC {sec}: section is nested or unterminated; cannot cut it")
+    root_open = re.search(r"<uscDoc\b[^>]*>", text)
+    meta = re.search(r"<meta>.*?</meta>", text, re.S)
+    if not root_open or not meta:
+        raise ValueError("title has no <uscDoc> root or <meta> header")
+    return (text[:root_open.start()].split("<?xml-stylesheet")[0]
+            + root_open.group(0) + "\n" + meta.group(0) + "\n<main>\n"
+            + text[m.start():end + len("</section>")] + "\n</main>\n</uscDoc>\n"
+            ).encode("utf-8")
+
+
+_USC_TITLE_CACHE: dict[str, bytes] = {}
+
+
+def usc_title_bytes(url: str) -> bytes:
+    """The decompressed title XML for a release-point URL, fetched ONCE per run and kept under
+    `_meta/.cache/` (git-ignored) so a chapter of 41 sections costs one 3 MB download."""
+    if url in _USC_TITLE_CACHE:
+        return _USC_TITLE_CACHE[url]
+    cache = ROOT / "_meta" / ".cache" / "usc" / (url.rsplit("/", 1)[-1] + ".xml")
+    raw = fetch(url, cache, False)
+    _USC_TITLE_CACHE[url] = raw
+    return raw
 
 
 # Structural elements that carry their OWN `<num>`/`<heading>` and therefore need to
@@ -1221,6 +1314,14 @@ def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
         # as a field instead. Present ONLY on usc_section; every other kind leaves it unset
         # rather than publishing a `currency: null` that means nothing for a CFR part.
         **({"currency": src["currency"]} if src["instrument_kind"] == "usc_section" else {}),
+        # #137: the ACT's own numbering, for a codified section of an Act that plans cite by
+        # its own section numbers (20 U.S.C. 2342 is section 122 of the Perkins Act).
+        # `act_section` is read from the Code's own credit (usc_act_section) and is simply
+        # absent when the Code credits the section to a different act.
+        **({"act": src["act"]} if src.get("act") and src["instrument_kind"] == "usc_section"
+           else {}),
+        **({"act_section": src["act_section"]}
+           if src.get("act_section") and src["instrument_kind"] == "usc_section" else {}),
         "reproduction_basis": " ".join(str(src["reproduction_basis"]).split()),
         "superseded_by": superseded_by,
         # Carried into the DOCUMENT, not left in the manifest. src/citation_schemes.py names
@@ -1296,6 +1397,8 @@ def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
                 if superseded and fm.get("amended_on") and src["instrument_kind"] == "cfr_part" else
                 f" (upstream last amended {fm['amended_on']})" if fm.get("amended_on") else "")
              + (f"\n- {fm['currency']} (OLRC)" if fm.get("currency") else "")
+             + (f"\n- Act: section {fm['act_section']} of the {fm['act']}"
+                if fm.get("act_section") and fm.get("act") else "")
              + f"\n- Extent: {stat_line}\n"
              f"- Reproduction basis: {fm['reproduction_basis']}\n"]
     if superseded and src["instrument_kind"] == "cfr_part":
@@ -1348,6 +1451,14 @@ def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
             # manifest from the rule's own words and NIST's csrc pages (second review of #42).
             parts.append("\n> **Which printing the rules incorporate.** "
                          f"{' '.join(str(src['incorporated_printings']).split())}\n")
+    elif superseded and src["instrument_kind"] == "usc_section":
+        parts.append(
+            "\n_NON-AUTHORITATIVE copy. This is a federal requirement and carries penalties "
+            "state policy does not — read it at the source URL before relying on it._\n\n"
+            f"> **This section was repealed.** The U.S. Code still prints the entry below, "
+            f"dated {fm['amended_on']}, with its removal notes; there is no operative text. "
+            "The notes name what the section was and the acts that replaced it. Do not read "
+            "the entry as current law.\n")
     elif superseded:
         parts.append(
             "\n_NON-AUTHORITATIVE copy. This is a federal requirement and carries penalties "
@@ -1520,6 +1631,13 @@ def extraction_is_broken(kind: str, text: str, stats: dict) -> str | None:
         if stats.get("body_chars", 0) == 0:
             return f"{n_structural} sections/appendices found but 0 chars of body text — broken"
         return None
+    if kind == "usc_section":
+        # extract_usc() RAISES when the section is absent, so a short result is a short
+        # section, not a broken fetch: 20 U.S.C. 2305 (Limitation) is 85 words (#137). The
+        # floor only catches a heading with nothing under it.
+        if len(text) < 200:
+            return f"only {len(text)} chars extracted — a heading with no section text"
+        return None
     if len(text) < 2000:
         return f"only {len(text)} chars extracted — scanned or broken"
     return None
@@ -1610,7 +1728,17 @@ def main() -> int:
             resolve_issuing_body(src)
             snap = SNAPSHOTS / f"{rid}.{fmt}"
             fresh = not snap.is_file() or args.refetch
-            raw = fetch(src["url"], snap, args.refetch)
+            if src["instrument_kind"] == "usc_section" and src.get("snapshot") == "section":
+                # #137: a chapter's worth of sections must not commit the 22 MB title once per
+                # section. The snapshot is this one section's own bytes (trim_usc_title).
+                if fresh:
+                    usc_t, usc_s = rid.split("-usc-", 1)
+                    raw = trim_usc_title(usc_title_bytes(src["url"]), usc_t, usc_s)
+                    snap.write_bytes(raw)
+                else:
+                    raw = snap.read_bytes()
+            else:
+                raw = fetch(src["url"], snap, args.refetch)
 
             # DISPATCHED ON instrument_kind, NEVER ON `fmt`. USLM is `format: xml`, same as
             # eCFR — the first source to be BOTH is exactly what makes this load-bearing: a
@@ -1647,6 +1775,12 @@ def main() -> int:
                 src = {**src,
                        "amended_on": src.get("amended_on") or usc_amended_on(section_el),
                        "currency": usc_currency(usc_root)}
+                if src.get("act_law"):
+                    # #137: the Act's own section number, read from the Code's own credit.
+                    src["act_section"] = usc_act_section(section_el, src["act_law"])
+                if section_el.get("status") == "repealed":
+                    # The Code prints a repealed entry; it is held as printed and marked so.
+                    part_status = "superseded"
             elif src["instrument_kind"] == "agency_guidance":
                 # THE ONE KIND THAT SPANS FORMATS, so it is the one place format has to be
                 # consulted -- and that is not a violation of the rule above, it is the
@@ -1761,7 +1895,8 @@ def main() -> int:
                 disclosed = ("  — amended_on ECHOED, NOT VERIFIED (superseded part; eCFR has "
                               "no live record for a part that no longer exists at all, see "
                               "committed_amended_on()'s docstring in split_cfr_sections.py, "
-                              "#73)" if part_status == "superseded" else "")
+                              "#73)" if part_status == "superseded"
+                              and src["instrument_kind"] == "cfr_part" else "")
                 print(f"  {rid:22} ok — matches committed document{disclosed}")
                 continue
             doc_path.write_text(built, encoding="utf-8")
