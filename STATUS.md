@@ -1,22 +1,22 @@
 # STATUS — Federal Reference — instruments Oregon must comply with
 
-Generated 2026-12-11. Non-authoritative; see DISCLAIMER.md.
+Generated 2026-12-13. Non-authoritative; see DISCLAIMER.md.
 
 ## Documents by type
 
 | doc_type | count |
 |---|---|
-| federal_instrument | 721 |
+| federal_instrument | 760 |
 
-**Total: 721**
+**Total: 760**
 
 ## Source manifest
 
-74 declared source(s) across 1 group(s) in `source-manifest.yml`.
+113 declared source(s) across 1 group(s) in `source-manifest.yml`.
 
 ## Freshness (reverify every 90 days)
 
-721 of 721 document(s) overdue for re-verification.
+760 of 760 document(s) overdue for re-verification.
 
 | id | doc_type | last_verified |
 |---|---|---|
@@ -70,5 +70,5 @@ Generated 2026-12-11. Non-authoritative; see DISCLAIMER.md.
 | 2-cfr-200.521 | federal_instrument | never |
 | 2-cfr-200.53 | federal_instrument | never |
 | 2-cfr-200.62 | federal_instrument | never |
-| … | *671 more* | |
+| … | *710 more* | |
 
