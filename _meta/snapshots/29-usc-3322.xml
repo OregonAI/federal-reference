@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uscDoc xsi:schemaLocation="http://xml.house.gov/schemas/uslm/1.0 USLM-1.0.15.xsd" xml:lang="en" identifier="/us/usc/t29" xmlns="http://xml.house.gov/schemas/uslm/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/">
+<meta>
+  <dc:title>Title 29</dc:title>
+  <dc:type>USCTitle</dc:type>
+  <docNumber>29</docNumber>
+  <docPublicationName>Online@119-154</docPublicationName>
+  <property role="is-positive-law">no</property>
+  <dc:publisher>OLRC</dc:publisher>
+  <dcterms:created>2026-10-23T11:36:47</dcterms:created>
+  <dc:creator>USCConverter 1.7.2</dc:creator>
+</meta>
+<main>
+<section style="-uslm-lc:I80" id="id932957e8-cef7-11f1-84ab-de842b071767" identifier="/us/usc/t29/s3322"><num value="3322">§ 3322.</num><heading> Local application</heading>
+<chapeau style="-uslm-lc:I11" class="indent0">Each eligible provider desiring a grant or contract from an eligible agency shall submit an application to the eligible agency containing such information and assurances as the eligible agency may require, including—</chapeau><paragraph style="-uslm-lc:I12" class="indent1" id="id932957e9-cef7-11f1-84ab-de842b071767" identifier="/us/usc/t29/s3322/1"><num value="1">(1)</num><content> a description of how funds awarded under this subchapter will be spent consistent with the requirements of this subchapter;</content>
+</paragraph>
+<paragraph style="-uslm-lc:I12" class="indent1" id="id932957ea-cef7-11f1-84ab-de842b071767" identifier="/us/usc/t29/s3322/2"><num value="2">(2)</num><content> a description of any cooperative arrangements the eligible provider has with other agencies, institutions, or organizations for the delivery of adult education and literacy activities;</content>
+</paragraph>
+<paragraph style="-uslm-lc:I12" class="indent1" id="id932957eb-cef7-11f1-84ab-de842b071767" identifier="/us/usc/t29/s3322/3"><num value="3">(3)</num><content> a description of how the eligible provider will provide services in alignment with the local plan under <ref href="/us/usc/t29/s3123">section 3123 of this title</ref>, including how such provider will promote concurrent enrollment in programs and activities under subchapter I, as appropriate;</content>
+</paragraph>
+<paragraph style="-uslm-lc:I12" class="indent1" id="id932957ec-cef7-11f1-84ab-de842b071767" identifier="/us/usc/t29/s3322/4"><num value="4">(4)</num><content> a description of how the eligible provider will meet the State adjusted levels of performance described in <ref href="/us/usc/t29/s3141/b/3">section 3141(b)(3) of this title</ref>, including how such provider will collect data to report on such performance indicators;</content>
+</paragraph>
+<paragraph style="-uslm-lc:I12" class="indent1" id="id932957ed-cef7-11f1-84ab-de842b071767" identifier="/us/usc/t29/s3322/5"><num value="5">(5)</num><content> a description of how the eligible provider will fulfill one-stop partner responsibilities as described in <ref href="/us/usc/t29/s3151/b/1/A">section 3151(b)(1)(A) of this title</ref>, as appropriate;</content>
+</paragraph>
+<paragraph style="-uslm-lc:I12" class="indent1" id="id932957ee-cef7-11f1-84ab-de842b071767" identifier="/us/usc/t29/s3322/6"><num value="6">(6)</num><content> a description of how the eligible provider will provide services in a manner that meets the needs of eligible individuals; and</content>
+</paragraph>
+<paragraph style="-uslm-lc:I12" class="indent1" id="id932957ef-cef7-11f1-84ab-de842b071767" identifier="/us/usc/t29/s3322/7"><num value="7">(7)</num><content> information that addresses the considerations described under <ref href="/us/usc/t29/s3321/e">section 3321(e) of this title</ref>, as applicable.</content>
+</paragraph>
+<sourceCredit id="id932957f0-cef7-11f1-84ab-de842b071767">(<ref href="/us/pl/113/128/tII/s232">Pub. L. 113–128, title II, § 232</ref>, <date date="2014-07-22">July 22, 2014</date>, <ref href="/us/stat/128/1620">128 Stat. 1620</ref>.)</sourceCredit>
+<notes type="uscNote" id="id932957f1-cef7-11f1-84ab-de842b071767">
+<note style="-uslm-lc:I74" role="crossHeading" topic="statutoryNotes" id="id932957f2-cef7-11f1-84ab-de842b071767"><heading class="centered"><b>Statutory Notes and Related Subsidiaries</b></heading></note>
+<note style="-uslm-lc:I74" topic="effectiveDate" id="id932957f3-cef7-11f1-84ab-de842b071767"><heading class="centered smallCaps">Effective Date</heading><p style="-uslm-lc:I21" class="indent0">Section effective on the first day of the first full program year after <date date="2014-07-22">July 22, 2014</date> (<date date="2015-07-01">July 1, 2015</date>), see <ref href="/us/pl/113/128/s506">section 506 of Pub. L. 113–128</ref>, set out as a note under <ref href="/us/usc/t29/s3101">section 3101 of this title</ref>.</p>
+</note>
+</notes>
+</section>
+</main>
+</uscDoc>

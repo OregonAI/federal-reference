@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uscDoc xsi:schemaLocation="http://xml.house.gov/schemas/uslm/1.0 USLM-1.0.15.xsd" xml:lang="en" identifier="/us/usc/t29" xmlns="http://xml.house.gov/schemas/uslm/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/">
+<meta>
+  <dc:title>Title 29</dc:title>
+  <dc:type>USCTitle</dc:type>
+  <docNumber>29</docNumber>
+  <docPublicationName>Online@119-154</docPublicationName>
+  <property role="is-positive-law">no</property>
+  <dc:publisher>OLRC</dc:publisher>
+  <dcterms:created>2026-10-23T11:36:47</dcterms:created>
+  <dc:creator>USCConverter 1.7.2</dc:creator>
+</meta>
+<main>
+<section style="-uslm-lc:I80" id="id9329576e-cef7-11f1-84ab-de842b071767" identifier="/us/usc/t29/s3301"><num value="3301">§ 3301.</num><heading> State administration</heading>
+<chapeau style="-uslm-lc:I11" class="indent0">Each eligible agency shall be responsible for the State or outlying area administration of activities under this subchapter, including—</chapeau><paragraph style="-uslm-lc:I12" class="indent1" id="id9329576f-cef7-11f1-84ab-de842b071767" identifier="/us/usc/t29/s3301/1"><num value="1">(1)</num><content> the development, implementation, and monitoring of the relevant components of the unified State plan in <ref href="/us/usc/t29/s3112">section 3112 of this title</ref> or the combined State plan in <ref href="/us/usc/t29/s3113">section 3113 of this title</ref>;</content>
+</paragraph>
+<paragraph style="-uslm-lc:I12" class="indent1" id="id93295770-cef7-11f1-84ab-de842b071767" identifier="/us/usc/t29/s3301/2"><num value="2">(2)</num><content> consultation with other appropriate agencies, groups, and individuals that are involved in, or interested in, the development and implementation of activities assisted under this subchapter; and</content>
+</paragraph>
+<paragraph style="-uslm-lc:I12" class="indent1" id="id93295771-cef7-11f1-84ab-de842b071767" identifier="/us/usc/t29/s3301/3"><num value="3">(3)</num><content> coordination and nonduplication with other Federal and State education, training, corrections, public housing, and social service programs.</content>
+</paragraph>
+<sourceCredit id="id93295772-cef7-11f1-84ab-de842b071767">(<ref href="/us/pl/113/128/tII/s221">Pub. L. 113–128, title II, § 221</ref>, <date date="2014-07-22">July 22, 2014</date>, <ref href="/us/stat/128/1614">128 Stat. 1614</ref>.)</sourceCredit>
+<notes type="uscNote" id="id93295773-cef7-11f1-84ab-de842b071767">
+<note style="-uslm-lc:I74" role="crossHeading" topic="statutoryNotes" id="id93295774-cef7-11f1-84ab-de842b071767"><heading class="centered"><b>Statutory Notes and Related Subsidiaries</b></heading></note>
+<note style="-uslm-lc:I74" topic="effectiveDate" id="id93295775-cef7-11f1-84ab-de842b071767"><heading class="centered smallCaps">Effective Date</heading><p style="-uslm-lc:I21" class="indent0">Section effective on the first day of the first full program year after <date date="2014-07-22">July 22, 2014</date> (<date date="2015-07-01">July 1, 2015</date>), see <ref href="/us/pl/113/128/s506">section 506 of Pub. L. 113–128</ref>, set out as a note under <ref href="/us/usc/t29/s3101">section 3101 of this title</ref>.</p>
+</note>
+</notes>
+</section>
+</main>
+</uscDoc>
