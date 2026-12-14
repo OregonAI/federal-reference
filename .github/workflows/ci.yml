@@ -257,10 +257,14 @@ jobs:
       # #137: 20 U.S.C. chapter 44 (the Perkins Act) is held section by section from one-section
       # snapshots. Hermetic: synthetic USLM fixtures prove the trimmer and the Act-section
       # reader can go red, then every committed section is re-derived from its own snapshot.
-      - name: The held Perkins Act chapter must be whole, numbered by the Act, and linked to Pub. L. 115-224
+      # #140: the same for 29 U.S.C. chapter 32 subchapter II (the Adult Education and Family
+      # Literacy Act), a named subchapter: the check reads every _meta/usc-chapters/ registry.
+      - name: Every held chapter or subchapter of the U.S. Code must be whole, numbered by its Act, and linked to its public law
         run: python3 src/check_usc_chapter.py
       - name: main() itself must not re-flag a held Perkins Act section as drifted
         run: python3 src/ingest_instruments.py --check --only 20-usc-2342
+      - name: main() itself must not re-flag a held Adult Education and Family Literacy Act section as drifted
+        run: python3 src/ingest_instruments.py --check --only 29-usc-3321
       # #102: the extraction guard used to be a flat `len(text) < 2000` applied to every
       # instrument_kind, which rejected a genuinely short but fully-extracted cfr_part
       # (7 CFR 280, one section, 1,554 chars) as "scanned or broken". ingest_instruments.py

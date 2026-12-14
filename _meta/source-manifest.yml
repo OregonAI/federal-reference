@@ -262,6 +262,24 @@ sources:
       in ERF's catalog), no Oregon rule or audit cites any section of it.
     reproduction_basis: "17 U.S.C. § 105 — edition of the CFR published by the U.S. government"
 
+  - id: "34-cfr-463"
+    sha256: "29539e95fdaeaa8d24b9976877d08c7463b36eccc358d19965f49a8e0d395e4e"
+    url: "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-34.xml?part=463"
+    format: "xml"
+    instrument_kind: "cfr_part"
+    citation: "34 CFR 463"
+    title: "Adult Education and Family Literacy Act Programs"
+    issuing_body: "Department of Education"
+    signal: "named"
+    why: >
+      The Department of Education's regulations for the Adult Education and Family Literacy
+      Act (WIOA title II), which state adult education plans answer (federal-reference#140).
+      The signal is the adult education corpus (OregonAI/states-adult-education, its research
+      maps 34 CFR 463.20 to 463.26, 463.35 to 463.38 and 463.115 to its domain) and the owner's
+      decision of 2026-12-14, not an Oregon citation count and not a count from that corpus:
+      no citation count was measured for this part.
+    reproduction_basis: "17 U.S.C. § 105 — edition of the CFR published by the U.S. government"
+
   - id: "42-cfr-455"
     sha256: "224a9eb9a0fc1d6d3cc88c3a75ae2b73f19aa81117f7362d3cce835f04f3197e"
     url: "https://www.ecfr.gov/api/versioner/v1/full/2026-08-13/title-42.xml?part=455"
@@ -2962,5 +2980,325 @@ sources:
     why: >
       The Perkins Act as amended (Perkins V) is what state career and technical education plans
       answer; plans cite the Act's own section numbers (section 224) and 20 U.S.C. numbers. federal-reference#137.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+
+  # #140: 29 U.S.C. chapter 32, SUBCHAPTER II -- Adult Education and Literacy, the Adult Education
+  # and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act, Pub. L.
+  # 113-128) as it reads in the Code: every section the Code prints in the subchapter (19 sections
+  # on 19 of the 63 numbers from 3271 to 3333; `_meta/usc-chapters/29-usc-ch32-subch2.yml` lists
+  # what is printed and what is not). Only the subchapter is held, not the rest of the chapter.
+  # Release point 119-154 (OLRC: "current through Public Law 119-154"), the same as chapter 44.
+  # Snapshots are one section each (`snapshot: section`). `act_law` is the public law whose own
+  # section numbers the Code credits (Pub. L. 113-128: sections 202 to 243, the numbers plans
+  # cite); the number is read from each section's credit. `title` suffix "(AEFLA section N)":
+  # the Code's own short-title note for this subchapter is "Adult Education and Family Literacy
+  # Act" (section 201 of Pub. L. 113-128), and "AEFLA" is its abbreviation in 34 CFR part 463
+  # and in the plans that cite it; the full name is in `act`. The suffix repeats the credit by
+  # hand, so `src/check_usc_chapter.py` fails if a title disagrees with the credit.
+  # 29 U.S.C. 3293 is credited to Pub. L. 101-649 (title VIII, section 801), not to WIOA: no
+  # Act section number, no suffix, no `act`.
+  - id: "29-usc-3271"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3271"
+    title: "Purpose (AEFLA section 202)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 202) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3272"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3272"
+    title: "Definitions (AEFLA section 203)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 203) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3273"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3273"
+    title: "Home schools (AEFLA section 204)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 204) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3274"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3274"
+    title: "Rule of construction regarding postsecondary transition and concurrent enrollment activities (AEFLA section 205)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 205) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3275"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3275"
+    title: "Authorization of appropriations (AEFLA section 206)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 206) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3291"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3291"
+    title: "Reservation of funds; grants to eligible agencies; allotments (AEFLA section 211)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 211) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3292"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3292"
+    title: "Performance accountability system (AEFLA section 212)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 212) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3293"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3293"
+    title: "Educational assistance and training"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (no section number of this Act: the Code credits this section to another act) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3301"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3301"
+    title: "State administration (AEFLA section 221)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 221) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3302"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3302"
+    title: "State distribution of funds; matching requirement (AEFLA section 222)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 222) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3303"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3303"
+    title: "State leadership activities (AEFLA section 223)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 223) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3304"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3304"
+    title: "State plan (AEFLA section 224)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 224) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3305"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3305"
+    title: "Programs for corrections education and other institutionalized individuals (AEFLA section 225)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 225) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3321"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3321"
+    title: "Grants and contracts for eligible providers (AEFLA section 231)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 231) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3322"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3322"
+    title: "Local application (AEFLA section 232)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 232) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3323"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3323"
+    title: "Local administrative cost limits (AEFLA section 233)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 233) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3331"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3331"
+    title: "Administrative provisions (AEFLA section 241)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 241) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3332"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3332"
+    title: "National leadership activities (AEFLA section 242)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 242) and 29 U.S.C. numbers. federal-reference#140.
+    reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
+    sha256: ""
+  - id: "29-usc-3333"
+    url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    format: "xml"
+    instrument_kind: "usc_section"
+    citation: "29 USC 3333"
+    title: "Integrated English literacy and civics education (AEFLA section 243)"
+    snapshot: "section"
+    act: "Adult Education and Family Literacy Act (title II of the Workforce Innovation and Opportunity Act)"
+    act_law: "113-128"
+    named_subchapter: "29 U.S.C. chapter 32, subchapter II, Adult Education and Literacy"
+    signal: "named"
+    why: >
+      The Adult Education and Family Literacy Act (WIOA title II) is what state adult education
+      plans answer; plans cite the Act's own section numbers (section 243) and 29 U.S.C. numbers. federal-reference#140.
     reproduction_basis: "17 U.S.C. § 105 — the U.S. Code as published by the Office of the Law Revision Counsel"
     sha256: ""

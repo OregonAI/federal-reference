@@ -1,0 +1,68 @@
+# Extracted from the OLRC release point named below (federal-reference#140);
+# verified against the committed snapshots by src/check_usc_chapter.py.
+#
+# 29 U.S.C. chapter 32, SUBCHAPTER II -- ADULT EDUCATION AND LITERACY (the Adult Education and
+# Family Literacy Act, title II of the Workforce Innovation and Opportunity Act, Pub. L. 113-128).
+# Only this subchapter is held, not the rest of chapter 32 (subchapter I, 69 sections, and
+# subchapter III, 5, are not). `printed` is every <section> the Code prints in the subchapter, in
+# Code order, with the Act's own section number read from each section's credit (null where the
+# Code credits the section to another act: 29 U.S.C. 3293 is Pub. L. 101-649, title VIII, section
+# 801). `not_printed` is every number from the subchapter's first section to its last that the Code
+# does NOT print: no section of title 29 has those numbers in this release point.
+release_point: "119-154"
+release_point_url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+title: "29"
+scope: subchapter
+chapter: "32"
+subchapter: "II"
+act_law: "113-128"         # WIOA: the Act's section numbers (202 ... 243) are WIOA's own
+act_label: "AEFLA"         # the title suffix: "(AEFLA section 231)"
+public_law: "113-128"      # the public law held here (pl-113-128)
+minimum_printed: 19
+expect:                    # worked from the Code's own credits
+  "3272": "203"
+  "3321": "231"
+  "3333": "243"
+expect_none: ["3293"]      # credited to Pub. L. 101-649, not to WIOA
+span: [3271, 3333]
+printed:
+  - section: "3271"
+    act_section: "202"
+  - section: "3272"
+    act_section: "203"
+  - section: "3273"
+    act_section: "204"
+  - section: "3274"
+    act_section: "205"
+  - section: "3275"
+    act_section: "206"
+  - section: "3291"
+    act_section: "211"
+  - section: "3292"
+    act_section: "212"
+  - section: "3293"
+    act_section: null
+  - section: "3301"
+    act_section: "221"
+  - section: "3302"
+    act_section: "222"
+  - section: "3303"
+    act_section: "223"
+  - section: "3304"
+    act_section: "224"
+  - section: "3305"
+    act_section: "225"
+  - section: "3321"
+    act_section: "231"
+  - section: "3322"
+    act_section: "232"
+  - section: "3323"
+    act_section: "233"
+  - section: "3331"
+    act_section: "241"
+  - section: "3332"
+    act_section: "242"
+  - section: "3333"
+    act_section: "243"
+not_printed:
+  [3276, 3277, 3278, 3279, 3280, 3281, 3282, 3283, 3284, 3285, 3286, 3287, 3288, 3289, 3290, 3294, 3295, 3296, 3297, 3298, 3299, 3300, 3306, 3307, 3308, 3309, 3310, 3311, 3312, 3313, 3314, 3315, 3316, 3317, 3318, 3319, 3320, 3324, 3325, 3326, 3327, 3328, 3329, 3330]

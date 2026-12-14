@@ -15,6 +15,22 @@ Repo-curation dates only — official effective dates live in frontmatter.
   fails. Proven by `src/check_source_urls_deadline.py`, added to ci.yml. Concurrency unchanged.
 
 ### Added
+- 2026-12-14 -- **#140: 29 U.S.C. chapter 32, subchapter II, the Adult Education and Family Literacy Act (WIOA title II)
+  as it reads in the Code, held section by section (19 documents, release point 119-154), each carrying the Act's own
+  section number; 34 CFR part 463 held whole.** Re-measured from the OLRC Title 29 USLM XML (1,836,837 bytes zipped,
+  "current through Public Law 119-154"): the subchapter prints 19 sections on 19 of the 63 numbers from 29 U.S.C. 3271 to
+  3333; the other 44 numbers have no section in Title 29 and are listed in `_meta/usc-chapters/29-usc-ch32-subch2.yml`.
+  Only the subchapter is held (subchapter I, 69 sections, and subchapter III, 5, are not). `act_section` is read from
+  each section's credit (29 U.S.C. 3272 is section 203, 3321 is 231, 3333 is 243) and is absent for 29 U.S.C. 3293, which
+  the Code credits to Pub. L. 101-649, title VIII, section 801. Titles end "(AEFLA section N)": the Code's short-title
+  note names the subchapter the "Adult Education and Family Literacy Act" (its full name is in `act`), and 34 CFR 463.1
+  defines "AEFLA" for it. `pl-113-128` and the 18 sections whose credit, heading or notes cite it list each other as
+  `related`. `src/check_usc_chapter.py` now reads every registry in `_meta/usc-chapters/` (a scope of `chapter` or
+  `subchapter`; the span bounds what must be held), and the documents say "Partial hold, named subchapter". ADR-0006 has
+  a second dated amendment. 34 CFR part 463 (103 sections) is ingested from eCFR 2026-12-10; the sections the adult
+  education corpus's research names (463.20 to 463.26, 463.35 to 463.38, 463.115) are held in the part document but are
+  NOT split into their own documents: `split_cfr_sections.py` requires a citation count for every section, no count was
+  measured, and none was invented. Owner decision needed (see #140).
 - 2026-12-13 -- **#137: 34 CFR part 76 (State-Administered Formula Grant Programs) held whole, with three sections
   split out: 76.104, 76.707 and 76.720.** Re-measured from eCFR 2026-12-10 (`part=76`): 116 section elements, 4 of them
   reserved, 18,559 words in the part document's `## Full text`. The three section documents are cut from the held

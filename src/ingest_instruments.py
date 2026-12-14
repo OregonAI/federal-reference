@@ -1499,7 +1499,18 @@ def build(src: dict, text: str, sha: str, stats: dict, version: str | None,
             + ", ".join(gap)
             + " of this instrument, which are NOT held here. A citation to one of those is "
               "not answered by the text below, and must not be treated as if it were.\n")
-    if src["instrument_kind"] == "usc_section" and src.get("act_law"):
+    if src["instrument_kind"] == "usc_section" and src.get("act_law") and src.get("named_subchapter"):
+        # #140: a whole SUBCHAPTER held by name (ADR-0006, second amendment); the rest of its
+        # chapter is not held.
+        parts.append(
+            "\n> **Partial hold, named subchapter (ADR-0006).** This section is held because "
+            f"its whole subchapter of the U.S. Code ({src['named_subchapter']}) was named for "
+            "holding (federal-reference#140), not because an Oregon rule cites this section. "
+            "The corpus still holds only some "
+            "sections of the Code: `usc-section` in `src/citation_schemes.py` names the "
+            "current count and refuses any other U.S.C. citation by name rather than by "
+            "silence.\n")
+    elif src["instrument_kind"] == "usc_section" and src.get("act_law"):
         # #137: a whole chapter held by name (ADR-0006, named-chapter exception), not
         # because an Oregon rule cites each section.
         parts.append(

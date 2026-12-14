@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uscDoc xsi:schemaLocation="http://xml.house.gov/schemas/uslm/1.0 USLM-1.0.15.xsd" xml:lang="en" identifier="/us/usc/t29" xmlns="http://xml.house.gov/schemas/uslm/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/">
+<meta>
+  <dc:title>Title 29</dc:title>
+  <dc:type>USCTitle</dc:type>
+  <docNumber>29</docNumber>
+  <docPublicationName>Online@119-154</docPublicationName>
+  <property role="is-positive-law">no</property>
+  <dc:publisher>OLRC</dc:publisher>
+  <dcterms:created>2026-10-23T11:36:47</dcterms:created>
+  <dc:creator>USCConverter 1.7.2</dc:creator>
+</meta>
+<main>
+<section style="-uslm-lc:I80" id="id9326e734-cef7-11f1-84ab-de842b071767" identifier="/us/usc/t29/s3275"><num value="3275">§ 3275.</num><heading> Authorization of appropriations</heading><content>
+<p style="-uslm-lc:I11" class="indent0">There are authorized to be appropriated to carry out this subchapter $577,667,000 for fiscal year 2015, $622,286,000 for fiscal year 2016, $635,198,000 for fiscal year 2017, $649,287,000 for fiscal year 2018, $664,552,000 for fiscal year 2019, and $678,640,000 for fiscal year 2020.</p>
+</content><sourceCredit id="id9326e735-cef7-11f1-84ab-de842b071767">(<ref href="/us/pl/113/128/tII/s206">Pub. L. 113–128, title II, § 206</ref>, <date date="2014-07-22">July 22, 2014</date>, <ref href="/us/stat/128/1612">128 Stat. 1612</ref>.)</sourceCredit>
+<notes type="uscNote" id="id9326e736-cef7-11f1-84ab-de842b071767">
+<note style="-uslm-lc:I74" role="crossHeading" topic="statutoryNotes" id="id9326e737-cef7-11f1-84ab-de842b071767"><heading class="centered"><b>Statutory Notes and Related Subsidiaries</b></heading></note>
+<note style="-uslm-lc:I74" topic="effectiveDate" id="id9326e738-cef7-11f1-84ab-de842b071767"><heading class="centered smallCaps">Effective Date</heading><p style="-uslm-lc:I21" class="indent0">Section effective on the first day of the first full program year after <date date="2014-07-22">July 22, 2014</date> (<date date="2015-07-01">July 1, 2015</date>), see <ref href="/us/pl/113/128/s506">section 506 of Pub. L. 113–128</ref>, set out as a note under <ref href="/us/usc/t29/s3101">section 3101 of this title</ref>.</p>
+</note>
+</notes>
+</section>
+</main>
+</uscDoc>

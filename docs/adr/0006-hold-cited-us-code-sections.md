@@ -126,3 +126,37 @@ decision and not a drift.
   pl-115-224 and its codified sections are graph edges, not citation aliases.
 - Whether this exception stands, or the chapter should be cut back to cited sections, is the
   owner's decision.
+
+## Amendment, 2026-12-14: a subchapter may be held by name (#140)
+
+federal-reference#140 asked for 29 U.S.C. chapter 32, subchapter II (WIOA title II, the
+Adult Education and Family Literacy Act): 19 printed sections, on 19 of the 63 numbers from
+29 U.S.C. 3271 to 3333. State adult education plans answer that Act and cite it by the Act's
+own section numbers (section 231, section 243). The rest of chapter 32 (subchapter I, 69
+sections; subchapter III, 5) is not asked for and is not held. This is a second use of the
+exception above, and the first at the level of a subchapter, so it is recorded here.
+
+- The exception stays per named scope: a chapter (20 U.S.C. chapter 44) or a subchapter (29
+  U.S.C. chapter 32, subchapter II). `_meta/usc-chapters/<file>.yml` names the scope
+  (`scope: chapter` or `scope: subchapter`), the title and the span of section numbers from the
+  scope's first printed section to its last, and lists every section the Code prints and every
+  number in the span it does not. `src/check_usc_chapter.py` reads every registry: each printed
+  section must be a held document and no other held section of that title may fall inside the
+  span. A section of the same title outside the span (another subchapter) is neither required
+  nor forbidden, which is what lets a subchapter be held without its chapter.
+  The same rule now bounds the Perkins chapter by its own span (20 U.S.C. 2301 to 2414); the
+  earlier check forbade any held 20 U.S.C. section from 2300 to 2499, so a stray 2300 or 2450
+  is no longer flagged. A section outside a chapter's span is outside the chapter.
+- The registry's span and lists are read from the Code's own chapter, not from memory: the
+  subchapter's sections, and the Act's number for each, come from the structured source credits
+  (`<ref href="/us/pl/113/128/tII/s231">`). 29 U.S.C. 3293 is credited to Pub. L. 101-649,
+  title VIII, section 801, not to WIOA, so it is held as the Code prints it and carries no Act
+  section number.
+- Documents held this way print "Partial hold, named subchapter" and name the subchapter, so a
+  reader is never told a section was held because Oregon cites it when it was not.
+- Nothing else changes: still never a title, still some sections of the Code, and a U.S.C.
+  section is still never mapped onto a public law. `pl-113-128` and the 18 sections whose own
+  credit, heading or notes cite it list each other as `related`: graph edges, not citation
+  aliases.
+- Whether this exception stands, or the subchapter should be cut back to cited sections, is
+  the owner's decision, as for the 2026-12-13 entry.

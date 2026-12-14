@@ -105,7 +105,10 @@ deliberately NOT in the id — see ADR-0006 for why this is an exception to *ver
 identity* rather than a violation of it.
 A section of an Act that plans cite by the Act's own numbering also carries `act` (the Act's
 name) and `act_section` (its number in the Act, read from the Code's own source credit);
-both are absent when the Code credits the section to a different act.
+both are absent when the Code credits the section to a different act. A whole chapter or
+named subchapter may be held for this (ADR-0006, amended 2026-12-13 and 2026-12-14): the Perkins
+Act (20 U.S.C. chapter 44) and the Adult Education and Family Literacy Act (29 U.S.C. chapter 32,
+subchapter II).
 _Avoid_: Statute, U.S.C. entry, public law — the first two are vague about codified versus
 enacted, and a **public law** is a different document this corpus also holds. The codified
 section and the enacted text diverge as later acts amend the code, and neither is ever
