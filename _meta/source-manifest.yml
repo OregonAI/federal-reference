@@ -262,6 +262,24 @@ sources:
       in ERF's catalog), no Oregon rule or audit cites any section of it.
     reproduction_basis: "17 U.S.C. § 105 — edition of the CFR published by the U.S. government"
 
+  - id: "34-cfr-463"
+    sha256: "29539e95fdaeaa8d24b9976877d08c7463b36eccc358d19965f49a8e0d395e4e"
+    url: "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-34.xml?part=463"
+    format: "xml"
+    instrument_kind: "cfr_part"
+    citation: "34 CFR 463"
+    title: "Adult Education and Family Literacy Act Programs"
+    issuing_body: "Department of Education"
+    signal: "named"
+    why: >
+      The Department of Education's regulations for the Adult Education and Family Literacy
+      Act (WIOA title II), which state adult education plans answer (federal-reference#140).
+      The signal is the adult education corpus (OregonAI/states-adult-education, its research
+      maps 34 CFR 463.20 to 463.26, 463.35 to 463.38 and 463.115 to its domain) and the owner's
+      decision of 2026-12-14, not an Oregon citation count and not a count from that corpus:
+      no citation count was measured for this part.
+    reproduction_basis: "17 U.S.C. § 105 — edition of the CFR published by the U.S. government"
+
   - id: "42-cfr-455"
     sha256: "224a9eb9a0fc1d6d3cc88c3a75ae2b73f19aa81117f7362d3cce835f04f3197e"
     url: "https://www.ecfr.gov/api/versioner/v1/full/2026-08-13/title-42.xml?part=455"
