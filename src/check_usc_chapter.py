@@ -177,7 +177,7 @@ def main() -> int:
         title = str(fm.get("title") or "")
         if derived:
             check(f"{did}: title names the Act's section {derived}",
-                  f"section {derived})" in title, title)
+                  re.search(rf"section {derived}\b", title) is not None, title)
         else:
             check(f"{did}: title names no Act section (the Code credits it to another act)",
                   "Perkins Act section" not in title, title)
