@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Assert the held U.S. Code chapter (20 U.S.C. chapter 44, the Perkins Act) is whole, mapped
-to the Act's own section numbers, and linked to the public law that amended it. Run in CI.
+"""Assert every held U.S. Code chapter or subchapter (20 U.S.C. chapter 44, the Perkins Act;
+29 U.S.C. chapter 32 subchapter II, the Adult Education and Family Literacy Act) is whole,
+mapped to the Act's own section numbers, and linked to the public law it comes from. Run in CI.
 
     python3 src/check_usc_chapter.py
 
@@ -23,13 +24,17 @@ WHAT IT GUARDS (federal-reference#137).
    read from that reference. The literal expectations below (2342 -> 122, 2355 -> 135) are
    worked from the Code's own credits, not from the function under test.
 
-3. THE CHAPTER IS WHOLE, AND WHAT IT OMITS IS RECORDED. `_meta/usc-chapters/20-usc-ch44.yml`
-   lists every section the Code prints in the chapter and every number in the span the Code
-   does not print. Every printed section is a held document and the reverse.
+3. THE CHAPTER (OR SUBCHAPTER) IS WHOLE, AND WHAT IT OMITS IS RECORDED. Every file under
+   `_meta/usc-chapters/` lists every section the Code prints in the named chapter or
+   subchapter and every number in its span the Code does not print. Every printed section is
+   a held document and no other held section of that title falls inside the span. A
+   registry names its scope (`scope: chapter` or `scope: subchapter`): a subchapter is held
+   without the rest of its chapter, so the span, not the chapter, bounds what must be held.
 
 4. THE PUBLIC LAW AND THE CODE POINT AT EACH OTHER. A section whose own source credit or
-   notes cite Pub. L. 115-224 lists `pl-115-224` as related, and pl-115-224 lists the section
-   back (the graph is outbound-only: build_graph.py).
+   notes cite the registry's public law (Pub. L. 115-224 for the Perkins Act, Pub. L. 113-128
+   for the Adult Education and Family Literacy Act) lists it as related, and the public law
+   lists the section back (the graph is outbound-only: build_graph.py).
 """
 from __future__ import annotations
 
@@ -48,9 +53,8 @@ from ingest_instruments import (  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 INSTRUMENTS = ROOT / "instruments"
-REGISTRY = ROOT / "_meta" / "usc-chapters" / "20-usc-ch44.yml"
-ACT_LAW = "88-210"          # the base act the Perkins Act's sections are numbered in
-PUBLIC_LAW = "pl-115-224"
+REGISTRY_DIR = ROOT / "_meta" / "usc-chapters"
+ACT_LAW = "88-210"          # the synthetic fixture's base act (the real ones are in the registries)
 
 FIXTURE = """<?xml version="1.0" encoding="UTF-8"?>
 <uscDoc xmlns="http://xml.house.gov/schemas/uslm/1.0" identifier="/us/usc/t20">
@@ -67,9 +71,123 @@ FIXTURE = """<?xml version="1.0" encoding="UTF-8"?>
 """.encode("utf-8")
 
 
-def sec_el(root, sec: str):
+def sec_el(root, sec: str, title: str = "20"):
     return next(e for e in root.iter(f"{USLM_NS}section")
-                if e.get("identifier") == f"/us/usc/t20/s{sec}")
+                if e.get("identifier") == f"/us/usc/t{title}/s{sec}")
+
+
+def span_number(section: str) -> int:
+    """The number a section id sorts by: 2306a -> 2306, 3271 -> 3271."""
+    return int(re.match(r"\d+", section).group(0))
+
+
+def held_in_span(held_ids, title: str, span) -> set[str]:
+    """Held `<title>-usc-<sec>` ids whose section number falls inside the registry's span."""
+    lo, hi = span
+    out = set()
+    for did in held_ids:
+        m = re.fullmatch(rf"{re.escape(title)}-usc-(\d+[a-z]*)", did)
+        if m and lo <= span_number(m.group(1)) <= hi:
+            out.add(did)
+    return out
+
+
+def scope_problems(reg: dict, held_ids) -> list[str]:
+    """What is wrong with the held set against one registry: a printed section not held, or a
+    held section inside the span that the Code does not print there."""
+    title = str(reg["title"])
+    printed = {f"{title}-usc-{s['section']}" for s in reg["printed"]}
+    held = held_in_span(held_ids, title, reg["span"])
+    return ([f"printed but not held: {sorted(printed - held)}"] if printed - held else []) + \
+           ([f"held inside the span but not printed: {sorted(held - printed)}"]
+            if held - printed else [])
+
+
+def check_registry(path: Path, check) -> tuple[int, int]:
+    """Real committed data for one registry. Returns (printed, not_printed)."""
+    reg = yaml.safe_load(path.read_text(encoding="utf-8"))
+    title, act_law, label = str(reg["title"]), str(reg["act_law"]), reg["act_label"]
+    pl_cite = str(reg["public_law"])               # "115-224"
+    pl_id = f"pl-{pl_cite}"
+    where = path.name
+    check(f"{where}: scope is a named chapter or a named subchapter",
+          reg.get("scope") in ("chapter", "subchapter")
+          and (reg["scope"] == "chapter" or reg.get("subchapter")), str(reg.get("scope")))
+
+    printed = [str(s["section"]) for s in reg["printed"]]
+    reg_act = {str(s["section"]).lower(): s.get("act_section") for s in reg["printed"]}
+    omitted = [str(n) for n in reg.get("not_printed") or []]
+    check(f"{where}: the registry lists the Code's sections (non-vacuous)",
+          len(printed) >= reg["minimum_printed"], f"{len(printed)}")
+    check(f"{where}: a number is either printed or recorded as not printed, never both",
+          not set(printed) & set(omitted))
+    lo, hi = reg["span"]
+    check(f"{where}: every number in the span {lo}-{hi} is printed or recorded as not printed",
+          sorted({span_number(x) for x in printed + omitted}) == list(range(lo, hi + 1)),
+          f"{len(printed)} printed + {len(omitted)} not printed")
+    ids = {f"{title}-usc-{s}" for s in printed}
+    all_ids = {p.stem for p in INSTRUMENTS.glob(f"{title}-usc-*.md")}
+    problems = scope_problems(reg, all_ids)
+    check(f"{where}: every printed section is a held document and no other {title}-usc "
+          f"section inside the span is", not problems, "; ".join(problems))
+    held = ids & all_ids
+
+    fms: dict[str, dict] = {}
+    for did in sorted(held):
+        fms[did] = yaml.safe_load((INSTRUMENTS / f"{did}.md").read_text(encoding="utf-8")
+                                  .split("---", 2)[1])
+
+    # literal expectations, worked from the Code's own credits (not from the function)
+    for sec, num in reg["expect"].items():
+        fm = fms.get(f"{title}-usc-{sec}") or {}
+        check(f"{title} U.S.C. {sec} carries the Act's section {num}",
+              str(fm.get("act_section")) == str(num), f"got {fm.get('act_section')!r}")
+    for sec in reg["expect_none"]:
+        check(f"{title} U.S.C. {sec} (credited to a different act) carries no Act section number",
+              not (fms.get(f"{title}-usc-{sec}") or {}).get("act_section"))
+
+    pl_path = INSTRUMENTS / f"{pl_id}.md"
+    pl_related = set((yaml.safe_load(pl_path.read_text(encoding="utf-8").split("---", 2)[1])
+                      .get("relationships") or {}).get("related") or [])
+    for did, fm in fms.items():
+        snap = SNAPSHOTS / f"{did}.xml"
+        if not snap.is_file():
+            check(f"{did}: snapshot committed", False)
+            continue
+        root = ET.fromstring(snap.read_bytes())
+        sec = did.split("-usc-", 1)[1]
+        el = sec_el(root, sec, title)
+        derived = usc_act_section(el, act_law)
+        check(f"{did}: act_section {fm.get('act_section')!r} equals what its own snapshot "
+              f"says ({derived!r})", (str(fm["act_section"]) if fm.get("act_section") else None)
+              == derived)
+        check(f"{did}: snapshot is the one section, not the title",
+              len(list(root.iter(f"{USLM_NS}section"))) == 1
+              and snap.stat().st_size < 2_000_000, f"{snap.stat().st_size} bytes")
+        ttl = str(fm.get("title") or "")
+        if derived:
+            check(f"{did}: title names the Act's section {derived}",
+                  re.search(rf"section {derived}\b", ttl) is not None, ttl)
+        else:
+            check(f"{did}: title names no Act section (the Code credits it to another act)",
+                  f"{label} section" not in ttl, ttl)
+        check(f"{did}: `act` is present exactly when the Code gives an Act section",
+              bool(fm.get("act")) == bool(derived), f"act={fm.get('act')!r} derived={derived!r}")
+        body = (INSTRUMENTS / f"{did}.md").read_text(encoding="utf-8").split("---", 2)[2]
+        check(f"{did}: the partial-hold note says the {reg['scope']} was named, not that a "
+              f"rule cites the section",
+              f"Partial hold, named {reg['scope']} (ADR-0006)" in body
+              and "Partial hold (ADR-0006)" not in body)
+        reg_as = reg_act.get(sec.lower())
+        check(f"{did}: registry act_section {reg_as!r} equals what its snapshot says "
+              f"({derived!r})", (str(reg_as) if reg_as else None) == derived)
+        cites = usc_cites_public_law(el, pl_cite)
+        rel = set((fm.get("relationships") or {}).get("related") or [])
+        check(f"{did}: related lists {pl_id} exactly when the Code cites Pub. L. {pl_cite}",
+              (pl_id in rel) == cites, f"cites={cites} related={sorted(rel)}")
+        check(f"{did}: {pl_id} lists it back exactly when the Code cites Pub. L. {pl_cite}",
+              (did in pl_related) == cites, f"cites={cites}")
+    return len(printed), len(omitted)
 
 
 def main() -> int:
@@ -122,83 +240,34 @@ def main() -> int:
           usc_cites_public_law(sec_el(full, "1"), "115-224")
           and not usc_cites_public_law(sec_el(full, "2"), "115-224"))
 
+    # --- synthetic: a registry's span bounds what must be held ---------------------------
+    syn = {"title": "29", "span": [3271, 3333],
+           "printed": [{"section": "3271"}, {"section": "3272"}]}
+    check("a held section that is printed and in the span is clean",
+          scope_problems(syn, {"29-usc-3271", "29-usc-3272"}) == [])
+    check("a printed section that is not held is reported",
+          bool(scope_problems(syn, {"29-usc-3271"})))
+    check("a held section inside the span that the Code does not print is reported",
+          bool(scope_problems(syn, {"29-usc-3271", "29-usc-3272", "29-usc-3280"})))
+    check("a held section of the same title outside the span (another subchapter) is not",
+          scope_problems(syn, {"29-usc-3271", "29-usc-3272", "29-usc-3101", "29-usc-3341"}) == [])
+    check("another title's section number is not mistaken for this title's",
+          scope_problems(syn, {"29-usc-3271", "29-usc-3272", "20-usc-3280"}) == [])
+
     # --- real data -------------------------------------------------------------------------
-    reg = yaml.safe_load(REGISTRY.read_text(encoding="utf-8")) if REGISTRY.is_file() else None
-    check("the chapter registry is committed", reg is not None, str(REGISTRY))
-    if reg is None:
-        print()
-        print(f"FAILED: {len(fails)} assertion(s): {'; '.join(fails)}", file=sys.stderr)
-        return 1
-
-    printed = [str(s["section"]) for s in reg["printed"]]
-    reg_act = {str(s["section"]).lower(): s.get("act_section") for s in reg["printed"]}
-    omitted = [str(n) for n in reg.get("not_printed") or []]
-    check("the registry lists the Code's sections (non-vacuous)", len(printed) >= 39,
-          f"{len(printed)}")
-    check("a number is either printed or recorded as not printed, never both",
-          not set(printed) & set(omitted))
-    ids = {f"20-usc-{s}" for s in printed}
-    held = {p.stem for p in INSTRUMENTS.glob("20-usc-23*.md")} | \
-           {p.stem for p in INSTRUMENTS.glob("20-usc-24*.md")}
-    check("every printed section is a held document and no other 20-usc-23xx/24xx is",
-          held == ids, f"missing {sorted(ids - held)} extra {sorted(held - ids)}")
-
-    fms: dict[str, dict] = {}
-    for did in sorted(ids & held):
-        fms[did] = yaml.safe_load((INSTRUMENTS / f"{did}.md").read_text(encoding="utf-8")
-                                  .split("---", 2)[1])
-
-    # literal expectations, worked from the Code's own credits (not from the function)
-    for sec, num in (("2342", "122"), ("2355", "135")):
-        fm = fms.get(f"20-usc-{sec}") or {}
-        check(f"20 U.S.C. {sec} carries the Act's section {num}",
-              str(fm.get("act_section")) == num, f"got {fm.get('act_section')!r}")
-    check("20 U.S.C. 2308 (credited to a different act) carries no Act section number",
-          not (fms.get("20-usc-2308") or {}).get("act_section"))
-
-    pl_path = INSTRUMENTS / f"{PUBLIC_LAW}.md"
-    pl_related = set((yaml.safe_load(pl_path.read_text(encoding="utf-8").split("---", 2)[1])
-                      .get("relationships") or {}).get("related") or [])
-    for did, fm in fms.items():
-        snap = SNAPSHOTS / f"{did}.xml"
-        if not snap.is_file():
-            check(f"{did}: snapshot committed", False)
-            continue
-        root = ET.fromstring(snap.read_bytes())
-        sec = did.split("-usc-", 1)[1]
-        el = sec_el(root, sec)
-        derived = usc_act_section(el, ACT_LAW)
-        check(f"{did}: act_section {fm.get('act_section')!r} equals what its own snapshot "
-              f"says ({derived!r})", (str(fm["act_section"]) if fm.get("act_section") else None)
-              == derived)
-        check(f"{did}: snapshot is the one section, not the title",
-              len(list(root.iter(f"{USLM_NS}section"))) == 1
-              and snap.stat().st_size < 2_000_000, f"{snap.stat().st_size} bytes")
-        title = str(fm.get("title") or "")
-        if derived:
-            check(f"{did}: title names the Act's section {derived}",
-                  re.search(rf"section {derived}\b", title) is not None, title)
-        else:
-            check(f"{did}: title names no Act section (the Code credits it to another act)",
-                  "Perkins Act section" not in title, title)
-        check(f"{did}: `act` is present exactly when the Code gives an Act section",
-              bool(fm.get("act")) == bool(derived), f"act={fm.get('act')!r} derived={derived!r}")
-        reg_as = reg_act.get(sec.lower())
-        check(f"{did}: registry act_section {reg_as!r} equals what its snapshot says "
-              f"({derived!r})", (str(reg_as) if reg_as else None) == derived)
-        cites = usc_cites_public_law(el, "115-224")
-        rel = set((fm.get("relationships") or {}).get("related") or [])
-        check(f"{did}: related lists {PUBLIC_LAW} exactly when the Code cites Pub. L. 115-224",
-              (PUBLIC_LAW in rel) == cites, f"cites={cites} related={sorted(rel)}")
-        check(f"{did}: {PUBLIC_LAW} lists it back exactly when the Code cites Pub. L. 115-224",
-              (did in pl_related) == cites, f"cites={cites}")
+    regs = sorted(REGISTRY_DIR.glob("*.yml"))
+    check("the chapter registries are committed", len(regs) >= 2, str(REGISTRY_DIR))
+    summary = []
+    for path in regs:
+        n_printed, n_omitted = check_registry(path, check)
+        summary.append(f"{path.stem}: {n_printed} sections held, {n_omitted} numbers recorded "
+                       "as not printed")
 
     print()
     if fails:
         print(f"FAILED: {len(fails)} assertion(s): {'; '.join(fails[:12])}", file=sys.stderr)
         return 1
-    print(f"20 U.S.C. chapter 44: {len(printed)} sections held, {len(omitted)} numbers "
-          "recorded as not printed, Act section numbers match the Code's own credits.")
+    print("; ".join(summary) + ". Act section numbers match the Code's own credits.")
     return 0
 
 

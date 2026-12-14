@@ -7,6 +7,17 @@
 # (null where the Code credits the section to another act). `not_printed` is every number from
 # 2301 to 2414 the Code does NOT print: the chapter has no section at those numbers in this
 # release point (the Code does not print them as repealed entries either).
+title: "20"
+scope: chapter
+chapter: "44"
+act_law: "88-210"          # the base act the Perkins Act's sections are numbered in
+act_label: "Perkins Act"   # the title suffix: "(Perkins Act section 122)"
+public_law: "115-224"      # the amending public law held here (pl-115-224)
+minimum_printed: 39
+expect:                    # worked from the Code's own credits
+  "2342": "122"
+  "2355": "135"
+expect_none: ["2308"]      # credited to Pub. L. 101-392, not to the base act
 release_point: "119-154"
 release_point_url: "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
 span: [2301, 2414]
