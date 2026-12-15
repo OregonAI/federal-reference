@@ -15,6 +15,17 @@ Repo-curation dates only — official effective dates live in frontmatter.
   fails. Proven by `src/check_source_urls_deadline.py`, added to ci.yml. Concurrency unchanged.
 
 ### Added
+- 2026-12-14 -- **#140: 21 sections of 34 CFR part 463 split out, with citation counts measured in the adult education corpus.**
+  The sibling corpus (`states-adult-education`, private, main fe46285) was counted in the `## Full text` of its 180
+  documents: 85 citations of 21 part 463 sections in 17 documents (Indiana, Massachusetts, Oregon, Washington), plus 21
+  part-level or subpart-level citations that are credited to no section. Most cited: 463.20 (15), 463.24 and 463.26 (8
+  each), 463.23 and 463.25 (6 each). `_meta/cited-sections/34-cfr-463.yml` is hand-written (the Oregon scan finds
+  nothing for this part) and records the counting rule; the repository has no count threshold, so every section cited
+  at least once is split. Not split because no document cites them: 463.22 and 463.115, both named in the issue's list
+  (they stay in the part document). The 21 section documents are cut from the held part and match the source's character
+  stream. `split_cfr_sections.py` and `ingest_instruments.py` now name `states-adult-education` as a sibling-corpus
+  signal, so no section says "Cited by Oregon material" for these counts (`check_section_split.py` and
+  `check_part_supersession.py` written first, red).
 - 2026-12-14 -- **#140: 29 U.S.C. chapter 32, subchapter II, the Adult Education and Family Literacy Act (WIOA title II)
   as it reads in the Code, held section by section (19 documents, release point 119-154), each carrying the Act's own
   section number; 34 CFR part 463 held whole.** Re-measured from the OLRC Title 29 USLM XML (1,836,837 bytes zipped,
@@ -30,7 +41,7 @@ Repo-curation dates only — official effective dates live in frontmatter.
   a second dated amendment. 34 CFR part 463 (103 sections) is ingested from eCFR 2026-12-10; the sections the adult
   education corpus's research names (463.20 to 463.26, 463.35 to 463.38, 463.115) are held in the part document but are
   NOT split into their own documents: `split_cfr_sections.py` requires a citation count for every section, no count was
-  measured, and none was invented. Owner decision needed (see #140).
+  measured, and none was invented. (Done afterwards: see the entry above.)
 - 2026-12-13 -- **#137: 34 CFR part 76 (State-Administered Formula Grant Programs) held whole, with three sections
   split out: 76.104, 76.707 and 76.720.** Re-measured from eCFR 2026-12-10 (`part=76`): 116 section elements, 4 of them
   reserved, 18,559 words in the part document's `## Full text`. The three section documents are cut from the held

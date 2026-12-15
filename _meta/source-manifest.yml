@@ -274,10 +274,10 @@ sources:
     why: >
       The Department of Education's regulations for the Adult Education and Family Literacy
       Act (WIOA title II), which state adult education plans answer (federal-reference#140).
-      The signal is the adult education corpus (OregonAI/states-adult-education, its research
-      maps 34 CFR 463.20 to 463.26, 463.35 to 463.38 and 463.115 to its domain) and the owner's
-      decision of 2026-12-14, not an Oregon citation count and not a count from that corpus:
-      no citation count was measured for this part.
+      The signal is the adult education corpus (OregonAI/states-adult-education) and the
+      owner's decision of 2026-12-14, not an Oregon citation count. That corpus cites 21 of the
+      part's sections 85 times (measured 2026-12-14); those 21 are split into their own
+      documents, and the rest of the part is held whole here.
     reproduction_basis: "17 U.S.C. § 105 — edition of the CFR published by the U.S. government"
 
   - id: "42-cfr-455"
