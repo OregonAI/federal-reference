@@ -891,10 +891,11 @@ def cited_section_ids(part_id: str) -> list[str]:
 # the ORIGINAL hand-written 45 CFR 75 note used ("Oregon's single audits cite Part 75").
 # `erf` is executive-regulatory-frameworks' -- Oregon's own rules, not a second audits count.
 _SIGNAL_LABELS = {"audits": "Oregon's single audits", "erf": "Oregon rules",
-                  "states-cte": "the state career and technical education corpus"}
+                  "states-cte": "the state career and technical education corpus",
+                  "states-adult-education": "the state adult education corpus"}
 # Tags that name a sibling corpus, not Oregon material (same set as
 # split_cfr_sections.SIBLING_CORPUS_TAGS); a note built only from these must not say "Oregon".
-_SIBLING_SIGNALS = {"states-cte"}
+_SIBLING_SIGNALS = {"states-cte", "states-adult-education"}
 
 
 def citation_signal_counts(part_id: str) -> dict[str, int]:
