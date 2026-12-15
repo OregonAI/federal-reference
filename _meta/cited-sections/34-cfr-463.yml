@@ -19,7 +19,7 @@
 # address that merely contains "section-463.20" does not count. A part-level or
 # subpart-level citation ("34 CFR part 463, subpart C", 21 of them) is not attributed to
 # any section. The sections inside a range are not credited. Counted by the strict form
-# alone (a "34 CFR" or "§" immediately before the number) the total is 69 instead of 85.
+# alone (a "34 CFR" or "§" immediately before the number) the total is 69 instead of 82.
 # Oregon's rules and audits were not counted for this file. 17 of the 180 documents cite a
 # section; they come from Indiana, Massachusetts, Oregon and Washington.
 # Every section cited at least once is split (this repository has no count threshold; 34 CFR 99
@@ -28,12 +28,12 @@
 
 signal_source: "states-adult-education"
 measured_on: "2026-12-14"
-total_citations: 85
+total_citations: 82
 
 # Sections still in force. Text comes from the committed current part snapshot.
 current:
   - section: "463.20"
-    citations: 15
+    citations: 12
     cited_in: ["states-adult-education"]
   - section: "463.24"
     citations: 8

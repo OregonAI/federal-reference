@@ -17,8 +17,8 @@ Repo-curation dates only — official effective dates live in frontmatter.
 ### Added
 - 2026-12-14 -- **#140: 21 sections of 34 CFR part 463 split out, with citation counts measured in the adult education corpus.**
   The sibling corpus (`states-adult-education`, private, main fe46285) was counted in the `## Full text` of its 180
-  documents: 85 citations of 21 part 463 sections in 17 documents (Indiana, Massachusetts, Oregon, Washington), plus 21
-  part-level or subpart-level citations that are credited to no section. Most cited: 463.20 (15), 463.24 and 463.26 (8
+  documents: 82 citations of 21 part 463 sections in 17 documents (Indiana, Massachusetts, Oregon, Washington), plus 21
+  part-level or subpart-level citations that are credited to no section. Most cited: 463.20 (12), 463.24 and 463.26 (8
   each), 463.23 and 463.25 (6 each). `_meta/cited-sections/34-cfr-463.yml` is hand-written (the Oregon scan finds
   nothing for this part) and records the counting rule; the repository has no count threshold, so every section cited
   at least once is split. Not split because no document cites them: 463.22 and 463.115, both named in the issue's list

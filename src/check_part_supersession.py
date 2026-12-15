@@ -259,7 +259,7 @@ def main() -> int:
     check("_default_curator_note() for 34 CFR 463 (cited only by the adult education corpus) "
           "names that corpus and never credits Oregon material with its count",
           "Oregon material" not in ae_note and "from states-adult-education" not in ae_note
-          and "adult education" in ae_note and "85" in ae_note, ae_note)
+          and "adult education" in ae_note and "82" in ae_note, ae_note)
 
     # --- THE REAL CASE: 45 CFR 75, from the actual committed snapshot, fully offline -------
     real_snap = ii.SNAPSHOTS / "45-cfr-75.xml"
