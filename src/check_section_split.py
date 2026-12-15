@@ -183,6 +183,16 @@ def main() -> int:
     check("an Oregon-sourced section keeps its 'Cited by Oregon material' line",
           "Cited by Oregon material: 5 times (audits)" in live_doc, "Oregon line changed")
 
+    # The same for the adult education corpus (federal-reference#140: 34 CFR 463's sections).
+    ae_doc = splitter.build(ctx37, "37.72", secs["37.72"][0], secs["37.72"][1],
+                             {"citations": 15, "cited_in": ["states-adult-education"]},
+                             sha="deadbeef", amended_on=None, superseded_by=None)
+    check("a section cited only by the adult education corpus does not claim Oregon material "
+          "cites it", "Cited by Oregon material" not in ae_doc, "claimed an Oregon citation")
+    check("it names the adult education corpus and its count of 15 instead",
+          "Cited by the state adult education corpus (states-adult-education): 15 times"
+          in ae_doc, "adult education line not found")
+
     # --- removed-section prose: consolidation record present, WITH scope -------------------
     saved = dict(CONSOLIDATIONS)
     try:

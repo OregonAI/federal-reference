@@ -354,8 +354,11 @@ def _removal_clause(consolidation: dict | None, target_doc: str | None) -> str:
 # `cited_in` tags that name a sibling corpus rather than Oregon material. 34 CFR part 76 is held
 # because the state CTE corpus cites 76.104, 76.707 and 76.720 (federal-reference#137); Oregon's
 # rules and audits cite them 0 times, so "Cited by Oregon material" would be false there.
+# The same holds for 34 CFR part 463 and the adult education corpus (federal-reference#140).
 SIBLING_CORPUS_TAGS = {"states-cte": "the state career and technical education corpus "
-                                      "(states-career-technical-education)"}
+                                      "(states-career-technical-education)",
+                       "states-adult-education": "the state adult education corpus "
+                                                 "(states-adult-education)"}
 
 
 def cited_by_line(cites: int, cited_in: list[str]) -> str:

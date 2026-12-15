@@ -1,7 +1,7 @@
 {
  "corpus": "federal-reference",
- "n_nodes": 784,
- "n_edges": 1428,
+ "n_nodes": 805,
+ "n_edges": 1470,
  "n_edges_external": 0,
  "nodes": [
   {
@@ -1571,6 +1571,153 @@
    "doc_type": "federal_instrument",
    "status": "current",
    "path": "instruments/34-cfr-303.md"
+  },
+  {
+   "id": "34-cfr-463.1",
+   "title": "34 CFR 463.1 — What is the purpose of the Adult Education and Family Literacy Act?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.1.md"
+  },
+  {
+   "id": "34-cfr-463.20",
+   "title": "34 CFR 463.20 — What is the process that the eligible agency must follow in awarding grants or contracts to eligible providers?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.20.md"
+  },
+  {
+   "id": "34-cfr-463.21",
+   "title": "34 CFR 463.21 — What processes must be in place to determine the extent to which a local application for grants or contracts to provide adult education and literacy services is aligned with a local plan under section 108 of WIOA?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.21.md"
+  },
+  {
+   "id": "34-cfr-463.23",
+   "title": "34 CFR 463.23 — Who is eligible to apply for a grant or contract for adult education and literacy activities?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.23.md"
+  },
+  {
+   "id": "34-cfr-463.24",
+   "title": "34 CFR 463.24 — How must an eligible provider establish that it has demonstrated effectiveness?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.24.md"
+  },
+  {
+   "id": "34-cfr-463.25",
+   "title": "34 CFR 463.25 — What are the requirements related to local administrative cost limits?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.25.md"
+  },
+  {
+   "id": "34-cfr-463.26",
+   "title": "34 CFR 463.26 — What activities are considered local administrative costs?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.26.md"
+  },
+  {
+   "id": "34-cfr-463.30",
+   "title": "34 CFR 463.30 — What are adult education and literacy programs, activities, and services?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.30.md"
+  },
+  {
+   "id": "34-cfr-463.31",
+   "title": "34 CFR 463.31 — What is an English language acquisition program?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.31.md"
+  },
+  {
+   "id": "34-cfr-463.33",
+   "title": "34 CFR 463.33 — What are integrated English literacy and civics education services?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.33.md"
+  },
+  {
+   "id": "34-cfr-463.34",
+   "title": "34 CFR 463.34 — What are workforce preparation activities?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.34.md"
+  },
+  {
+   "id": "34-cfr-463.35",
+   "title": "34 CFR 463.35 — What is integrated education and training?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.35.md"
+  },
+  {
+   "id": "34-cfr-463.36",
+   "title": "34 CFR 463.36 — What are the required components of an integrated education and training program funded under title II?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.36.md"
+  },
+  {
+   "id": "34-cfr-463.37",
+   "title": "34 CFR 463.37 — How does a program providing integrated education and training under title II meet the requirement that the three required components be “integrated”?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.37.md"
+  },
+  {
+   "id": "34-cfr-463.38",
+   "title": "34 CFR 463.38 — How does a program providing integrated education and training under title II meet the requirement that the integrated education and training program be “for the purpose of educational and career advancement”?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.38.md"
+  },
+  {
+   "id": "34-cfr-463.60",
+   "title": "34 CFR 463.60 — What are programs for Corrections Education and the Education of other Institutionalized Individuals?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.60.md"
+  },
+  {
+   "id": "34-cfr-463.62",
+   "title": "34 CFR 463.62 — What is the priority for programs that receive funding through programs for Corrections Education and Education of other Institutionalized Individuals?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.62.md"
+  },
+  {
+   "id": "34-cfr-463.70",
+   "title": "34 CFR 463.70 — What is the Integrated English Literacy and Civics Education program?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.70.md"
+  },
+  {
+   "id": "34-cfr-463.73",
+   "title": "34 CFR 463.73 — What are the requirements for eligible providers that receive funding through the Integrated English Literacy and Civics Education program?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.73.md"
+  },
+  {
+   "id": "34-cfr-463.74",
+   "title": "34 CFR 463.74 — How does an eligible provider that receives funds through the Integrated English Literacy and Civics Education program meet the requirement to use funds for Integrated English Literacy and Civics Education in combination with integrated education and training activities?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.74.md"
+  },
+  {
+   "id": "34-cfr-463.760",
+   "title": "34 CFR 463.760 — How do one-stop partners jointly fund other shared costs under the Memorandum of Understanding?",
+   "doc_type": "federal_instrument",
+   "status": "current",
+   "path": "instruments/34-cfr-463.760.md"
   },
   {
    "id": "34-cfr-463",
@@ -7308,6 +7455,216 @@
    "from": "34-cfr-303",
    "type": "related",
    "to": "34-cfr-303.401"
+  },
+  {
+   "from": "34-cfr-463.1",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.20",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.21",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.23",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.24",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.25",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.26",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.30",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.31",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.33",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.34",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.35",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.36",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.37",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.38",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.60",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.62",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.70",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.73",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.74",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463.760",
+   "type": "related",
+   "to": "34-cfr-463"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.20"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.24"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.26"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.23"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.25"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.35"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.1"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.33"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.73"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.30"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.34"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.36"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.38"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.70"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.21"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.37"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.760"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.31"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.60"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.62"
+  },
+  {
+   "from": "34-cfr-463",
+   "type": "related",
+   "to": "34-cfr-463.74"
   },
   {
    "from": "34-cfr-76.104",
