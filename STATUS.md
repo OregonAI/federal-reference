@@ -6,9 +6,9 @@ Generated 2026-12-14. Non-authoritative; see DISCLAIMER.md.
 
 | doc_type | count |
 |---|---|
-| federal_instrument | 784 |
+| federal_instrument | 805 |
 
-**Total: 784**
+**Total: 805**
 
 ## Source manifest
 
@@ -16,7 +16,7 @@ Generated 2026-12-14. Non-authoritative; see DISCLAIMER.md.
 
 ## Freshness (reverify every 90 days)
 
-784 of 784 document(s) overdue for re-verification.
+805 of 805 document(s) overdue for re-verification.
 
 | id | doc_type | last_verified |
 |---|---|---|
@@ -70,5 +70,5 @@ Generated 2026-12-14. Non-authoritative; see DISCLAIMER.md.
 | 2-cfr-200.521 | federal_instrument | never |
 | 2-cfr-200.53 | federal_instrument | never |
 | 2-cfr-200.62 | federal_instrument | never |
-| … | *734 more* | |
+| … | *755 more* | |
 
