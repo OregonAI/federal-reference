@@ -3,11 +3,11 @@
   "groups": {
     "manifest": {
       "archive_unreadable": 0,
-      "changed": 7,
-      "checked": 64,
+      "changed": 10,
+      "checked": 134,
       "fetch_failed": 1,
-      "no_baseline": 2,
-      "unchanged": 54,
+      "no_baseline": 58,
+      "unchanged": 65,
       "unreadable_json": 0,
       "watch_path_missing": 0
     }
@@ -98,8 +98,22 @@
     {
       "group": "manifest",
       "had_baseline": true,
-      "id": "42-cfr-455",
+      "id": "34-cfr-76",
       "outcome": "unchanged",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-34.xml?part=76"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": true,
+      "id": "34-cfr-463",
+      "outcome": "unchanged",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-34.xml?part=463"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": true,
+      "id": "42-cfr-455",
+      "outcome": "changed",
       "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-08-13/title-42.xml?part=455"
     },
     {
@@ -405,16 +419,16 @@
     },
     {
       "group": "manifest",
-      "had_baseline": false,
+      "had_baseline": true,
       "id": "nims",
-      "outcome": "no_baseline",
+      "outcome": "unchanged",
       "url": "https://www.fema.gov/sites/default/files/2020-07/fema_nims_doctrine-2017.pdf"
     },
     {
       "group": "manifest",
-      "had_baseline": false,
+      "had_baseline": true,
       "id": "cisa-cpg",
-      "outcome": "no_baseline",
+      "outcome": "unchanged",
       "url": "https://www.cisa.gov/sites/default/files/2023-03/CISA_CPG_REPORT_v1.0.1_FINAL.pdf"
     },
     {
@@ -450,14 +464,14 @@
       "had_baseline": true,
       "id": "45-cfr-160",
       "outcome": "unchanged",
-      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-09-10/title-45.xml?part=160"
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-45.xml?part=160"
     },
     {
       "group": "manifest",
       "had_baseline": true,
       "id": "45-cfr-164",
       "outcome": "unchanged",
-      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-09-10/title-45.xml?part=164"
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-45.xml?part=164"
     },
     {
       "group": "manifest",
@@ -465,15 +479,491 @@
       "id": "nist-sp-800-53-r5",
       "outcome": "unchanged",
       "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": true,
+      "id": "fips-140-3",
+      "outcome": "unchanged",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.140-3.pdf"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": true,
+      "id": "fips-140-2",
+      "outcome": "unchanged",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.140-2.pdf"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": true,
+      "id": "nist-sp-800-63-4",
+      "outcome": "unchanged",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-4.pdf"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": true,
+      "id": "nist-sp-800-63a-4",
+      "outcome": "unchanged",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a-4.pdf"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": true,
+      "id": "nist-sp-800-63-3",
+      "outcome": "unchanged",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-3.pdf"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": true,
+      "id": "nist-sp-800-63a-3",
+      "outcome": "unchanged",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63a.pdf"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": true,
+      "id": "nist-sp-800-63b-3",
+      "outcome": "changed",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": true,
+      "id": "nist-sp-800-63c-3",
+      "outcome": "unchanged",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c.pdf"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": true,
+      "id": "nist-sp-800-63b-4",
+      "outcome": "changed",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": true,
+      "id": "nist-sp-800-63c-4",
+      "outcome": "unchanged",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63c-4.pdf"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2301",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2302",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2303",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2304",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2305",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2306",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2306a",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2307",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2308",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2321",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2322",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2323",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2324",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2325",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2326",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2327",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2328",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2341",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2342",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2343",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2344",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2351",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2352",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2353",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2354",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2355",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2391",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2392",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2393",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2394",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2395",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2396",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2397",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2398",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2399",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2411",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2412",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2413",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "20-usc-2414",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc20@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3271",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3272",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3273",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3274",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3275",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3291",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3292",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3293",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3301",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3302",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3303",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3304",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3305",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3321",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3322",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3323",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3331",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3332",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
+    },
+    {
+      "group": "manifest",
+      "had_baseline": false,
+      "id": "29-usc-3333",
+      "outcome": "no_baseline",
+      "url": "https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc29@119-154.zip"
     }
   ],
   "totals": {
     "archive_unreadable": 0,
-    "changed": 7,
+    "changed": 10,
     "fetch_failed": 1,
-    "no_baseline": 2,
-    "total": 64,
-    "unchanged": 54,
+    "no_baseline": 58,
+    "total": 134,
+    "unchanged": 65,
     "unreadable_json": 0,
     "watch_path_missing": 0
   }
