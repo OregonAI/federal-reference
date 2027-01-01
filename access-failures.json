@@ -2,7 +2,7 @@
   "schema_version": 1,
   "sources": [
     {
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "first_failed_at": "2026-10-01",
       "group": "manifest",
       "id": "ssa-tssr"
